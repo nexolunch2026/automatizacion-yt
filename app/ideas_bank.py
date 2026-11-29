@@ -630,6 +630,18 @@ IDEAS: list[dict] = [
         "region": "Mundo",
         "hook": "El 16 de noviembre de 2026 pidió la quiebra con 84 restaurantes de KFC en venta.",
     },
+    {
+        "topic": "Outback Steakhouse: el franquiciado de 61 restaurantes que acabó en quiebra",
+        "format": "auge_caida",
+        "region": "Mundo",
+        "hook": "El 2 de noviembre de 2026 pidió la quiebra con 61 Outback en el oeste de EE. UU.",
+    },
+    {
+        "topic": "Papa John's: las 239 pizzerías cerradas y el franquiciado que quebró",
+        "format": "errores",
+        "region": "Mundo",
+        "hook": "En 2026 cerró 239 locales y el 9 de noviembre un franquiciado pidió la quiebra.",
+    },
 ]
 
 

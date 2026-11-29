@@ -2,6 +2,26 @@
 
 Lo que se ha hecho en cada sesión, explicado para Simón. Lo más nuevo, arriba.
 
+## 2026-11-29 — Versión 0.119.1: Radar de historias
+
+Dos historias nuevas en el **banco de ideas** (pídeselas a JARVIS con «banco de ideas»):
+
+- **Outback Steakhouse** (Mundo): uno de sus mayores franquiciados, con 61 restaurantes en el
+  oeste de Estados Unidos, pidió la quiebra el 2 de noviembre de 2026.
+- **Papa John's** (Mundo): la cadena lleva 239 pizzerías cerradas en 2026 y el 9 de noviembre uno
+  de sus franquiciados pidió la quiebra.
+- Esta semana solo encontré estas dos con datos confirmados en dos fuentes y de las últimas 4
+  semanas. Busqué en España y Latinoamérica: lo que salió (Musimundo, Presto, Benetton) era más
+  viejo, ya estaba en el banco o no se podía confirmar. Preferí dos seguras.
+- Todavía **no llega con «Actualizar»**: escribe «publícalo» y te llega todo junto.
+
+Fuentes:
+- Outback: [Nation's Restaurant News](https://www.nrn.com/casual-dining/a-61-unit-outback-steakhouse-franchisee-files-for-bankruptcy),
+  [Atlanta News First](https://www.atlantanewsfirst.com/2026/11/08/60-outback-steakhouse-locations-close-after-franchisee-files-bankruptcy-heres-where/)
+- Papa John's: [Nation's Restaurant News](https://www.nrn.com/restaurant-franchising/papa-johns-franchisee-files-for-chapter-11-bankruptcy),
+  [Restaurant Dive](https://www.restaurantdive.com/news/papa-johns-franchisee-papazhs-files-chapter-11-bankruptcy/874612/),
+  [L'Express Franchise](https://lexpress-franchise.com/en-us/news/papa-john-papa-zhs-chapter-11-bankruptcy-239-units/)
+
 ## 2026-11-29 — Versión 0.119: aviso de Short sin enlace
 
 - Cuando subes un **Short** y en su descripción no aparece el enlace a su **vídeo largo**,
