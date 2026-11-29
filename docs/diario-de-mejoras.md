@@ -2,6 +2,18 @@
 
 Lo que se ha hecho en cada sesión, explicado para Simón. Lo más nuevo, arriba.
 
+## 2026-11-29 — Versión 0.119: aviso de Short sin enlace
+
+- Cuando subes un **Short** y en su descripción no aparece el enlace a su **vídeo largo**,
+  JARVIS te avisa **una vez** por Telegram y en su pantalla.
+- Te dice cómo arreglarlo: en YouTube Studio, elige el vídeo largo en **«Vídeo relacionado»**
+  (en los Shorts los enlaces de la descripción ya no se pueden pulsar).
+- Si ya lo pusiste como vídeo relacionado, puedes ignorar el aviso: YouTube no deja que el
+  programa vea esa opción.
+- Solo avisa de Shorts subidos en las **últimas 2 semanas**.
+- La lista de mejoras estaba terminada: añadí 3 nuevas (esta y dos más).
+- Todavía **no llega con «Actualizar»**: escribe «publícalo» y te llega todo junto.
+
 ## 2026-11-28 — Versión 0.118: mejor día para los Shorts
 
 - Igual que ya hacía con el vídeo largo, el programa mira ahora **qué día de la semana les va

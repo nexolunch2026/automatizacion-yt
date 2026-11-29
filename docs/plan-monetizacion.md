@@ -189,6 +189,11 @@ añadir ideas cuando quiera (escribiéndoselo a Claude).
   el banco de ideas de JARVIS propone primero una segunda parte o un vídeo relacionado.
 - [x] **Mejor día para los Shorts** (0.118.0): como el mejor día del vídeo largo, pero con los Shorts
   (qué día de la semana consiguen más visitas en sus primeras 48 h), en el plan de la semana.
+- [x] **Aviso de Short sin enlace** (0.119.0): si un Short recién subido no lleva al vídeo largo,
+  JARVIS lo dice una vez por Telegram (con cómo ponerlo en «Vídeo relacionado»).
+- [ ] **Racha por canal**: con dos canales, la racha de semanas publicando de cada uno (ahora es
+  una sola para los dos).
+- [ ] **Mejor hora para los Shorts**: como la mejor hora del vídeo largo, pero con los Shorts.
 - [x] **Capítulos con nombres que enganchan** (0.94.0): los títulos de las secciones del
   guion se piden pensando en los capítulos de YouTube, y el control de calidad avisa si
   algún capítulo se llama «Desarrollo», «Introducción» o «Parte 2».

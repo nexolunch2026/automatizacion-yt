@@ -504,6 +504,71 @@ def check_missed_publish(db: Session, now: datetime | None = None) -> bool:
     return True
 
 
+UNLINKED_KEY = "unlinked_shorts_alerted"  # Shorts ya avisados por no llevar al largo
+UNLINKED_RECENT = timedelta(days=14)  # solo Shorts subidos hace poco (los viejos, no)
+
+
+def check_unlinked_shorts(db: Session, now: datetime | None = None) -> int:
+    """Si un Short recién subido no tiene en la descripción el enlace a su vídeo largo,
+    JARVIS lo dice una vez (Telegram y pantalla): así no se pierde la gente que llega por
+    el Short. Devuelve cuántos avisos dejó. Si falla con un vídeo, sigue con los demás y al
+    final lo dice (Rendimiento lo enseña)."""
+    from app import agenda
+    from app.analytics import published_local
+    from app.pipeline import monetization
+
+    now = now or datetime.now()
+    try:
+        alerted = json.loads(get_setting(db, UNLINKED_KEY) or "[]")
+    except ValueError:
+        alerted = None
+    if not isinstance(alerted, list):
+        log.warning("Lista de Shorts sin enlace ya avisados dañada: se pueden repetir avisos")
+        alerted = []
+    done = {x for x in alerted if isinstance(x, str)}
+    recent: set[str] = set()  # los Shorts aún dentro de los 14 días (lo demás se olvida)
+    made, failed = 0, []
+    for project in db.scalars(select(Project).where(Project.status == "Publicado")):
+        prepared = jobs.get_result(db, project.id, "shorts") or {}
+        if not prepared.get("shorts"):
+            continue
+        try:
+            found = monetization.uploaded_shorts(db, project, {"shorts": prepared}) or {}
+        except Exception:  # noqa: BLE001 — se sigue con los demás y se dice al final
+            log.exception("No se pudieron revisar los Shorts del proyecto %s", project.id)
+            db.rollback()
+            failed.append(project.id)
+            continue
+        for short in found.get("shorts") or []:
+            if short.get("linked") is not False:
+                continue  # enlaza, o no se sabe (sin descripción leída)
+            published = published_local(short.get("published") or "")
+            if published is None or not timedelta(0) <= now - published <= UNLINKED_RECENT:
+                continue
+            recent.add(short["video_id"])
+            if short["video_id"] in done:
+                continue
+            done.add(short["video_id"])
+            # Primero se apunta: si algo falla después, se pierde un aviso en vez de repetirlo.
+            set_setting(db, UNLINKED_KEY, json.dumps(sorted(done)))
+            raw = short.get("title") or "sin título"
+            title = raw if len(raw) <= 45 else raw[:44] + "…"
+            long_title = project.title if len(project.title) <= 35 else project.title[:34] + "…"
+            log.info("Aviso de Short sin enlace: %s", short["video_id"])
+            agenda.add_reminder(
+                db,
+                f"Tu Short «{title}» no enlaza a «{long_title}». Ponlo en «Vídeo relacionado» "
+                "en YouTube Studio (si ya lo hiciste, ignora esto)",
+                now,
+            )
+            made += 1
+    if not failed and done - recent:  # olvida los que ya salieron de los 14 días
+        set_setting(db, UNLINKED_KEY, json.dumps(sorted(done & recent)))
+    if failed:
+        raise RuntimeError(f"No se pudieron revisar los Shorts de los proyectos {failed}")
+    return made
+
+
 def _recent(raw: str, now: datetime, span: timedelta) -> bool:
     """¿`raw` (fecha guardada) es de hace menos de `span`? Una fecha del futuro (reloj
     cambiado) o rara no cuenta, para no callar el aviso para siempre."""

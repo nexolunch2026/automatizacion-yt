@@ -1282,7 +1282,12 @@ def uploaded_shorts(db: Session, project: Project, results: dict) -> dict | None
             links = None
         ids = {x for x in links if isinstance(x, str)} if isinstance(links, list) else None
         shorts.append(
-            {"title": video.title, "linked": None if ids is None else bool(long_ids & ids)}
+            {
+                "title": video.title,
+                "linked": None if ids is None else bool(long_ids & ids),
+                "video_id": video.video_id,
+                "published": video.published,
+            }
         )
     return {"shorts": shorts}
 

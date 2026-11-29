@@ -158,6 +158,7 @@ def run_extras(db: Session, now: datetime) -> list[str]:
         # propósito: sin cifras nuevas no se sabe qué está subido.
         ("el recordatorio de Shorts sin subir", lambda db: coach.check_forgotten_shorts(db, now)),
         ("el aviso de vídeo sin publicar", lambda db: coach.check_missed_publish(db, now)),
+        ("el aviso de Shorts sin enlace", lambda db: coach.check_unlinked_shorts(db, now)),
     ]
     failed = []
     for name, extra in extras:
@@ -284,18 +285,24 @@ def _stat_near(stats: list[VideoStat], moment: datetime) -> VideoStat | None:
     return before[-1]
 
 
-def _published(video: Video) -> datetime | None:
-    """La fecha de publicación en hora local (YouTube la da en UTC si trae la hora)."""
-    if not video.published:
+def published_local(raw: str) -> datetime | None:
+    """Una fecha de publicación guardada («2026-10-03T15:00» en UTC o «2026-10-03») en hora
+    local. None si falta o no se entiende."""
+    if not raw:
         return None
     try:
-        published = datetime.fromisoformat(video.published[:16])
-    except ValueError:
-        log.warning("Fecha de publicación que no se entiende: %r", video.published)
+        published = datetime.fromisoformat(raw[:16])
+        if "T" in raw:
+            published = published.replace(tzinfo=UTC).astimezone().replace(tzinfo=None)
+    except (ValueError, OverflowError, OSError):
+        log.warning("Fecha de publicación que no se entiende: %r", raw)
         return None
-    if "T" in video.published:
-        published = published.replace(tzinfo=UTC).astimezone().replace(tzinfo=None)
     return published
+
+
+def _published(video: Video) -> datetime | None:
+    """La fecha de publicación de un vídeo en hora local (ver `published_local`)."""
+    return published_local(video.published or "")
 
 
 def _per_week(newer: VideoStat, older: VideoStat) -> float:

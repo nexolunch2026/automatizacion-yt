@@ -4,6 +4,15 @@ Vídeos de YouTube encontrados para mejorar el canal. Claude no puede ver los v�
 elige por el título, el canal y lo que dicen de ellos las búsquedas. Si alguno no te sirve,
 díselo y busca otros. La sesión de cada noche añade 2 o 3 nuevos arriba.
 
+## Nuevos (29 de noviembre de 2026: enlazar los Shorts al vídeo largo)
+
+- [How To Link Shorts DIRECTLY To Your Long Form Content - Related Links!](https://www.youtube.com/watch?v=-VWvclhBJvc)
+  — cómo usar «Vídeo relacionado» para que el Short lleve al vídeo largo.
+- [How to Link Full YouTube Videos to Shorts](https://www.youtube.com/watch?v=_f_Qlcvimqg)
+  — los pasos en YouTube Studio para enlazar el vídeo completo desde un Short ya subido.
+- [Should you add long-form content to your content strategy in 2026?](https://www.youtube.com/shorts/0dHVp4H5t4Q)
+  — por qué en 2026 el vídeo largo sigue siendo lo que más importa (y los Shorts lo alimentan).
+
 ## Nuevos (28 de noviembre de 2026: cuándo subir los Shorts)
 
 - [Best Time to Post YouTube Shorts](https://www.youtube.com/watch?v=iVgGgby-2B8)
