@@ -1590,8 +1590,20 @@ def learn_video_replies(db: Session, url: str) -> list[Reply]:
 def _streak_line(db: Session, now: datetime | None = None) -> list[str]:
     """La racha de semanas publicando (si falla, el mensaje sale igual, sin ella)."""
     try:
-        streak = coach.publishing_streak(db, now)
-        text = coach.streak_text(streak, coach.stats_are_fresh(db, now))
+        fresh = coach.stats_are_fresh(db, now)
+        per_channel = coach.channel_streaks(db, now)
+        if per_channel:  # con dos canales, la de cada uno (cada canal crece por su cuenta)
+            lines = []
+            for name, streak in per_channel:
+                if streak is None:
+                    text = "aún no tiene vídeos largos enlazados en Rendimiento."
+                else:
+                    # Con vídeos sin enlazar más nuevos, no se le riñe: pueden ser suyos.
+                    text = coach.streak_text(streak, fresh and not streak.get("uncertain"))
+                if text:
+                    lines.append(f"<b>{escape(name)}</b>: {escape(text)}")
+            return lines
+        text = coach.streak_text(coach.publishing_streak(db, now), fresh)
     except Exception:  # noqa: BLE001 — es un extra del mensaje
         log.exception("No se pudo calcular la racha de publicación")
         db.rollback()

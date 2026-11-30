@@ -45,15 +45,17 @@ def test_streak_alive_until_sunday_and_gap(logged_in):
     assert coach.streak_text(one).startswith("⚠️ Llevas 1 semana sin publicar")
 
 
-def test_week_plan_shows_the_streak(logged_in):
+def test_week_plan_shows_the_streak(logged_in, monkeypatch):
     from app.settings_store import set_setting
 
     create_channel(logged_in)
     with SessionLocal() as db:
         add(db, "hoyaaaaaaaa", 0)
-        set_setting(db, "analytics_last", datetime.now().isoformat(timespec="seconds"))
-        text = assistant.week_plan_reply(db).text
-    assert "🔥 Racha: 1 semana seguida con vídeo largo." in text
+        set_setting(db, "analytics_last", NOW.isoformat(timespec="seconds"))
+        assert assistant._streak_line(db, NOW) == ["🔥 Racha: 1 semana seguida con vídeo largo."]
+        # y el plan de la semana lleva esa línea
+        monkeypatch.setattr(assistant, "_streak_line", lambda db, now=None: ["🔥 Racha: X"])
+        assert "🔥 Racha: X" in assistant.week_plan_reply(db).text
 
 
 def test_old_stats_do_not_claim_a_missing_video(logged_in):

@@ -13,7 +13,7 @@ import logging
 import re
 from datetime import datetime, timedelta
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app import jobs
@@ -648,25 +648,40 @@ def _week(day: datetime) -> tuple[int, int]:
     return year, week
 
 
-def publishing_streak(db: Session, now: datetime | None = None) -> dict | None:
+def publishing_streak(
+    db: Session, now: datetime | None = None, channel_id: int | None = None
+) -> dict | None:
     """Cuántas semanas seguidas (lunes a domingo) se ha publicado al menos un vídeo largo.
     Si esta semana aún no hay, la racha sigue viva hasta el domingo. None si no hay
-    ningún vídeo largo publicado todavía. {"weeks", "this_week", "weeks_without"}."""
+    ningún vídeo largo publicado todavía. {"weeks", "this_week", "weeks_without"}.
+    Con `channel_id`, solo los de ese canal: los enlazados a uno de sus proyectos (los
+    sueltos solo cuentan si hay un único canal). Si hay vídeos sueltos más nuevos que el
+    último del canal, puede que sean suyos: se marca "uncertain"."""
     from app.analytics import _published
     from app.pipeline.end_screen import _is_short_title, _short_titles
 
     now = now or datetime.now()
     short_titles = _short_titles(db)
-    short_projects = {p.id for p in db.scalars(select(Project).where(Project.duration == "Short"))}
-    weeks = set()
+    projects = list(db.scalars(select(Project)))
+    short_projects = {p.id for p in projects if p.duration == "Short"}
+    channel_of = {p.id: p.channel_id for p in projects}
+    single = (db.scalar(select(func.count()).select_from(Channel)) or 0) <= 1
+    weeks: set[tuple[int, int]] = set()
+    loose: set[tuple[int, int]] = set()  # semanas con vídeos sin canal conocido
     for video in db.scalars(select(Video)):
-        if "#short" in (video.title or "").lower() or video.project_id in short_projects:
+        title = video.title or ""
+        if "#short" in title.lower() or video.project_id in short_projects:
             continue
-        if _is_short_title(video.title or "", short_titles):
+        if _is_short_title(title, short_titles):
             continue
         published = _published(video)
-        if published is not None and published <= now:
+        if published is None or published > now:
+            continue
+        owner = channel_of.get(video.project_id)  # None: suelto (o su proyecto se borró)
+        if channel_id is None or owner == channel_id or (owner is None and single):
             weeks.add(_week(published))
+        elif owner is None:
+            loose.add(_week(published))
     if not weeks:
         return None
     this_week = _week(now) in weeks
@@ -681,7 +696,19 @@ def publishing_streak(db: Session, now: datetime | None = None) -> dict | None:
     while _week(day) > last:
         weeks_without += 1
         day -= timedelta(days=7)
-    return {"weeks": streak, "this_week": this_week, "weeks_without": weeks_without}
+    found = {"weeks": streak, "this_week": this_week, "weeks_without": weeks_without}
+    if loose and max(loose) > last:
+        found["uncertain"] = True
+    return found
+
+
+def channel_streaks(db: Session, now: datetime | None = None) -> list[tuple[str, dict]]:
+    """Con dos canales o más: la racha de cada uno (None si aún no tiene ningún vídeo
+    largo enlazado)."""
+    channels = db.scalars(select(Channel).order_by(Channel.id)).all()
+    if len(channels) < 2:
+        return []
+    return [(channel.name, publishing_streak(db, now, channel.id)) for channel in channels]
 
 
 def streak_text(streak: dict | None, fresh: bool = True) -> str:

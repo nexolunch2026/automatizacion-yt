@@ -4,6 +4,15 @@ Vídeos de YouTube encontrados para mejorar el canal. Claude no puede ver los v�
 elige por el título, el canal y lo que dicen de ellos las búsquedas. Si alguno no te sirve,
 díselo y busca otros. La sesión de cada noche añade 2 o 3 nuevos arriba.
 
+## Nuevos (30 de noviembre de 2026: llevar dos canales a la vez)
+
+- [How I'm Building TWO YouTube Channels at Once](https://www.youtube.com/watch?v=oVCaY6UhUH8)
+  — alguien que lleva dos canales a la vez cuenta cómo se organiza (como tú con ModoOffside).
+- [How to Manage 5 Automation Channels Without Going Crazy](https://www.youtube.com/watch?v=Q33iPNe5O94)
+  — cómo llevar varios canales sin quemarse: rutinas y qué no hacer.
+- [Stop Wasting Hours on Faceless Videos That Flop, Do This Instead](https://www.youtube.com/watch?v=W5cQJK7-nGs)
+  — en qué poner el tiempo para que los vídeos sin cara no se queden sin visitas.
+
 ## Nuevos (29 de noviembre de 2026: enlazar los Shorts al vídeo largo)
 
 - [How To Link Shorts DIRECTLY To Your Long Form Content - Related Links!](https://www.youtube.com/watch?v=-VWvclhBJvc)

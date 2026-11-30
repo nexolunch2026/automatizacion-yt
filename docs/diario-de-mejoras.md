@@ -2,6 +2,18 @@
 
 Lo que se ha hecho en cada sesión, explicado para Simón. Lo más nuevo, arriba.
 
+## 2026-11-30 — Versión 0.120: racha de cada canal
+
+- Con dos canales, JARVIS ya no mezcla la **racha** de los dos: ahora te dice la de **cada
+  canal** por separado (por ejemplo, Anatomía De Una Marca 3 semanas seguidas y ModoOffside 1).
+- Si un canal lleva semanas sin vídeo largo, te lo dice para ese canal en concreto.
+- Para que cuente, el vídeo tiene que estar **enlazado a su proyecto** en Rendimiento (si no,
+  el programa no sabe de qué canal es).
+- Dónde verlo: escribe a JARVIS **«plan de la semana»**; también sale en el **resumen del
+  domingo**.
+- Con un solo canal, todo sale como antes.
+- Todavía **no llega con «Actualizar»**: escribe «publícalo» y te llega todo junto.
+
 ## 2026-11-29 — Versión 0.119.1: Radar de historias
 
 Dos historias nuevas en el **banco de ideas** (pídeselas a JARVIS con «banco de ideas»):
