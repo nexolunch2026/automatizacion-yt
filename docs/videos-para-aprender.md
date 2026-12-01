@@ -4,6 +4,15 @@ Vídeos de YouTube encontrados para mejorar el canal. Claude no puede ver los v�
 elige por el título, el canal y lo que dicen de ellos las búsquedas. Si alguno no te sirve,
 díselo y busca otros. La sesión de cada noche añade 2 o 3 nuevos arriba.
 
+## Nuevos (1 de diciembre de 2026: los primeros 3 segundos del Short)
+
+- [the 3-Second Hook Rule to Double Retention](https://www.youtube.com/watch?v=VDLd_vlDdOo)
+  — la regla de los 3 primeros segundos para que la gente no pase de largo tu Short.
+- [How to Instantly Hook Viewers in the First 3 Seconds of Your Short-Form Videos](https://www.youtube.com/watch?v=g2k0pl0Xs7I)
+  — ejemplos de cómo empezar un vídeo corto para enganchar al instante.
+- [How to Use Hooks in the First 3 Seconds (2026)](https://www.youtube.com/watch?v=UOs7t4-pmnw)
+  — ganchos de 2026: preguntas sin responder y una imagen que llame la atención.
+
 ## Nuevos (30 de noviembre de 2026: llevar dos canales a la vez)
 
 - [How I'm Building TWO YouTube Channels at Once](https://www.youtube.com/watch?v=oVCaY6UhUH8)

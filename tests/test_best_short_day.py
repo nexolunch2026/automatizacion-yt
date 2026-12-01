@@ -43,7 +43,7 @@ def test_program_titles_few_and_similar():
 def test_week_plan_shows_it(logged_in, monkeypatch):
     create_channel(logged_in)
     good = {"status": "best", "day": 1, "text": "Tus Shorts que salen en martes van mejor."}
-    monkeypatch.setattr(best_day, "short_advice", lambda db: good)
+    monkeypatch.setattr(best_day, "short_advices", lambda db: (good, None))
     with SessionLocal() as db:
         assert "📱 Tus Shorts que salen en martes van mejor." in assistant.week_plan_reply(db).text
 
@@ -57,4 +57,42 @@ def test_a_failure_does_not_break_the_plan(logged_in, monkeypatch):
     monkeypatch.setattr(best_day, "best_short_day", boom)
     with SessionLocal() as db:
         assert best_day.short_advice(db) is None
+        assert "Plan de la semana" in assistant.week_plan_reply(db).text
+
+
+def hrow(hour, views, title="Kodak en 60 segundos #shorts"):
+    return row(2, views, title=title, hour=hour)
+
+
+def test_best_hour_for_shorts():
+    rows = [hrow(20, 900) for _ in range(4)] + [hrow(10, 300) for _ in range(4)]
+    rows += [hrow(10, 9000, title="Vídeo largo")]  # no es un Short
+    found = best_day.best_short_hour(rows, set())
+    assert found["status"] == "best" and found["hour"] == 20
+    assert found["text"].startswith("Tus Shorts que salen por la noche consiguen unas 900")
+    assert found["text"].endswith("súbelos sobre las 20:00.")
+    assert best_day.best_short_hour(rows[:5], set())["status"] == "few"
+    night = [hrow(3, 900) for _ in range(8)] + [hrow(10, 100) for _ in range(8)]
+    assert best_day.best_short_hour(night, set())["status"] == "one_band"  # madrugada no
+
+
+def test_week_plan_shows_the_shorts_hour(logged_in, monkeypatch):
+    create_channel(logged_in)
+    good = {"status": "best", "hour": 20, "text": "Tus Shorts de la noche van mejor."}
+    monkeypatch.setattr(best_day, "short_advices", lambda db: (None, good))
+    with SessionLocal() as db:
+        assert "🕒📱 Tus Shorts de la noche van mejor." in assistant.week_plan_reply(db).text
+
+
+def test_shorts_hour_failure_does_not_break_the_plan(logged_in, monkeypatch):
+    create_channel(logged_in)
+
+    def boom(*args, **kwargs):
+        raise RuntimeError("fallo")
+
+    monkeypatch.setattr(best_day, "best_short_hour", boom)
+    with SessionLocal() as db:
+        assert best_day.short_hour_advice(db) is None
+        day, hour = best_day.short_advices(db)  # falla la hora: el día sale igual
+        assert hour is None and day["status"] == "few"
         assert "Plan de la semana" in assistant.week_plan_reply(db).text

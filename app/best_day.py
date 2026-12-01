@@ -158,6 +158,47 @@ def short_advice(db: Session) -> dict | None:
         return None
 
 
+def short_advices(db: Session) -> tuple[dict | None, dict | None]:
+    """El mejor día y la mejor hora para los Shorts, leyendo las cifras una sola vez. Si uno
+    falla, se apunta en el registro y sale el otro (el plan de la semana sale igual).
+    Solo los de estado «best» traen texto."""
+    from app.coach import SHORTS_DAYS
+
+    try:
+        from app.analytics import video_rows
+        from app.pipeline.end_screen import _short_titles
+
+        rows, titles = video_rows(db), _short_titles(db)
+    except Exception:
+        log.exception("No se pudieron leer las cifras de los Shorts para el plan")
+        db.rollback()  # solo lee: deja la sesión lista para el resto del plan
+        return None, None
+    day = hour = None
+    try:
+        day = best_short_day(rows, titles, SHORTS_DAYS)
+    except Exception:
+        log.exception("No se pudo calcular el mejor día para los Shorts")
+    try:
+        hour = best_short_hour(rows, titles)
+    except Exception:
+        log.exception("No se pudo calcular la mejor hora para los Shorts")
+    return day, hour
+
+
+def short_hour_advice(db: Session) -> dict | None:
+    """El consejo de la mejor hora para los Shorts (plan de la semana). Si falla, se apunta
+    en el registro y el plan sale igual, sin él."""
+    try:
+        from app.analytics import video_rows
+        from app.pipeline.end_screen import _short_titles
+
+        return best_short_hour(video_rows(db), _short_titles(db))
+    except Exception:
+        log.warning("No se pudo calcular la mejor hora para los Shorts", exc_info=True)
+        db.rollback()  # solo lee: deja la sesión lista para el resto del plan
+        return None
+
+
 def advice(db: Session, current_day: int) -> dict | None:
     """El consejo para la página Semana y JARVIS. Si las cifras fallan, se apunta en el
     registro y no se enseña nada: el plan de la semana tiene que salir igual."""
@@ -183,31 +224,22 @@ def _band(hour: int) -> int | None:
     return next((i for i, (_, start, end, _h) in enumerate(BANDS) if start <= hour < end), None)
 
 
-def best_hour(rows: list[dict], current_hour: int) -> dict:
-    """Igual que el mejor día, pero por franjas del día (mañana, mediodía, tarde, noche).
-    {"status": "few" | "one_band" | "same" | "best", "text", "hour"}."""
-    # De madrugada no se propone publicar: esos vídeos no entran en la comparación.
-    usable = [
-        r for r in _usable(rows) if isinstance(r.get("hour"), int) and _band(r["hour"]) is not None
-    ]
-    if len(usable) < MIN_VIDEOS:
-        return {"status": "few", "hour": None, "text": ""}  # ya lo explica el mejor día
+def _in_bands(rows: list[dict]) -> list[dict]:
+    """Los que tienen hora y no son de madrugada (de madrugada no se propone publicar)."""
+    return [r for r in rows if isinstance(r.get("hour"), int) and _band(r["hour"]) is not None]
+
+
+def _compare_bands(usable: list[dict]) -> dict:
+    """La franja con más visitas en 48 h frente a las demás. {"status": "one_band" | "few" |
+    "same" | "best", "band", "value", "ratio", "count"}."""
     by_band: dict[int, list[int]] = {}
     for r in usable:
         by_band.setdefault(_band(r["hour"]), []).append(r["views_48h"])
     counted = {b: median(v) for b, v in by_band.items() if len(v) >= MIN_PER_DAY}
     if len(by_band) == 1:
-        return {
-            "status": "one_band",
-            "hour": None,
-            "text": "Casi siempre publicas a la misma hora, así que no hay con qué comparar.",
-        }
+        return {"status": "one_band"}
     if len(counted) < 2:
-        return {
-            "status": "few",
-            "hour": None,
-            "text": "Aún hay pocos vídeos en cada franja horaria para saber cuál te va mejor.",
-        }
+        return {"status": "few"}
     band, value = max(counted.items(), key=lambda item: item[1])
     others = [
         r["views_48h"] for r in usable if _band(r["hour"]) in counted and _band(r["hour"]) != band
@@ -215,15 +247,41 @@ def best_hour(rows: list[dict], current_hour: int) -> dict:
     normal = median(others) if others else 0
     ratio = value / normal if normal else 0
     if ratio < RATIO:
+        return {"status": "same"}
+    return {"status": "best", "band": band, "value": value, "ratio": ratio,
+            "count": len(by_band[band])}  # fmt: skip
+
+
+def best_hour(rows: list[dict], current_hour: int) -> dict:
+    """Igual que el mejor día, pero por franjas del día (mañana, mediodía, tarde, noche).
+    {"status": "few" | "one_band" | "same" | "best", "text", "hour"}."""
+    usable = _in_bands(_usable(rows))
+    if len(usable) < MIN_VIDEOS:
+        return {"status": "few", "hour": None, "text": ""}  # ya lo explica el mejor día
+    found = _compare_bands(usable)
+    if found["status"] == "one_band":
+        return {
+            "status": "one_band",
+            "hour": None,
+            "text": "Casi siempre publicas a la misma hora, así que no hay con qué comparar.",
+        }
+    if found["status"] == "few":
+        return {
+            "status": "few",
+            "hour": None,
+            "text": "Aún hay pocos vídeos en cada franja horaria para saber cuál te va mejor.",
+        }
+    if found["status"] == "same":
         return {
             "status": "same",
             "hour": None,
             "text": "La hora no cambia mucho tus visitas: sigue con tu hora de siempre.",
         }
+    band, value, ratio = found["band"], found["value"], found["ratio"]
     name, _start, _end, hour = BANDS[band]
     text = (
         f"Tus vídeos que salen {name} consiguen unas {round(value)} visitas en 48 h (de "
-        f"{len(by_band[band])} vídeos), un {round((ratio - 1) * 100)} % más que a otras horas."
+        f"{found['count']} vídeos), un {round((ratio - 1) * 100)} % más que a otras horas."
     )
     if _band(current_hour) != band:
         text += f" Ahora publicas a las {current_hour}:00: prueba a las {hour}:00 unas semanas."
@@ -231,6 +289,24 @@ def best_hour(rows: list[dict], current_hour: int) -> dict:
         text += " Ya publicas en esa franja: sigue así."
     return {"status": "best", "hour": hour, "ratio": round(ratio, 1), "text": text,
             "change": _band(current_hour) != band}  # fmt: skip
+
+
+def best_short_hour(rows: list[dict], short_titles: set[str]) -> dict:
+    """Como `best_hour`, pero con los Shorts: en qué franja del día consiguen más visitas en
+    sus primeras 48 h. Solo da texto cuando una franja destaca claramente."""
+    usable = _in_bands(_short_rows(rows, short_titles))
+    if len(usable) < SHORT_MIN_VIDEOS:
+        return {"status": "few", "hour": None, "text": ""}
+    found = _compare_bands(usable)
+    if found["status"] != "best":
+        return {"status": found["status"], "hour": None, "text": ""}
+    name, _start, _end, hour = BANDS[found["band"]]
+    text = (
+        f"Tus Shorts que salen {name} consiguen unas {round(found['value'])} visitas en 48 h "
+        f"(de {found['count']}), un {round((found['ratio'] - 1) * 100)} % más que a otras "
+        f"horas: súbelos sobre las {hour}:00."
+    )
+    return {"status": "best", "hour": hour, "ratio": round(found["ratio"], 1), "text": text}
 
 
 def advice_both(

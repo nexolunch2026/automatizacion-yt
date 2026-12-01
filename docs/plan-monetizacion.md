@@ -193,7 +193,7 @@ añadir ideas cuando quiera (escribiéndoselo a Claude).
   JARVIS lo dice una vez por Telegram (con cómo ponerlo en «Vídeo relacionado»).
 - [x] **Racha por canal** (0.120.0): con dos canales, la racha de semanas publicando de cada uno (ahora es
   una sola para los dos).
-- [ ] **Mejor hora para los Shorts**: como la mejor hora del vídeo largo, pero con los Shorts.
+- [x] **Mejor hora para los Shorts** (0.121.0): como la mejor hora del vídeo largo, pero con los Shorts.
 - [x] **Capítulos con nombres que enganchan** (0.94.0): los títulos de las secciones del
   guion se piden pensando en los capítulos de YouTube, y el control de calidad avisa si
   algún capítulo se llama «Desarrollo», «Introducción» o «Parte 2».

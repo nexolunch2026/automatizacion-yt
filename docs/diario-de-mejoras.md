@@ -2,6 +2,17 @@
 
 Lo que se ha hecho en cada sesión, explicado para Simón. Lo más nuevo, arriba.
 
+## 2026-12-01 — Versión 0.121: mejor hora para los Shorts
+
+- Además del mejor día, el programa mira ahora **a qué hora del día les va mejor a tus
+  Shorts** (mañana, mediodía, tarde o noche), con las visitas de sus primeras 48 horas.
+- Si una franja destaca claramente, el **plan de la semana** de JARVIS te lo dice: «🕒📱 Tus
+  Shorts que salen por la noche consiguen unas 900 visitas… súbelos sobre las 20:00».
+- Necesita al menos **8 Shorts** con sus cifras y con la hora exacta; antes no dice nada.
+- Dónde verlo: escribe a JARVIS **«plan de la semana»**.
+- La lista de mejoras queda terminada: la próxima noche se añaden 3 nuevas.
+- Todavía **no llega con «Actualizar»**: escribe «publícalo» y te llega todo junto.
+
 ## 2026-11-30 — Versión 0.120: racha de cada canal
 
 - Con dos canales, JARVIS ya no mezcla la **racha** de los dos: ahora te dice la de **cada
