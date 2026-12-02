@@ -2,6 +2,17 @@
 
 Lo que se ha hecho en cada sesión, explicado para Simón. Lo más nuevo, arriba.
 
+## 2026-12-02 — Versión 0.122: aviso de bajón de visitas
+
+- Si en los **últimos 7 días** tus vídeos consiguen **mucho menos** (un 40 % o más) que en los 7
+  anteriores, **JARVIS te lo dice** por Telegram y en su pantalla, sin esperar al domingo.
+- Te dice cuántas visitas llevas, cuánto han bajado y qué mirar: en Rendimiento, qué vídeo cayó,
+  y probar otra miniatura.
+- Avisa **una vez por semana** como mucho, y nunca el domingo (ese día ya lo cuenta el resumen).
+- Solo cuando la semana anterior tuvo al menos 100 visitas (si no, cualquier cosa parece bajón).
+- La lista de mejoras estaba terminada: añadí 3 nuevas (esta y dos más).
+- Todavía **no llega con «Actualizar»**: escribe «publícalo» y te llega todo junto.
+
 ## 2026-12-01 — Versión 0.121: mejor hora para los Shorts
 
 - Además del mejor día, el programa mira ahora **a qué hora del día les va mejor a tus

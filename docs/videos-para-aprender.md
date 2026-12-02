@@ -4,6 +4,15 @@ Vídeos de YouTube encontrados para mejorar el canal. Claude no puede ver los v�
 elige por el título, el canal y lo que dicen de ellos las búsquedas. Si alguno no te sirve,
 díselo y busca otros. La sesión de cada noche añade 2 o 3 nuevos arriba.
 
+## Nuevos (2 de diciembre de 2026: qué hacer si bajan las visitas)
+
+- [Why Your YouTube Views Are Down (And How to Fix It)](https://www.youtube.com/watch?v=SKW5JRZjX-Q)
+  — por qué bajan las visitas y qué cambiar (título, miniatura y el inicio del vídeo).
+- [Why Your Views Are Down in 2026](https://www.youtube.com/watch?v=wJzoo9e2rZA)
+  — las razones más comunes en 2026, para no asustarse por una mala semana.
+- [Why Your Views Are Down (YouTube Just Confirmed It)](https://www.youtube.com/watch?v=kt1gIzJ1YCE)
+  — qué mirar en Estadísticas (impresiones o clics) para saber dónde está el problema.
+
 ## Nuevos (1 de diciembre de 2026: los primeros 3 segundos del Short)
 
 - [the 3-Second Hook Rule to Double Retention](https://www.youtube.com/watch?v=VDLd_vlDdOo)

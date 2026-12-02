@@ -149,7 +149,7 @@ def run_extras(db: Session, now: datetime) -> list[str]:
     """Lo que se hace después de leer las cifras (enlazar vídeos y los avisos de JARVIS).
     Cada uno por separado: si uno falla, los demás siguen. Los que fallan se apuntan para
     decirlo en Rendimiento (y no solo en la ventana negra). Devuelve sus nombres."""
-    from app import coach
+    from app import coach, weekly_summary
 
     extras = [
         ("enlazar los vídeos con sus proyectos", link_projects),
@@ -159,6 +159,7 @@ def run_extras(db: Session, now: datetime) -> list[str]:
         ("el recordatorio de Shorts sin subir", lambda db: coach.check_forgotten_shorts(db, now)),
         ("el aviso de vídeo sin publicar", lambda db: coach.check_missed_publish(db, now)),
         ("el aviso de Shorts sin enlace", lambda db: coach.check_unlinked_shorts(db, now)),
+        ("el aviso de bajón de visitas", lambda db: weekly_summary.check_drop(db, now)),
     ]
     failed = []
     for name, extra in extras:

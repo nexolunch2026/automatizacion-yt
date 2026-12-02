@@ -138,3 +138,75 @@ def tip(data: dict) -> str:
     if data["best"]:
         return f"Lo que más tiró fue «{data['best']['title']}»: el próximo, de ese estilo."
     return "Publica tu vídeo de la semana el día de siempre: la constancia también cuenta."
+
+
+DROP_SHARE = 0.4  # avisa si la semana lleva un 40 % menos de visitas que la anterior
+DROP_MIN = 100  # y la anterior tuvo al menos estas (con menos, cualquier cosa es «bajón»)
+DROP_KEY = "views_drop_week"  # la semana (ISO) en que ya se avisó
+
+
+def _drop_numbers(db: Session, now: datetime) -> tuple[int, int] | None:
+    """Visitas de los últimos 7 días y de los 7 anteriores. Solo cuentan los vídeos
+    publicados hace más de 2 semanas (uno nuevo baja solo tras su primera semana: eso no
+    es un bajón) y que tienen fotos justo en las tres fechas que se comparan: hoy (de
+    hace menos de 12 h), hace 7 y hace 14 días (de ese día). Así un PC apagado, un canal
+    que no se pudo leer o un vídeo que ya no sale en la lista no parecen un bajón.
+    None si no queda ningún vídeo con el que comparar."""
+    from app.analytics import published_local
+
+    old = set()
+    for video in db.scalars(select(Video)):
+        published = published_local(video.published or "")
+        if published is not None and published <= now - 2 * WEEK:
+            old.add(video.video_id)
+    windows = (
+        (now - timedelta(hours=12), now),
+        (now - WEEK - timedelta(days=1), now - WEEK),
+        (now - 2 * WEEK - timedelta(days=1), now - 2 * WEEK),
+    )
+    views = previous = 0
+    counted = 0
+    for vid, seq in _snapshots(db, now).items():
+        if vid not in old:
+            continue
+        if not all(any(start <= taken <= end for taken, _ in seq) for start, end in windows):
+            continue  # le faltan fotos en alguna de las fechas: no se puede comparar bien
+        counted += 1
+        views += _gain(seq, now - WEEK, now, "")
+        previous += _gain(seq, now - 2 * WEEK, now - WEEK, "")
+    return (views, previous) if counted else None
+
+
+def check_drop(db: Session, now: datetime | None = None) -> bool:
+    """Si las visitas de los últimos 7 días caen mucho frente a los 7 anteriores (en los
+    vídeos que ya tenían más de 2 semanas), JARVIS lo dice una vez esa semana (Telegram y
+    pantalla), con qué mirar. El domingo no: ya lo cuenta el resumen de la semana. Se llama
+    tras leer las cifras de YouTube."""
+    from app import agenda
+    from app.settings_store import get_setting, set_setting
+    from app.skills import number
+
+    now = now or datetime.now()
+    if now.weekday() == 6:
+        return False
+    year, week, _ = now.isocalendar()
+    this_week = f"{year}-W{week:02}"
+    if get_setting(db, DROP_KEY) == this_week:
+        return False
+    numbers = _drop_numbers(db, now)
+    if numbers is None:
+        return False
+    views, previous = numbers
+    if previous < DROP_MIN or views > previous * (1 - DROP_SHARE):
+        return False
+    pct = round((1 - views / previous) * 100)
+    # Primero se apunta: si algo falla después, se pierde un aviso en vez de repetirlo.
+    set_setting(db, DROP_KEY, this_week)
+    agenda.add_reminder(
+        db,
+        f"Tus visitas bajan: {number(views)} en los últimos 7 días, un {pct} % menos "
+        f"que los 7 anteriores ({number(previous)}). Mira en Rendimiento qué vídeo "
+        "cayó y prueba otra miniatura",
+        now,
+    )
+    return True
