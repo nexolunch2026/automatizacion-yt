@@ -2,6 +2,18 @@
 
 Lo que se ha hecho en cada sesión, explicado para Simón. Lo más nuevo, arriba.
 
+## 2026-12-02 — Versión 0.122.1: revisión de salud
+
+- Arreglado: si JARVIS ya te había avisado de un **Short sin enlace al vídeo largo**, y en una
+  lectura de cifras YouTube no traía su descripción, el programa «olvidaba» el aviso y te lo
+  podía **repetir**. Ya no.
+- Arreglado: si fallaba el paso de **enlazar los vídeos con sus proyectos**, JARVIS podía
+  decirte «hoy no veo tu vídeo en YouTube» aunque sí estuviera. Ahora, si ese paso falla, esos
+  avisos esperan a la próxima lectura (y Rendimiento dice que algo falló).
+- Revisión de seguridad (Telegram, Rendimiento, avisos de la pantalla de JARVIS): sin problemas.
+- Las alertas de CodeQL siguen sin poder leerse desde aquí (GitHub no da permiso).
+- Todavía **no llega con «Actualizar»**: escribe «publícalo» y te llega todo junto.
+
 ## 2026-12-02 — Versión 0.122: aviso de bajón de visitas
 
 - Si en los **últimos 7 días** tus vídeos consiguen **mucho menos** (un 40 % o más) que en los 7

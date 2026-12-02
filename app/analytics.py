@@ -161,8 +161,18 @@ def run_extras(db: Session, now: datetime) -> list[str]:
         ("el aviso de Shorts sin enlace", lambda db: coach.check_unlinked_shorts(db, now)),
         ("el aviso de bajón de visitas", lambda db: weekly_summary.check_drop(db, now)),
     ]
+    # Estos avisos se fían de que los vídeos ya estén enlazados con su proyecto: si enlazar
+    # falló, podrían decir algo falso («no lo veo en YouTube»), así que esperan a la próxima.
+    needs_links = {
+        "el recordatorio de Shorts sin subir",
+        "el aviso de vídeo sin publicar",
+        "el aviso de Shorts sin enlace",
+    }
     failed = []
     for name, extra in extras:
+        if name in needs_links and "enlazar los vídeos con sus proyectos" in failed:
+            failed.append(name)
+            continue
         try:
             extra(db)
         except Exception:  # noqa: BLE001 — las cifras ya están guardadas; se apunta abajo

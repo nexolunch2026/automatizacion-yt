@@ -540,14 +540,14 @@ def check_unlinked_shorts(db: Session, now: datetime | None = None) -> int:
             failed.append(project.id)
             continue
         for short in found.get("shorts") or []:
-            if short.get("linked") is not False:
-                continue  # enlaza, o no se sabe (sin descripción leída)
             published = published_local(short.get("published") or "")
             if published is None or not timedelta(0) <= now - published <= UNLINKED_RECENT:
                 continue
+            # Se recuerda mientras esté dentro de los 14 días, aunque esta vez no se sepa si
+            # enlaza: si no, una lectura sin descripción haría repetir el aviso.
             recent.add(short["video_id"])
-            if short["video_id"] in done:
-                continue
+            if short.get("linked") is not False or short["video_id"] in done:
+                continue  # enlaza, no se sabe (sin descripción leída) o ya se avisó
             done.add(short["video_id"])
             # Primero se apunta: si algo falla después, se pierde un aviso en vez de repetirlo.
             set_setting(db, UNLINKED_KEY, json.dumps(sorted(done)))
