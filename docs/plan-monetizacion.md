@@ -196,7 +196,7 @@ añadir ideas cuando quiera (escribiéndoselo a Claude).
 - [x] **Mejor hora para los Shorts** (0.121.0): como la mejor hora del vídeo largo, pero con los Shorts.
 - [x] **Aviso de bajón de visitas** (0.122.0): si en los últimos 7 días tus visitas caen mucho
   (un 40 % o más) frente a los 7 anteriores, JARVIS lo dice una vez esa semana con qué mirar.
-- [ ] **Vídeo listo que se queda sin publicar**: si un vídeo lleva más de 2 semanas terminado
+- [x] **Vídeo listo que se queda sin publicar** (0.123.0): si un vídeo lleva más de 2 semanas terminado
   y sin subir, el plan de la semana lo recuerda (el trabajo hecho no da visitas en el cajón).
 - [ ] **Los Shorts que mejor van**: en el resumen del domingo, el Short que más visitas sumó
   esa semana (para saber qué tipo de Short repetir).

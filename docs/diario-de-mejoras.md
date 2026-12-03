@@ -2,6 +2,17 @@
 
 Lo que se ha hecho en cada sesión, explicado para Simón. Lo más nuevo, arriba.
 
+## 2026-12-03 — Versión 0.123: vídeo terminado que se queda en el cajón
+
+- Si un vídeo lleva **más de 2 semanas terminado** (con la versión final montada) y todavía
+  **no consta en YouTube**, el **plan de la semana** de JARVIS te lo recuerda: «📦 «Kodak» lleva
+  20 días terminado y no consta en YouTube: súbelo esta semana».
+- Si hay varios, te dice el más antiguo y cuántos más hay.
+- Si ya lo subiste, enlázalo en **Rendimiento** y deja de salir. Si lo marcaste como
+  «Programado» (ya programado en YouTube Studio), tampoco sale.
+- Dónde verlo: escribe a JARVIS **«plan de la semana»**.
+- Todavía **no llega con «Actualizar»**: escribe «publícalo» y te llega todo junto.
+
 ## 2026-12-02 — Versión 0.122.1: revisión de salud
 
 - Arreglado: si JARVIS ya te había avisado de un **Short sin enlace al vídeo largo**, y en una

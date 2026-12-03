@@ -17,7 +17,7 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app import jobs
-from app.models import JOB_LABELS, Channel, Project, Video
+from app.models import JOB_LABELS, Channel, Project, StageResult, Video
 from app.pipeline.monetization import project_review, summary_text, video_seconds
 from app.settings_store import get_setting, set_setting
 
@@ -298,6 +298,31 @@ def ready_to_upload(db: Session) -> list[Project]:
         if "final" in edit.get("renders", {}):
             ready.append(project)
     return ready
+
+
+STALE_READY = timedelta(days=14)  # terminado hace más de esto y sin subir: se recuerda
+
+
+def stale_ready(db: Session, now: datetime | None = None) -> list[tuple[Project, int]]:
+    """Vídeos con la versión final montada hace más de 2 semanas que aún no están en
+    YouTube: el trabajo hecho no da visitas en el cajón. (Proyecto, días), el más viejo
+    primero. `now` en UTC, como la hora que guarda la base de datos en `updated_at`."""
+    from datetime import UTC
+
+    now = now or datetime.now(UTC).replace(tzinfo=None)
+    found = []
+    for project in ready_to_upload(db):
+        if project.status == "Programado":
+            continue  # ya está programado en YouTube Studio: no está «en el cajón»
+        row = db.scalar(
+            select(StageResult).where(
+                StageResult.project_id == project.id, StageResult.stage == "edit"
+            )
+        )
+        finished = row.updated_at if row is not None else None
+        if finished is not None and now - finished >= STALE_READY:
+            found.append((project, (now - finished).days))
+    return sorted(found, key=lambda item: -item[1])
 
 
 UPLOADED_KEY = "shorts_uploaded"  # Shorts que ya subiste («proyecto:número»)

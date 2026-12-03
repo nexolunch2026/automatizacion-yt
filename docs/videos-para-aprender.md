@@ -4,6 +4,15 @@ Vídeos de YouTube encontrados para mejorar el canal. Claude no puede ver los v�
 elige por el título, el canal y lo que dicen de ellos las búsquedas. Si alguno no te sirve,
 díselo y busca otros. La sesión de cada noche añade 2 o 3 nuevos arriba.
 
+## Nuevos (3 de diciembre de 2026: publicar sin falta aunque haya poco tiempo)
+
+- [No Time for YouTube? This Is How Beginners Actually Stay Consistent](https://www.youtube.com/watch?v=uWr04m-SbLE)
+  — cómo publicar cada semana cuando trabajas y tienes poco tiempo (como en la cocina).
+- [how I make videos every week (without overcomplicating it)](https://www.youtube.com/watch?v=HgKlGdmHYuI)
+  — un sistema sencillo para sacar un vídeo por semana sin complicarse.
+- [How to Batch Create Storytelling Content (Even with a Busy Life)](https://www.youtube.com/watch?v=5XAcXlo70IM)
+  — preparar varios vídeos de historias de una vez y dejarlos programados.
+
 ## Nuevos (2 de diciembre de 2026: qué hacer si bajan las visitas)
 
 - [Why Your YouTube Views Are Down (And How to Fix It)](https://www.youtube.com/watch?v=SKW5JRZjX-Q)

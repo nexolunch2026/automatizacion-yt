@@ -1587,6 +1587,26 @@ def learn_video_replies(db: Session, url: str) -> list[Reply]:
     ]
 
 
+def _stale_ready_lines(db: Session, now: datetime | None = None) -> list[str]:
+    """Vídeos terminados hace más de 2 semanas y sin subir (si falla, el plan sale igual)."""
+    try:
+        stale = coach.stale_ready(db, now)
+    except Exception:  # noqa: BLE001 — es un extra del plan
+        log.exception("No se pudieron revisar los vídeos terminados sin subir")
+        db.rollback()
+        return []
+    if not stale:
+        return []
+    project, days = stale[0]
+    more = (
+        f" (y {len(stale) - 1} vídeo{'' if len(stale) == 2 else 's'} más)" if len(stale) > 1 else ""
+    )
+    return [
+        f"📦 «{escape(project.title)}» lleva {days} días terminado y no consta en YouTube{more}: "
+        "súbelo esta semana (si ya está subido, enlázalo en Rendimiento)."
+    ]
+
+
 def _streak_line(db: Session, now: datetime | None = None) -> list[str]:
     """La racha de semanas publicando (si falla, el mensaje sale igual, sin ella)."""
     try:
@@ -1645,6 +1665,7 @@ def week_plan_reply(db: Session) -> Reply:
         lines.append("📱 No hay Shorts preparados: sácalos de tu último vídeo (pestaña Shorts).")
     lines.append(f"📚 Hoy, 30 minutos para aprender: {escape(plan['learning'])}.")
     lines += _streak_line(db)
+    lines += _stale_ready_lines(db)
     lines += _channel_plan_lines(db)
     day = agenda.WEEKDAYS[plan["publish_day"]]
     lines.append(
