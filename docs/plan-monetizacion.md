@@ -198,7 +198,7 @@ añadir ideas cuando quiera (escribiéndoselo a Claude).
   (un 40 % o más) frente a los 7 anteriores, JARVIS lo dice una vez esa semana con qué mirar.
 - [x] **Vídeo listo que se queda sin publicar** (0.123.0): si un vídeo lleva más de 2 semanas terminado
   y sin subir, el plan de la semana lo recuerda (el trabajo hecho no da visitas en el cajón).
-- [ ] **Los Shorts que mejor van**: en el resumen del domingo, el Short que más visitas sumó
+- [x] **Los Shorts que mejor van** (0.124.0): en el resumen del domingo, el Short que más visitas sumó
   esa semana (para saber qué tipo de Short repetir).
 - [x] **Capítulos con nombres que enganchan** (0.94.0): los títulos de las secciones del
   guion se piden pensando en los capítulos de YouTube, y el control de calidad avisa si

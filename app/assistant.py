@@ -983,6 +983,12 @@ def sunday_summary(db: Session, now: datetime | None = None) -> list[Reply]:
             f"⭐ Lo que más tiró: «{escape(data['best']['title'])}» "
             f"(+{number(data['best']['views'])})"
         )
+    if data.get("best_short"):
+        lines.append(
+            f"📱 El Short de la semana: «{escape(data['best_short']['title'])}» "
+            f"(+{number(data['best_short']['views'])})"
+            + (". Haz más Shorts como ese." if data["best_short"]["views"] >= 100 else ".")
+        )
     if data["subs"] is not None:
         extra = (
             f" ({'+' if data['new_subs'] >= 0 else ''}{data['new_subs']} esta semana)"

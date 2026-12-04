@@ -7,6 +7,7 @@ anteriores, dice qué vídeo tiró más y da un consejo sencillo para la semana 
 
 import json
 import logging
+import re
 from datetime import datetime, timedelta
 
 from sqlalchemy import select
@@ -98,6 +99,41 @@ def _by_channel_safe(db: Session, gains: dict[str, int]) -> list[dict]:
         return []
 
 
+def best_short(db: Session, gains: dict[str, int]) -> dict | None:
+    """El Short que más visitas sumó en la semana (para saber qué tipo de Short repetir).
+    Si el vídeo está enlazado a un proyecto, su proyecto dice si es un Short (duración
+    «Short»); si no, se reconoce por «#shorts» en el título o por el título que le puso el
+    programa (como en el mejor día de los Shorts)."""
+    from app.models import Project
+    from app.pipeline.end_screen import _is_short_title, _short_titles
+
+    titles = _short_titles(db)
+    short_projects = {p.id for p in db.scalars(select(Project).where(Project.duration == "Short"))}
+    best = None
+    for video in db.scalars(select(Video)):
+        views = gains.get(video.video_id, 0)
+        title = video.title or ""
+        if views <= 0 or not title:
+            continue
+        if video.project_id is not None:
+            is_short = video.project_id in short_projects
+        else:
+            is_short = bool(
+                re.search(r"#shorts?\b", title.lower()) or _is_short_title(title, titles)
+            )
+        if is_short and (best is None or views > best["views"]):
+            best = {"title": title, "views": views}
+    return best
+
+
+def _best_short_safe(db: Session, gains: dict[str, int]) -> dict | None:
+    try:
+        return best_short(db, gains)
+    except Exception:  # noqa: BLE001 — un extra del resumen: sin él, sale igual
+        log.exception("No se pudo saber qué Short fue mejor esta semana")
+        return None
+
+
 def summary(db: Session, now: datetime) -> dict | None:
     """Las cifras de la semana. None si aún no hay dos semanas de datos para comparar."""
     oldest = db.scalar(select(VideoStat.taken_at).order_by(VideoStat.taken_at).limit(1))
@@ -122,6 +158,7 @@ def summary(db: Session, now: datetime) -> dict | None:
         "views": this_week,
         "previous": last_week,
         "best": {"title": best.title, "views": gains[best_id]} if best else None,
+        "best_short": _best_short_safe(db, gains),
         "subs": subs_now,
         "new_subs": subs_now - subs_before
         if subs_now is not None and subs_before is not None

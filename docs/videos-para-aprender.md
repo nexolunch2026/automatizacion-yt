@@ -4,6 +4,15 @@ Vídeos de YouTube encontrados para mejorar el canal. Claude no puede ver los v�
 elige por el título, el canal y lo que dicen de ellos las búsquedas. Si alguno no te sirve,
 díselo y busca otros. La sesión de cada noche añade 2 o 3 nuevos arriba.
 
+## Nuevos (4 de diciembre de 2026: aprender de tus mejores Shorts)
+
+- [I Analyzed HUNDREDS of VIRAL Shorts. Here's what works...](https://www.youtube.com/watch?v=sb3-tuDwhJ0)
+  — lo que tienen en común los Shorts que funcionan, para copiar la fórmula.
+- [Why do some YouTube Shorts blow up?---I analyzed my data to learn](https://www.youtube.com/watch?v=ceKkGdS7564)
+  — un creador mira sus propias cifras para saber qué Shorts repetir (como el resumen del domingo).
+- [YouTube Shorts Analytics: What Metrics Matter Most?](https://www.youtube.com/watch?v=hiv4E4hsDzc)
+  — qué cifras de los Shorts importan de verdad y cuáles no.
+
 ## Nuevos (3 de diciembre de 2026: publicar sin falta aunque haya poco tiempo)
 
 - [No Time for YouTube? This Is How Beginners Actually Stay Consistent](https://www.youtube.com/watch?v=uWr04m-SbLE)

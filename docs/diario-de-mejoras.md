@@ -2,6 +2,17 @@
 
 Lo que se ha hecho en cada sesión, explicado para Simón. Lo más nuevo, arriba.
 
+## 2026-12-04 — Versión 0.124: el Short de la semana
+
+- El **resumen del domingo** de JARVIS dice ahora qué **Short sumó más visitas** esa semana:
+  «📱 El Short de la semana: «El día que Kodak lo perdió todo» (+500). Haz más Shorts como ese».
+- Así sabes qué tipo de Short funciona en tu canal y puedes repetir la fórmula.
+- Reconoce tus Shorts aunque no lleven «#shorts» en el título (por el título que les puso el
+  programa).
+- Dónde verlo: en el mensaje de JARVIS de los **domingos**.
+- La lista de mejoras queda terminada: la próxima noche se añaden 3 nuevas.
+- Todavía **no llega con «Actualizar»**: escribe «publícalo» y te llega todo junto.
+
 ## 2026-12-03 — Versión 0.123: vídeo terminado que se queda en el cajón
 
 - Si un vídeo lleva **más de 2 semanas terminado** (con la versión final montada) y todavía
