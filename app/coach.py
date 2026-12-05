@@ -535,9 +535,9 @@ UNLINKED_RECENT = timedelta(days=14)  # solo Shorts subidos hace poco (los viejo
 
 def check_unlinked_shorts(db: Session, now: datetime | None = None) -> int:
     """Si un Short recién subido no tiene en la descripción el enlace a su vídeo largo,
-    JARVIS lo dice una vez (Telegram y pantalla): así no se pierde la gente que llega por
-    el Short. Devuelve cuántos avisos dejó. Si falla con un vídeo, sigue con los demás y al
-    final lo dice (Rendimiento lo enseña)."""
+    JARVIS lo dice una vez (Telegram y pantalla), en un solo mensaje si son varios: así no
+    se pierde la gente que llega por el Short. Devuelve cuántos Shorts avisó. Si falla con
+    un vídeo, sigue con los demás y al final lo dice (Rendimiento lo enseña)."""
     from app import agenda
     from app.analytics import published_local
     from app.pipeline import monetization
@@ -552,7 +552,9 @@ def check_unlinked_shorts(db: Session, now: datetime | None = None) -> int:
         alerted = []
     done = {x for x in alerted if isinstance(x, str)}
     recent: set[str] = set()  # los Shorts aún dentro de los 14 días (lo demás se olvida)
-    made, failed = 0, []
+    pending: list[tuple[str, str]] = []  # (Short, vídeo largo) que hay que avisar esta vez
+    pending_ids: list[str] = []
+    failed: list[int] = []
     for project in db.scalars(select(Project).where(Project.status == "Publicado")):
         prepared = jobs.get_result(db, project.id, "shorts") or {}
         if not prepared.get("shorts"):
@@ -574,24 +576,44 @@ def check_unlinked_shorts(db: Session, now: datetime | None = None) -> int:
             if short.get("linked") is not False or short["video_id"] in done:
                 continue  # enlaza, no se sabe (sin descripción leída) o ya se avisó
             done.add(short["video_id"])
-            # Primero se apunta: si algo falla después, se pierde un aviso en vez de repetirlo.
-            set_setting(db, UNLINKED_KEY, json.dumps(sorted(done)))
-            raw = short.get("title") or "sin título"
-            title = raw if len(raw) <= 45 else raw[:44] + "…"
-            long_title = project.title if len(project.title) <= 35 else project.title[:34] + "…"
-            log.info("Aviso de Short sin enlace: %s", short["video_id"])
-            agenda.add_reminder(
-                db,
-                f"Tu Short «{title}» no enlaza a «{long_title}». Ponlo en «Vídeo relacionado» "
-                "en YouTube Studio (si ya lo hiciste, ignora esto)",
-                now,
-            )
-            made += 1
+            pending_ids.append(short["video_id"])
+            pending.append((short.get("title") or "sin título", project.title))
+    if pending:
+        # Primero se apunta: si algo falla después, se pierde un aviso en vez de repetirlo.
+        set_setting(db, UNLINKED_KEY, json.dumps(sorted(done)))
+        log.info("Aviso de %s Short(s) sin enlace", len(pending))
+        try:
+            agenda.add_reminder(db, _unlinked_text(pending), now)
+        except Exception:
+            # El mensaje no se guardó: se desapuntan para que se avisen en la próxima lectura.
+            log.exception("No se pudo dejar el aviso de Shorts sin enlace")
+            db.rollback()
+            set_setting(db, UNLINKED_KEY, json.dumps(sorted(done - set(pending_ids))))
+            raise
     if not failed and done - recent:  # olvida los que ya salieron de los 14 días
         set_setting(db, UNLINKED_KEY, json.dumps(sorted(done & recent)))
     if failed:
         raise RuntimeError(f"No se pudieron revisar los Shorts de los proyectos {failed}")
-    return made
+    return len(pending)
+
+
+def _clip(text: str, size: int) -> str:
+    return text if len(text) <= size else text[: size - 1] + "…"
+
+
+def _unlinked_text(pending: list[tuple[str, str]]) -> str:
+    """Un solo aviso para todos los Shorts sin enlace de esta lectura (la primera vez que se
+    leen las cifras puede haber varios y no conviene mandar un mensaje por cada uno)."""
+    tip = "Ponlo en «Vídeo relacionado» en YouTube Studio (si ya lo hiciste, ignora esto)"
+    if len(pending) == 1:
+        title, long_title = pending[0]
+        return f"Tu Short «{_clip(title, 45)}» no enlaza a «{_clip(long_title, 35)}». {tip}"
+    longs = list(dict.fromkeys(long_title for _, long_title in pending))
+    where = f"a «{_clip(longs[0], 35)}»" if len(longs) == 1 else "a su vídeo largo"
+    return (
+        f"{len(pending)} Shorts tuyos no enlazan {where}. Mira cuáles en el control de calidad "
+        "del vídeo y ponles «Vídeo relacionado» en YouTube Studio (si ya lo hiciste, ignora esto)"
+    )
 
 
 def _recent(raw: str, now: datetime, span: timedelta) -> bool:

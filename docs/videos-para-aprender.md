@@ -4,6 +4,15 @@ Vídeos de YouTube encontrados para mejorar el canal. Claude no puede ver los v�
 elige por el título, el canal y lo que dicen de ellos las búsquedas. Si alguno no te sirve,
 díselo y busca otros. La sesión de cada noche añade 2 o 3 nuevos arriba.
 
+## Nuevos (5 de diciembre de 2026: cuántos Shorts subir y guiones que enganchan)
+
+- [How Often Should You Post YouTube Shorts? (2026)](https://www.youtube.com/shorts/ezJqpLM_8qs)
+  — cada cuánto subir Shorts sin quemarte (mejor pocos a la semana y luego subir el ritmo).
+- [My 2026 YouTube Strategy: Posting 3 Shorts a Day (The Experiment)](https://www.youtube.com/watch?v=yCKvb9QcypE)
+  — un creador prueba a subir más Shorts al día y cuenta qué pasa con sus visitas.
+- [How to Write High-Retention Scripts With Information Gain Using ChatGPT & Gemini](https://www.youtube.com/watch?v=x5PiBT3_nLM)
+  — guiones que dan algo nuevo al espectador para que no se vaya (con Gemini, como el programa).
+
 ## Nuevos (4 de diciembre de 2026: aprender de tus mejores Shorts)
 
 - [I Analyzed HUNDREDS of VIRAL Shorts. Here's what works...](https://www.youtube.com/watch?v=sb3-tuDwhJ0)

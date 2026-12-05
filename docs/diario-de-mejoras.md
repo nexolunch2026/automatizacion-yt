@@ -2,6 +2,17 @@
 
 Lo que se ha hecho en cada sesión, explicado para Simón. Lo más nuevo, arriba.
 
+## 2026-12-05 — Versión 0.125: un solo aviso para varios Shorts sin enlace
+
+- Si varios Shorts tuyos no llevan a su vídeo largo, JARVIS ahora te manda **un solo mensaje**
+  («2 Shorts tuyos no enlazan a «Kodak»…») en vez de uno por Short.
+- Pasa sobre todo la primera vez que se leen las cifras de YouTube: antes podían llegarte varios
+  mensajes de golpe por Telegram.
+- Con un solo Short el aviso es igual que antes, con el título del Short y del vídeo largo.
+- Dónde verlo: en **Telegram** y en la pantalla de JARVIS, después de leer las cifras en Rendimiento.
+- Se añadieron 3 mejoras nuevas a la lista (esta era la primera).
+- Todavía **no llega con «Actualizar»**: escribe «publícalo» y te llega todo junto.
+
 ## 2026-12-04 — Versión 0.124: el Short de la semana
 
 - El **resumen del domingo** de JARVIS dice ahora qué **Short sumó más visitas** esa semana:

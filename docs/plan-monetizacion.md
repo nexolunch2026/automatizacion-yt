@@ -198,6 +198,15 @@ añadir ideas cuando quiera (escribiéndoselo a Claude).
   (un 40 % o más) frente a los 7 anteriores, JARVIS lo dice una vez esa semana con qué mirar.
 - [x] **Vídeo listo que se queda sin publicar** (0.123.0): si un vídeo lleva más de 2 semanas terminado
   y sin subir, el plan de la semana lo recuerda (el trabajo hecho no da visitas en el cajón).
+- [x] **Un solo aviso para varios Shorts sin enlace** (0.125.0): si a la vez hay varios Shorts que no
+  llevan al vídeo largo (pasa la primera vez que se leen las cifras), JARVIS manda un mensaje, no uno
+  por Short.
+- [ ] **Canal con vídeos sin enlazar**: si un canal tiene vídeos en YouTube pero ninguno enlazado a un
+  proyecto, el plan de la semana explica en una línea cómo enlazarlos en Rendimiento (sin eso no
+  salen la racha ni los avisos de Shorts).
+- [ ] **Encuesta en Comunidad tras publicar**: el día después de publicar un vídeo largo, JARVIS
+  propone una encuesta corta sobre el tema (con 3–4 opciones listas para copiar) para que la gente
+  vuelva al canal.
 - [x] **Los Shorts que mejor van** (0.124.0): en el resumen del domingo, el Short que más visitas sumó
   esa semana (para saber qué tipo de Short repetir).
 - [x] **Capítulos con nombres que enganchan** (0.94.0): los títulos de las secciones del

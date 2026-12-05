@@ -124,3 +124,60 @@ def test_bad_setting_and_dates(logged_in):
         short(db, "shortsinenl", "Kodak y su error", [])
         assert coach.check_unlinked_shorts(db, NOW) == 1
         analytics.published_local("0001-01-01T00:00")  # una fecha extrema no revienta
+
+
+def test_several_unlinked_shorts_go_in_one_message(logged_in):
+    setup(logged_in)
+    with SessionLocal() as db:
+        short(db, "shortsinen1", "Kodak y su error", [])
+        short(db, "shortsinen2", "El día que Kodak lo perdió todo", ["otro"])
+        assert coach.check_unlinked_shorts(db, NOW) == 2
+        alerts = agenda.unsent_alerts(db, NOW)
+        assert len(alerts) == 1  # un solo mensaje, no uno por Short
+        text = alerts[0]["text"]
+        assert text.startswith("2 Shorts tuyos no enlazan a «Kodak»")
+        assert len(text) <= 200 and text.endswith("ignora esto)")
+        assert coach.check_unlinked_shorts(db, NOW + timedelta(hours=5)) == 0  # ya avisados
+
+
+def test_shorts_of_different_videos_are_grouped_too(logged_in):
+    setup(logged_in)
+    logged_in.post("/proyectos/nuevo", data=project_data(topic="Nokia", title="Nokia"))
+    with SessionLocal() as db:
+        db.get(Project, 2).status = "Publicado"
+        db.add(StageResult(project_id=2, stage="shorts", data={"shorts": [{"title": "Nokia cae"}]}))
+        db.add(Video(video_id="largonokia1", title="Nokia: la caída", published="2026-11-20",
+                     project_id=2))  # fmt: skip
+        db.commit()
+        short(db, "shortsinen1", "Kodak y su error", [])
+        short(db, "shortnokia1", "Nokia cae", [])
+        assert coach.check_unlinked_shorts(db, NOW) == 2
+        alerts = agenda.unsent_alerts(db, NOW)
+        assert len(alerts) == 1
+        assert alerts[0]["text"].startswith("2 Shorts tuyos no enlazan a su vídeo largo")
+
+
+def test_grouped_text_with_long_titles_fits():
+    pending = [("x" * 150, "K" * 150)] * 12
+    text = coach._unlinked_text(pending)
+    assert text.startswith("12 Shorts") and len(text) <= 200
+
+
+def test_if_the_message_fails_the_shorts_are_said_next_time(logged_in, monkeypatch):
+    import pytest
+
+    setup(logged_in)
+    real = agenda.add_reminder
+    with SessionLocal() as db:
+        short(db, "shortsinen1", "Kodak y su error", [])
+        short(db, "shortsinen2", "El día que Kodak lo perdió todo", [])
+
+        def broken(*args, **kwargs):
+            raise RuntimeError("fallo")
+
+        monkeypatch.setattr(agenda, "add_reminder", broken)
+        with pytest.raises(RuntimeError):
+            coach.check_unlinked_shorts(db, NOW)
+        monkeypatch.setattr(agenda, "add_reminder", real)
+        assert coach.check_unlinked_shorts(db, NOW) == 2  # no se perdieron
+        assert "Mira cuáles en el control de calidad" in agenda.unsent_alerts(db, NOW)[0]["text"]
