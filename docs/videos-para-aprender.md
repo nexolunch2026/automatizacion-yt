@@ -4,6 +4,15 @@ Vídeos de YouTube encontrados para mejorar el canal. Claude no puede ver los v�
 elige por el título, el canal y lo que dicen de ellos las búsquedas. Si alguno no te sirve,
 díselo y busca otros. La sesión de cada noche añade 2 o 3 nuevos arriba.
 
+## Nuevos (6 de diciembre de 2026: Comunidad y la «portada» del vídeo)
+
+- [How to Use YouTube’s Community Tab to Engage Subscribers Effectively](https://www.youtube.com/watch?v=ppyJVKI5eqw)
+  — cómo usar la pestaña Comunidad para que la gente vuelva al canal entre vídeo y vídeo.
+- [How to Use YouTube Custom Poll in Community Tab (Step-by-Step Guide)](https://www.youtube.com/watch?v=rsr3ROLyE7U)
+  — paso a paso para hacer una encuesta (la próxima mejora de JARVIS te las preparará).
+- [Packaging Your Videos for Youtube - Thumbnails and Titles That Get Clicks](https://www.youtube.com/watch?v=5yCDQMJh_qE)
+  — por qué el título y la miniatura tienen que ir juntos para que hagan clic.
+
 ## Nuevos (5 de diciembre de 2026: cuántos Shorts subir y guiones que enganchan)
 
 - [How Often Should You Post YouTube Shorts? (2026)](https://www.youtube.com/shorts/ezJqpLM_8qs)

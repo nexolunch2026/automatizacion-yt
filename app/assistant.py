@@ -18,7 +18,7 @@ from typing import Literal
 
 import httpx
 from pydantic import BaseModel, Field
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app import (
@@ -1637,6 +1637,21 @@ def _streak_line(db: Session, now: datetime | None = None) -> list[str]:
     return [escape(text)] if text else []
 
 
+def _unlinked_lines(db: Session, now: datetime | None = None) -> list[str]:
+    """Si hay vídeos de YouTube sin enlazar y algún canal no tiene ninguno enlazado, cómo
+    enlazarlos (si falla, el mensaje sale igual, sin la línea)."""
+    try:
+        hints = coach.unlinked_hints(db, now)
+        if not hints:
+            return []
+        channels = db.scalar(select(func.count()).select_from(Channel)) or 0
+        return [escape(coach.unlinked_text(hints, channels))]
+    except Exception:  # noqa: BLE001 — es un extra del mensaje
+        log.exception("No se pudo mirar si hay vídeos sin enlazar")
+        db.rollback()
+        return []
+
+
 def _channel_plan_lines(db: Session) -> list[str]:
     """«Por canal»: con dos canales, qué toca en cada uno (si falla, el plan sale igual)."""
     try:
@@ -1671,6 +1686,7 @@ def week_plan_reply(db: Session) -> Reply:
         lines.append("📱 No hay Shorts preparados: sácalos de tu último vídeo (pestaña Shorts).")
     lines.append(f"📚 Hoy, 30 minutos para aprender: {escape(plan['learning'])}.")
     lines += _streak_line(db)
+    lines += _unlinked_lines(db)
     lines += _stale_ready_lines(db)
     lines += _channel_plan_lines(db)
     day = agenda.WEEKDAYS[plan["publish_day"]]

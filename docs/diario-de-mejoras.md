@@ -2,6 +2,19 @@
 
 Lo que se ha hecho en cada sesión, explicado para Simón. Lo más nuevo, arriba.
 
+## 2026-12-06 — Versión 0.126: aviso de vídeos sin enlazar
+
+- Si tienes vídeos en YouTube que el programa no sabe de qué proyecto son, el **plan de la
+  semana** de JARVIS te lo dice: «🔗 Hay 2 vídeos tuyos en YouTube sin enlazar a su proyecto».
+- Te explica cómo arreglarlo: en **Rendimiento**, elige el proyecto en la lista que hay al lado de
+  cada vídeo y pulsa **«Guardar»**.
+- Es importante porque sin ese enlace no salen los avisos de los Shorts (y, con dos canales,
+  tampoco la racha de cada uno). Con dos canales te dice cuál es el que no tiene ninguno.
+- Solo aparece si ese canal ya tiene algún vídeo publicado con el programa y ninguno enlazado; en
+  cuanto enlazas uno, el aviso desaparece.
+- Dónde verlo: en el **plan de la semana** de JARVIS (lunes, o pídeselo).
+- Todavía **no llega con «Actualizar»**: escribe «publícalo» y te llega todo junto.
+
 ## 2026-12-05 — Versión 0.125: un solo aviso para varios Shorts sin enlace
 
 - Si varios Shorts tuyos no llevan a su vídeo largo, JARVIS ahora te manda **un solo mensaje**

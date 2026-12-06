@@ -201,7 +201,7 @@ añadir ideas cuando quiera (escribiéndoselo a Claude).
 - [x] **Un solo aviso para varios Shorts sin enlace** (0.125.0): si a la vez hay varios Shorts que no
   llevan al vídeo largo (pasa la primera vez que se leen las cifras), JARVIS manda un mensaje, no uno
   por Short.
-- [ ] **Canal con vídeos sin enlazar**: si un canal tiene vídeos en YouTube pero ninguno enlazado a un
+- [x] **Canal con vídeos sin enlazar** (0.126.0): si un canal tiene vídeos en YouTube pero ninguno enlazado a un
   proyecto, el plan de la semana explica en una línea cómo enlazarlos en Rendimiento (sin eso no
   salen la racha ni los avisos de Shorts).
 - [ ] **Encuesta en Comunidad tras publicar**: el día después de publicar un vídeo largo, JARVIS

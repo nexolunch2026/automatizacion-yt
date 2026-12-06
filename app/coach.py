@@ -704,27 +704,11 @@ def publishing_streak(
     Con `channel_id`, solo los de ese canal: los enlazados a uno de sus proyectos (los
     sueltos solo cuentan si hay un único canal). Si hay vídeos sueltos más nuevos que el
     último del canal, puede que sean suyos: se marca "uncertain"."""
-    from app.analytics import _published
-    from app.pipeline.end_screen import _is_short_title, _short_titles
-
     now = now or datetime.now()
-    short_titles = _short_titles(db)
-    projects = list(db.scalars(select(Project)))
-    short_projects = {p.id for p in projects if p.duration == "Short"}
-    channel_of = {p.id: p.channel_id for p in projects}
     single = (db.scalar(select(func.count()).select_from(Channel)) or 0) <= 1
     weeks: set[tuple[int, int]] = set()
     loose: set[tuple[int, int]] = set()  # semanas con vídeos sin canal conocido
-    for video in db.scalars(select(Video)):
-        title = video.title or ""
-        if "#short" in title.lower() or video.project_id in short_projects:
-            continue
-        if _is_short_title(title, short_titles):
-            continue
-        published = _published(video)
-        if published is None or published > now:
-            continue
-        owner = channel_of.get(video.project_id)  # None: suelto (o su proyecto se borró)
+    for published, owner in _long_videos(db, now):
         if channel_id is None or owner == channel_id or (owner is None and single):
             weeks.add(_week(published))
         elif owner is None:
@@ -747,6 +731,69 @@ def publishing_streak(
     if loose and max(loose) > last:
         found["uncertain"] = True
     return found
+
+
+def _long_videos(db: Session, now: datetime) -> list[tuple[datetime, int | None]]:
+    """Los vídeos largos ya publicados: (fecha, canal de su proyecto o None si está suelto,
+    sin proyecto o con el proyecto borrado). Los Shorts no cuentan."""
+    from app.analytics import _published
+    from app.pipeline.end_screen import _is_short_title, _short_titles
+
+    short_titles = _short_titles(db)
+    projects = list(db.scalars(select(Project)))
+    short_projects = {p.id for p in projects if p.duration == "Short"}
+    channel_of = {p.id: p.channel_id for p in projects}
+    found = []
+    for video in db.scalars(select(Video)):
+        title = video.title or ""
+        if "#short" in title.lower() or video.project_id in short_projects:
+            continue
+        if _is_short_title(title, short_titles):
+            continue
+        published = _published(video)
+        if published is None or published > now:
+            continue
+        found.append((published, channel_of.get(video.project_id)))
+    return found
+
+
+def unlinked_hints(db: Session, now: datetime | None = None) -> dict[str, int]:
+    """Canales con algún proyecto publicado pero ningún vídeo enlazado, con cuántos vídeos
+    largos sueltos (sin proyecto) hay en YouTube: {nombre del canal: sueltos}. Sin
+    enlazarlos no salen los avisos de los Shorts (ni, con dos canales, la racha de cada
+    uno)."""
+    now = now or datetime.now()
+    loose = sum(1 for _, owner in _long_videos(db, now) if owner is None)
+    if not loose:
+        return {}
+    linked = set(  # cualquier vídeo enlazado (también un Short) ya cuenta
+        db.scalars(
+            select(Project.channel_id).join(Video, Video.project_id == Project.id).distinct()
+        )
+    )
+    published = select(Project.channel_id).where(Project.status == "Publicado").distinct()
+    with_projects = set(db.scalars(published))
+    return {
+        channel.name: loose
+        for channel in db.scalars(select(Channel).order_by(Channel.id))
+        if channel.id in with_projects and channel.id not in linked
+    }
+
+
+def unlinked_text(hints: dict[str, int], channels: int) -> str:
+    """La línea del plan de la semana para `unlinked_hints` (con `channels` canales en el
+    programa: con uno solo la racha sí sale, así que no se nombra)."""
+    loose = max(hints.values())
+    plural = "" if loose == 1 else "s"
+    text = f"🔗 Hay {loose} vídeo{plural} tuyo{plural} en YouTube sin enlazar a su proyecto"
+    if channels > 1:
+        names = " ni ".join(f"«{name}»" for name in hints)
+        text += f" ({names} no tiene{'n' if len(hints) > 1 else ''} ninguno enlazado)"
+    missing = "los avisos de los Shorts" if channels <= 1 else "su racha ni sus avisos de Shorts"
+    return (
+        f"{text}. En Rendimiento, elige el proyecto en la lista de al lado de cada vídeo y pulsa "
+        f"«Guardar»: sin eso no salen {missing}."
+    )
 
 
 def channel_streaks(db: Session, now: datetime | None = None) -> list[tuple[str, dict]]:
