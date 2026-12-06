@@ -2,6 +2,31 @@
 
 Lo que se ha hecho en cada sesión, explicado para Simón. Lo más nuevo, arriba.
 
+## 2026-12-06 — Versión 0.127: Radar de historias
+
+Tres historias nuevas en el banco de ideas (pídeselas a JARVIS con «banco de ideas»):
+
+- **Comet** (España): el distribuidor de bicis de Urnieta, nacido en 1886, entró en concurso en
+  noviembre de 2026 arrastrado por la quiebra de su dueño, el grupo Accell.
+- **Helicol** (Colombia): la empresa de helicópteros nacida en 1955 de Avianca; en noviembre de 2026
+  la Supersociedades anuló su acuerdo con los acreedores y le dio dos meses para evitar la liquidación.
+- **America's Car-Mart** (Estados Unidos): el vendedor de coches a crédito pidió la quiebra el 24 de
+  noviembre de 2026 y pactó vender casi todo el negocio.
+
+Fuentes:
+- Comet: [Todo Mountain Bike](https://www.todomountainbike.net/general/comet-concurso-acreedores-distribuidora-bicicletas-crisis-accell),
+  [Brújula Bike](https://en.brujulabike.com/accells-bankruptcy-brings-down-comet-one-of-spains-largest-cycling-distributors-with-more-than-100-years-of-history-shuts-down/),
+  [Interempresas](https://www.interempresas.net/A671367).
+- Helicol: [La República](https://www.larepublica.co/empresas/supersociedades-deja-sin-validez-el-acuerdo-de-helicol-y-le-da-dos-meses-para-evitar-la-liquidacion-4521215),
+  [Semana](https://www.semana.com/amp/economia/empresas/articulo/supersociedades-declara-ineficaz-el-acuerdo-de-reorganizacion-de-helicol/202637/),
+  [El Colombiano](https://www.elcolombiano.com/negocios/supersociedades-suspende-acuerdo-reorganizacion-helicol-por-deudas-pensionales-ON43392826),
+  [Wikipedia](https://en.wikipedia.org/wiki/Helicol).
+- America's Car-Mart: [SEC (8-K)](https://www.sec.gov/Archives/edgar/data/799850/000117184326007890/f8k_120226.htm),
+  [Talk Business & Politics](https://talkbusiness.net/2026/11/car-mart-looks-to-sell-files-for-chapter-11-bankruptcy/),
+  [Bloomberg Government](https://news.bgov.com/bankruptcy-law/subprime-auto-dealer-americas-car-mart-files-for-chapter-11).
+
+Todavía **no llega con «Actualizar»**: escribe «publícalo» y te llega todo junto.
+
 ## 2026-12-06 — Versión 0.126: aviso de vídeos sin enlazar
 
 - Si tienes vídeos en YouTube que el programa no sabe de qué proyecto son, el **plan de la

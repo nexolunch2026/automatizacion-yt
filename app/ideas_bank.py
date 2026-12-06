@@ -642,6 +642,24 @@ IDEAS: list[dict] = [
         "region": "Mundo",
         "hook": "En 2026 cerró 239 locales y el 9 de noviembre un franquiciado pidió la quiebra.",
     },
+    {
+        "topic": "Comet: el distribuidor de bicis de 1886 que cayó con la quiebra de su dueño",
+        "format": "auge_caida",
+        "region": "España",
+        "hook": "Nacida en 1886 en Gipuzkoa, entró en concurso en noviembre de 2026 por Accell.",
+    },
+    {
+        "topic": "Helicol: los helicópteros de Avianca que pelean por no liquidarse",
+        "format": "cronologia",
+        "region": "Latinoamérica",
+        "hook": "Nació en 1955 y en noviembre de 2026 le anularon su acuerdo con los acreedores.",
+    },
+    {
+        "topic": "America's Car-Mart: el vendedor de coches a crédito que acabó en quiebra",
+        "format": "errores",
+        "region": "Mundo",
+        "hook": "El 24 de noviembre de 2026 pidió la quiebra y pactó vender casi todo su negocio.",
+    },
 ]
 
 
