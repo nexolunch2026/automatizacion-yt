@@ -160,6 +160,7 @@ def run_extras(db: Session, now: datetime) -> list[str]:
         ("el aviso de vídeo sin publicar", lambda db: coach.check_missed_publish(db, now)),
         ("el aviso de Shorts sin enlace", lambda db: coach.check_unlinked_shorts(db, now)),
         ("el aviso de bajón de visitas", lambda db: weekly_summary.check_drop(db, now)),
+        ("la encuesta para Comunidad", lambda db: coach.check_community_poll(db, now)),
     ]
     # Estos avisos se fían de que los vídeos ya estén enlazados con su proyecto: si enlazar
     # falló, podrían decir algo falso («no lo veo en YouTube»), así que esperan a la próxima.
@@ -167,6 +168,7 @@ def run_extras(db: Session, now: datetime) -> list[str]:
         "el recordatorio de Shorts sin subir",
         "el aviso de vídeo sin publicar",
         "el aviso de Shorts sin enlace",
+        "la encuesta para Comunidad",
     }
     failed = []
     for name, extra in extras:

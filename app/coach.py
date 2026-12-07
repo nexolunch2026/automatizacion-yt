@@ -529,6 +529,87 @@ def check_missed_publish(db: Session, now: datetime | None = None) -> bool:
     return True
 
 
+POLL_KEY = "community_poll_alerted"  # vídeos largos para los que ya se propuso encuesta
+POLL_DAYS = range(1, 4)  # del día siguiente a publicar hasta 3 días después
+POLL_OTHER = "Otra (en comentarios)"
+
+
+def poll_for(db: Session, project: Project) -> tuple[str, list[str]]:
+    """Una encuesta corta para la pestaña Comunidad tras publicar `project`: la pregunta y
+    3 o 4 opciones. En canales de marcas pregunta qué historia toca después (con marcas
+    del banco que aún no se hicieron: así el público elige el próximo vídeo); en otros
+    nichos, qué le pareció el vídeo."""
+    from app import ideas_bank, niche
+
+    channel = db.get(Channel, project.channel_id) if project.channel_id else None
+    if niche.is_brands(niche.kit_for(db, channel).niche):
+        done = [
+            p.topic
+            for p in db.scalars(select(Project).where(Project.channel_id == project.channel_id))
+        ]
+        brands = []
+        for idea in ideas_bank.fresh_ideas(done, limit=6):
+            brand = idea["topic"].split(":")[0].strip()
+            if brand and len(brand) <= 20 and brand not in brands:
+                brands.append(brand)
+        if len(brands) >= 2:
+            return "¿Qué historia cuento en el próximo vídeo?", [*brands[:3], POLL_OTHER]
+    return "¿Qué te pareció este vídeo?", [
+        "🔥 Quiero una segunda parte",
+        "👍 Me gustó",
+        "🤔 Prefiero otro tema",
+    ]
+
+
+def check_community_poll(db: Session, now: datetime | None = None) -> bool:
+    """El día después de publicar un vídeo largo, JARVIS propone una encuesta para la
+    pestaña Comunidad (con las opciones listas para copiar): hace que la gente vuelva al
+    canal entre vídeo y vídeo. Hasta 3 días después (por si el programa estuvo cerrado),
+    una vez por vídeo; si hay varios, el más nuevo."""
+    from app import agenda
+    from app.analytics import _published
+    from app.pipeline.end_screen import _is_short_title, _short_titles
+
+    now = now or datetime.now()
+    try:
+        alerted = json.loads(get_setting(db, POLL_KEY) or "[]")
+    except ValueError:
+        alerted = None
+    if not isinstance(alerted, list):
+        log.warning("Lista de encuestas ya propuestas dañada: se empieza de cero")
+        alerted = []
+    done = [x for x in alerted if isinstance(x, str)]
+    short_titles = _short_titles(db)
+    best = None
+    for video in db.scalars(select(Video).where(Video.project_id.is_not(None))):
+        project = db.get(Project, video.project_id)
+        title = video.title or ""
+        if project is None or project.duration == "Short" or video.video_id in done:
+            continue
+        if "#short" in title.lower() or _is_short_title(title, short_titles):
+            continue
+        published = _published(video)
+        if published is None or (now.date() - published.date()).days not in POLL_DAYS:
+            continue
+        if best is None or published > best[0]:
+            best = (published, video, project)
+    if best is None:
+        return False
+    _, video, project = best
+    question, options = poll_for(db, project)  # si falla aquí, se intenta en la próxima
+    text = poll_text(project.title, question, options)
+    # Se apunta antes de dejar el aviso: si algo falla después, se pierde en vez de repetirse.
+    set_setting(db, POLL_KEY, json.dumps([*done, video.video_id][-50:]))
+    log.info("Propuesta de encuesta para Comunidad: %s", video.video_id)
+    agenda.add_reminder(db, text, now)
+    return True
+
+
+def poll_text(title: str, question: str, options: list[str]) -> str:
+    """El aviso entero (cabe en los 200 caracteres de un recordatorio, opciones incluidas)."""
+    return f"📊 Encuesta para Comunidad («{_clip(title, 20)}»): {question} " + " / ".join(options)
+
+
 UNLINKED_KEY = "unlinked_shorts_alerted"  # Shorts ya avisados por no llevar al largo
 UNLINKED_RECENT = timedelta(days=14)  # solo Shorts subidos hace poco (los viejos, no)
 

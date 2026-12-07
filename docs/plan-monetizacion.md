@@ -204,7 +204,7 @@ añadir ideas cuando quiera (escribiéndoselo a Claude).
 - [x] **Canal con vídeos sin enlazar** (0.126.0): si un canal tiene vídeos en YouTube pero ninguno enlazado a un
   proyecto, el plan de la semana explica en una línea cómo enlazarlos en Rendimiento (sin eso no
   salen la racha ni los avisos de Shorts).
-- [ ] **Encuesta en Comunidad tras publicar**: el día después de publicar un vídeo largo, JARVIS
+- [x] **Encuesta en Comunidad tras publicar** (0.128.0): el día después de publicar un vídeo largo, JARVIS
   propone una encuesta corta sobre el tema (con 3–4 opciones listas para copiar) para que la gente
   vuelva al canal.
 - [x] **Los Shorts que mejor van** (0.124.0): en el resumen del domingo, el Short que más visitas sumó

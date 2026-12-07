@@ -4,6 +4,13 @@ Vídeos de YouTube encontrados para mejorar el canal. Claude no puede ver los v�
 elige por el título, el canal y lo que dicen de ellos las búsquedas. Si alguno no te sirve,
 díselo y busca otros. La sesión de cada noche añade 2 o 3 nuevos arriba.
 
+## Nuevos (7 de diciembre de 2026: que no se vayan en los primeros 30 segundos)
+
+- [Want Intros that Keep People Watching? The ONLY 3 Hooks You Need!](https://www.youtube.com/watch?v=etidBA36Xp0)
+  — tres tipos de gancho para el principio del vídeo y decir pronto qué va a ganar quien lo vea.
+- [Stop Losing Viewers in the First 30 Seconds (Fix Your Retention)](https://www.youtube.com/watch?v=MhY48Lg02Zs)
+  — por qué la gente se va al principio y cómo arreglarlo en el guion.
+
 ## Nuevos (6 de diciembre de 2026: Comunidad y la «portada» del vídeo)
 
 - [How to Use YouTube’s Community Tab to Engage Subscribers Effectively](https://www.youtube.com/watch?v=ppyJVKI5eqw)

@@ -2,6 +2,20 @@
 
 Lo que se ha hecho en cada sesión, explicado para Simón. Lo más nuevo, arriba.
 
+## 2026-12-07 — Versión 0.128: encuesta para Comunidad tras publicar
+
+- El día después de publicar un vídeo largo, JARVIS te manda una **encuesta lista para copiar** en
+  la pestaña **Comunidad** de YouTube: la pregunta y las opciones.
+- En el canal de marcas pregunta **«¿Qué historia cuento en el próximo vídeo?»** con 3 marcas del
+  banco de ideas que aún no has hecho (y «Otra (en comentarios)»): así el público elige tu próximo
+  vídeo y vuelve al canal.
+- En canales de otros temas pregunta qué les pareció el vídeo (¿segunda parte?).
+- Solo una vez por vídeo, y solo con vídeos largos enlazados a su proyecto.
+- Dónde verlo: en **Telegram** y en la pantalla de JARVIS, el día después de publicar. Para ponerla:
+  en YouTube, tu canal → **Comunidad** (o «Publicaciones») → **Encuesta**.
+- La lista de mejoras queda terminada: la próxima noche se añaden 3 nuevas.
+- Todavía **no llega con «Actualizar»**: escribe «publícalo» y te llega todo junto.
+
 ## 2026-12-06 — Versión 0.127: Radar de historias
 
 Tres historias nuevas en el banco de ideas (pídeselas a JARVIS con «banco de ideas»):
