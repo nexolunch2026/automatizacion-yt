@@ -610,6 +610,69 @@ def poll_text(title: str, question: str, options: list[str]) -> str:
     return f"📊 Encuesta para Comunidad («{_clip(title, 20)}»): {question} " + " / ".join(options)
 
 
+SLOW_KEY = "slow_start_alerted"  # vídeos a los que ya se propuso cambiar la miniatura
+SLOW_RATIO = 0.5  # va a menos de la mitad de lo normal a su edad
+SLOW_HOURS = (24, 96)  # del primer día al cuarto: a tiempo de que otra miniatura ayude
+SLOW_FRESH = timedelta(hours=12)  # solo con una cifra reciente del vídeo
+
+
+def check_slow_start(db: Session, now: datetime | None = None) -> bool:
+    """Si un vídeo largo recién publicado va a menos de la mitad de lo que suelen llevar
+    tus vídeos a su misma edad, JARVIS propone probar otra de sus miniaturas (el programa
+    hace 3): es lo que más rápido cambia los clics. Una vez por vídeo; si hay varios, el
+    más nuevo. Sin al menos 3 vídeos con que comparar, no dice nada."""
+    from app import agenda, analytics
+
+    now = now or datetime.now()
+    try:
+        alerted = json.loads(get_setting(db, SLOW_KEY) or "[]")
+    except ValueError:
+        alerted = None
+    if not isinstance(alerted, list):
+        log.warning("Lista de vídeos flojos ya avisados dañada: se empieza de cero")
+        alerted = []
+    done = [x for x in alerted if isinstance(x, str)]
+    rows = analytics.video_rows(db, now)
+    for row in rows:  # del más nuevo al más viejo
+        if not row["project_id"] or row["is_short"] or row["video_id"] in done:
+            continue
+        if "#short" in (row["title"] or "").lower() or not row.get("updated"):
+            continue
+        if now - row["updated"] > SLOW_FRESH:
+            continue  # su última cifra es vieja (no salió en la última lectura): no se juzga
+        hours = (row["updated"] - row["published_at"]).total_seconds() / 3600
+        if not SLOW_HOURS[0] <= hours <= SLOW_HOURS[1]:
+            continue
+        compared = analytics.same_age(db, rows, row)
+        if not compared or compared["ratio"] >= SLOW_RATIO:
+            continue
+        text = slow_text(row["title"], row["views"], compared)
+        # Se apunta antes de dejar el aviso, para no repetirlo.
+        set_setting(db, SLOW_KEY, json.dumps([*done, row["video_id"]][-50:]))
+        log.info("Aviso de vídeo que arranca flojo: %s", row["video_id"])
+        try:
+            agenda.add_reminder(db, text, now)
+        except Exception:
+            # El aviso no se guardó: se desapunta para intentarlo en la próxima lectura.
+            log.exception("No se pudo dejar el aviso de vídeo que arranca flojo")
+            db.rollback()
+            set_setting(db, SLOW_KEY, json.dumps(done[-50:]))
+            raise
+        return True
+    return False
+
+
+def slow_text(title: str, views: int, compared: dict) -> str:
+    """El aviso (cabe en los 200 caracteres de un recordatorio)."""
+    from app.skills import number
+
+    return (
+        f"🐢 «{_clip(title, 30)}» arranca flojo: {number(views)} visitas a las "
+        f"{compared['hours']} h (lo normal en tu canal: {number(compared['normal'])}). Prueba "
+        "otra miniatura en YouTube Studio: hay más en la pestaña Miniaturas del proyecto"
+    )
+
+
 UNLINKED_KEY = "unlinked_shorts_alerted"  # Shorts ya avisados por no llevar al largo
 UNLINKED_RECENT = timedelta(days=14)  # solo Shorts subidos hace poco (los viejos, no)
 

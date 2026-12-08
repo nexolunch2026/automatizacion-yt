@@ -2,6 +2,18 @@
 
 Lo que se ha hecho en cada sesión, explicado para Simón. Lo más nuevo, arriba.
 
+## 2026-12-08 — Versión 0.129: cambiar la miniatura si el vídeo arranca flojo
+
+- Si un vídeo largo, entre su **primer y cuarto día**, lleva **menos de la mitad** de las visitas
+  que suelen tener tus vídeos a esa misma edad, JARVIS te avisa: «🐢 «Kodak» arranca flojo: 100
+  visitas a las 60 h (lo normal en tu canal: 500)».
+- Te propone **probar otra miniatura** en YouTube Studio: el programa hace 3 y las tienes en la
+  pestaña **Miniaturas** del proyecto. Es lo que más rápido cambia los clics.
+- Solo avisa una vez por vídeo, y solo cuando ya hay al menos 3 vídeos con los que comparar.
+- Dónde verlo: en **Telegram** y en la pantalla de JARVIS, después de leer las cifras.
+- La lista de mejoras tenía todo hecho: he añadido 3 nuevas (esta es la primera).
+- Todavía **no llega con «Actualizar»**: escribe «publícalo» y te llega todo junto.
+
 ## 2026-12-07 — Versión 0.128: encuesta para Comunidad tras publicar
 
 - El día después de publicar un vídeo largo, JARVIS te manda una **encuesta lista para copiar** en

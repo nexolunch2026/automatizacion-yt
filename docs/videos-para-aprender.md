@@ -4,6 +4,13 @@ Vídeos de YouTube encontrados para mejorar el canal. Claude no puede ver los v�
 elige por el título, el canal y lo que dicen de ellos las búsquedas. Si alguno no te sirve,
 díselo y busca otros. La sesión de cada noche añade 2 o 3 nuevos arriba.
 
+## Nuevos (8 de diciembre de 2026: probar miniaturas)
+
+- [How to use Test & Compare Correctly (YouTube Thumbnail ...)](https://m.youtube.com/watch?v=r2ALOxs30H8)
+  — cómo usar «Probar y comparar» de YouTube Studio para poner tus 3 miniaturas a competir.
+- [How to select your BEST THUMBNAIL for your videos using YouTube's new Test & Compare](https://www.youtube.com/watch?v=dCFGgUMvcE4)
+  — cómo elegir la miniatura ganadora cuando un vídeo arranca flojo.
+
 ## Nuevos (7 de diciembre de 2026: que no se vayan en los primeros 30 segundos)
 
 - [Want Intros that Keep People Watching? The ONLY 3 Hooks You Need!](https://www.youtube.com/watch?v=etidBA36Xp0)
