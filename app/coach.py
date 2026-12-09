@@ -632,18 +632,22 @@ def check_slow_start(db: Session, now: datetime | None = None) -> bool:
         log.warning("Lista de vídeos flojos ya avisados dañada: se empieza de cero")
         alerted = []
     done = [x for x in alerted if isinstance(x, str)]
+    from app.pipeline.end_screen import _short_titles
+
     rows = analytics.video_rows(db, now)
-    for row in rows:  # del más nuevo al más viejo
-        if not row["project_id"] or row["is_short"] or row["video_id"] in done:
+    short_titles = _short_titles(db)
+    longs = [r for r in rows if not _is_short_row(r, short_titles)]  # sin Shorts sueltos
+    for row in longs:  # del más nuevo al más viejo
+        if not row["project_id"] or row["video_id"] in done:
             continue
-        if "#short" in (row["title"] or "").lower() or not row.get("updated"):
+        if not row.get("updated"):
             continue
         if now - row["updated"] > SLOW_FRESH:
             continue  # su última cifra es vieja (no salió en la última lectura): no se juzga
         hours = (row["updated"] - row["published_at"]).total_seconds() / 3600
         if not SLOW_HOURS[0] <= hours <= SLOW_HOURS[1]:
             continue
-        compared = analytics.same_age(db, rows, row)
+        compared = analytics.same_age(db, rows, row, peers=longs)
         if not compared or compared["ratio"] >= SLOW_RATIO:
             continue
         text = slow_text(row["title"], row["views"], compared)
@@ -670,6 +674,87 @@ def slow_text(title: str, views: int, compared: dict) -> str:
         f"🐢 «{_clip(title, 30)}» arranca flojo: {number(views)} visitas a las "
         f"{compared['hours']} h (lo normal en tu canal: {number(compared['normal'])}). Prueba "
         "otra miniatura en YouTube Studio: hay más en la pestaña Miniaturas del proyecto"
+    )
+
+
+BREAKOUT_KEY = "breakout_short_alerted"  # Shorts que ya se avisó que despegan
+BREAKOUT_RATIO = 3  # el triple (o más) de lo que suelen llevar tus Shorts a su edad
+BREAKOUT_HOURS = (24, 14 * 24)  # del primer día a las dos semanas
+BREAKOUT_MIN_VIEWS = 300  # con menos, «×3» puede ser 30 visitas: no hay nada que celebrar
+
+
+def _is_short_row(row: dict, short_titles: set[str]) -> bool:
+    """¿Esta fila de Rendimiento es un Short? (por su proyecto, «#shorts» o por ser uno de
+    los títulos que preparó el programa: en YouTube suelen ir sin enlazar)."""
+    from app.pipeline.end_screen import _is_short_title
+
+    title = row.get("title") or ""
+    return (
+        bool(row.get("is_short"))
+        or "#short" in title.lower()
+        or (_is_short_title(title, short_titles))
+    )
+
+
+def check_breakout_short(db: Session, now: datetime | None = None) -> bool:
+    """Si un Short reciente lleva el triple (o más) de visitas que tus otros Shorts a su
+    misma edad, JARVIS propone hacer un vídeo largo de ese tema: la gente ya ha dicho que
+    le interesa. Una vez por Short; si hay varios, el más nuevo. Sin al menos 3 Shorts con
+    que comparar, no dice nada."""
+    from app import agenda, analytics
+    from app.pipeline.end_screen import _short_titles
+
+    now = now or datetime.now()
+    try:
+        alerted = json.loads(get_setting(db, BREAKOUT_KEY) or "[]")
+    except ValueError:
+        alerted = None
+    if not isinstance(alerted, list):
+        log.warning("Lista de Shorts que despegan ya avisados dañada: se empieza de cero")
+        alerted = []
+    done = [x for x in alerted if isinstance(x, str)]
+    rows = analytics.video_rows(db, now)
+    short_titles = _short_titles(db)
+    shorts = [r for r in rows if _is_short_row(r, short_titles)]
+    for row in shorts:  # del más nuevo al más viejo
+        if row["video_id"] in done or not row.get("updated"):
+            continue
+        if now - row["updated"] > SLOW_FRESH:
+            continue  # su última cifra es vieja: no se juzga
+        hours = (row["updated"] - row["published_at"]).total_seconds() / 3600
+        if not BREAKOUT_HOURS[0] <= hours <= BREAKOUT_HOURS[1]:
+            continue
+        compared = analytics.same_age(db, rows, row, peers=shorts)
+        if not compared or compared["ratio"] < BREAKOUT_RATIO:
+            continue
+        if row["views"] < BREAKOUT_MIN_VIEWS:
+            continue
+        text = breakout_text(row["title"], row["views"], compared)
+        # Se apunta antes de dejar el aviso, para no repetirlo.
+        set_setting(db, BREAKOUT_KEY, json.dumps([*done, row["video_id"]][-50:]))
+        log.info("Aviso de Short que despega: %s", row["video_id"])
+        try:
+            agenda.add_reminder(db, text, now, "milestone")
+        except Exception:
+            # El aviso no se guardó: se desapunta para intentarlo en la próxima lectura.
+            log.exception("No se pudo dejar el aviso de Short que despega")
+            db.rollback()
+            set_setting(db, BREAKOUT_KEY, json.dumps(done[-50:]))
+            raise
+        return True
+    return False
+
+
+def breakout_text(title: str, views: int, compared: dict) -> str:
+    """El aviso (cabe en los 200 caracteres de un recordatorio)."""
+    from app.skills import number
+
+    title = re.sub(r"\s*#shorts?\b", "", title, flags=re.IGNORECASE).strip() or title
+    times = f"{compared['ratio']:.0f}"
+    return (
+        f"🚀 Tu Short «{_clip(title, 30)}» va a ×{times} de lo normal ({number(views)} visitas "
+        f"a las {compared['hours']} h). Ese tema engancha: haz un vídeo largo sobre él o una "
+        "segunda parte"
     )
 
 

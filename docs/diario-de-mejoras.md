@@ -2,6 +2,20 @@
 
 Lo que se ha hecho en cada sesión, explicado para Simón. Lo más nuevo, arriba.
 
+## 2026-12-09 — Versión 0.130: un Short que despega pide vídeo largo
+
+- Si un Short tuyo, entre su primer día y sus dos semanas, lleva **el triple (o más)** de visitas
+  que suelen tener tus Shorts a esa misma edad (y al menos 300), JARVIS te lo celebra: «🚀 Tu Short «Kodak cae» va
+  a ×4 de lo normal (1.200 visitas a las 60 h)».
+- Y te propone **hacer un vídeo largo de ese tema o una segunda parte**: la gente ya ha dicho que
+  le interesa.
+- Solo avisa una vez por Short, y cuando ya hay al menos 3 Shorts con los que comparar.
+- De paso, el aviso de «vídeo que arranca flojo» ya no compara tus vídeos largos con Shorts que
+  aún no están enlazados.
+- Dónde verlo: en **Telegram** y en la pantalla de JARVIS (como «🎉 ¡Logro!»), después de leer las
+  cifras.
+- Todavía **no llega con «Actualizar»**: escribe «publícalo» y te llega todo junto.
+
 ## 2026-12-08 — Versión 0.129: cambiar la miniatura si el vídeo arranca flojo
 
 - Si un vídeo largo, entre su **primer y cuarto día**, lleva **menos de la mitad** de las visitas

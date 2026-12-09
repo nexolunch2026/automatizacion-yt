@@ -4,6 +4,13 @@ Vídeos de YouTube encontrados para mejorar el canal. Claude no puede ver los v�
 elige por el título, el canal y lo que dicen de ellos las búsquedas. Si alguno no te sirve,
 díselo y busca otros. La sesión de cada noche añade 2 o 3 nuevos arriba.
 
+## Nuevos (9 de diciembre de 2026: de un Short que funciona a un vídeo largo)
+
+- [From Shorts to Success: The Secret to Making Your Long ...](https://m.youtube.com/watch?v=i8dnKmTH-78)
+  — cómo usar el Short que mejor va para llevar gente al vídeo largo de ese tema.
+- [How To Make Long Form Content Out Of Existing Short Form Content For YouTube (Without Violations)](https://www.youtube.com/watch?v=Fns7JLfzVhY)
+  — cómo convertir un tema de Short en un vídeo largo nuevo, sin copiar y sin romper las normas.
+
 ## Nuevos (8 de diciembre de 2026: probar miniaturas)
 
 - [How to use Test & Compare Correctly (YouTube Thumbnail ...)](https://m.youtube.com/watch?v=r2ALOxs30H8)

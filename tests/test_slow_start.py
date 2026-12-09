@@ -61,7 +61,7 @@ def test_too_early_says_nothing(logged_in):
 def test_a_short_says_nothing(logged_in, monkeypatch):
     setup(logged_in)
     slow = {"ratio": 0.1, "normal": 500, "hours": 60, "count": 3}
-    monkeypatch.setattr(analytics, "same_age", lambda db, rows, row: slow)
+    monkeypatch.setattr(analytics, "same_age", lambda db, rows, row, peers=None: slow)
     with SessionLocal() as db:
         db.get(Project, 1).duration = "Short"
         db.commit()

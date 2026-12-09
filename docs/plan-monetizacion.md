@@ -210,7 +210,7 @@ añadir ideas cuando quiera (escribiéndoselo a Claude).
 - [x] **Cambiar la miniatura si el vídeo arranca flojo** (0.129.0): si entre el primer y el cuarto día
   un vídeo largo lleva menos de la mitad de visitas que tus vídeos a esa misma edad, JARVIS propone
   probar otra de sus miniaturas (una vez).
-- [ ] **Short que despega pide vídeo largo**: si un Short consigue muchas más visitas que tus otros
+- [x] **Short que despega pide vídeo largo** (0.130.0): si un Short consigue muchas más visitas que tus otros
   Shorts, JARVIS propone hacer un vídeo largo de ese tema (la gente ya ha dicho que le interesa).
 - [ ] **Recordar apuntar los datos de YouTube Studio**: a los 2–3 días de publicar, si al vídeo le
   faltan el CTR o la retención en Rendimiento, JARVIS recuerda copiarlos (sin ellos el análisis no

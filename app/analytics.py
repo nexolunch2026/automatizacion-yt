@@ -162,6 +162,7 @@ def run_extras(db: Session, now: datetime) -> list[str]:
         ("el aviso de bajón de visitas", lambda db: weekly_summary.check_drop(db, now)),
         ("la encuesta para Comunidad", lambda db: coach.check_community_poll(db, now)),
         ("el aviso de vídeo que arranca flojo", lambda db: coach.check_slow_start(db, now)),
+        ("el aviso de Short que despega", lambda db: coach.check_breakout_short(db, now)),
     ]
     # Estos avisos se fían de que los vídeos ya estén enlazados con su proyecto: si enlazar
     # falló, podrían decir algo falso («no lo veo en YouTube»), así que esperan a la próxima.
@@ -171,6 +172,7 @@ def run_extras(db: Session, now: datetime) -> list[str]:
         "el aviso de Shorts sin enlace",
         "la encuesta para Comunidad",
         "el aviso de vídeo que arranca flojo",
+        "el aviso de Short que despega",
     }
     failed = []
     for name, extra in extras:
@@ -600,10 +602,13 @@ def _views_between(stats: list[VideoStat], moment: datetime) -> float | None:
     return a.views + (b.views - a.views) * share
 
 
-def same_age(db: Session, rows: list[dict], row: dict) -> dict | None:
+def same_age(
+    db: Session, rows: list[dict], row: dict, peers: list[dict] | None = None
+) -> dict | None:
     """Cuántas visitas solían tener tus otros vídeos a la misma edad que `row` (al tomar
     su última cifra). {"normal", "ratio", "count", "hours"} o None si no hay con qué
-    comparar."""
+    comparar. `peers`: con qué vídeos comparar (si no, los del mismo tipo: Shorts con
+    Shorts y largos con largos, según su proyecto)."""
     from statistics import median
 
     if not row.get("exact_time") or not row.get("updated"):
@@ -611,12 +616,13 @@ def same_age(db: Session, rows: list[dict], row: dict) -> dict | None:
     age = row["updated"] - row["published_at"]
     if age < timedelta(hours=12):
         return None  # las primeras horas bailan demasiado
+    if peers is None:  # Shorts con Shorts
+        peers = [o for o in rows if bool(o.get("is_short")) == bool(row.get("is_short"))]
     others = [
         o
-        for o in rows
+        for o in peers
         if o["video_id"] != row["video_id"]
         and o.get("exact_time")
-        and bool(o.get("is_short")) == bool(row.get("is_short"))  # Shorts con Shorts
         and o.get("updated")
         and o["published_at"] + age <= o["updated"]  # ya llegó a esa edad
     ]
