@@ -581,6 +581,7 @@ def check_community_poll(db: Session, now: datetime | None = None) -> bool:
     done = [x for x in alerted if isinstance(x, str)]
     short_titles = _short_titles(db)
     best = None
+    window: list[str] = []  # todos los que tocaba: con una encuesta basta para todos
     for video in db.scalars(select(Video).where(Video.project_id.is_not(None))):
         project = db.get(Project, video.project_id)
         title = video.title or ""
@@ -591,6 +592,7 @@ def check_community_poll(db: Session, now: datetime | None = None) -> bool:
         published = _published(video)
         if published is None or (now.date() - published.date()).days not in POLL_DAYS:
             continue
+        window.append(video.video_id)
         if best is None or published > best[0]:
             best = (published, video, project)
     if best is None:
@@ -599,7 +601,7 @@ def check_community_poll(db: Session, now: datetime | None = None) -> bool:
     question, options = poll_for(db, project)  # si falla aquí, se intenta en la próxima
     text = poll_text(project.title, question, options)
     # Se apunta antes de dejar el aviso: si algo falla después, se pierde en vez de repetirse.
-    set_setting(db, POLL_KEY, json.dumps([*done, video.video_id][-50:]))
+    set_setting(db, POLL_KEY, json.dumps([*done, *window][-50:]))
     log.info("Propuesta de encuesta para Comunidad: %s", video.video_id)
     agenda.add_reminder(db, text, now)
     return True

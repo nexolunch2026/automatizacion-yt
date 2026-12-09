@@ -109,8 +109,8 @@ def test_the_newest_video_wins_and_bad_setting_does_not_break(logged_in):
         video(db, "nokialargo1", 1, project_id=2, title="Nokia cae")
         assert coach.check_community_poll(db, NOW) is True
         assert "«Nokia cae»" in agenda.unsent_alerts(db, NOW)[0]["text"]
-        assert coach.check_community_poll(db, NOW) is True  # luego el de Kodak
-        assert coach.check_community_poll(db, NOW) is False
+        # Una sola encuesta: el de Kodak (también reciente) no trae otra una hora después.
+        assert coach.check_community_poll(db, NOW + timedelta(hours=1)) is False
 
 
 def test_it_runs_after_reading_stats(logged_in, monkeypatch):

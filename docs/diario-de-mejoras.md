@@ -2,6 +2,19 @@
 
 Lo que se ha hecho en cada sesión, explicado para Simón. Lo más nuevo, arriba.
 
+## 2026-12-09 — Versión 0.130.1: Revisión de salud
+
+- Revisé todos los cambios de la última semana (avisos de JARVIS tras leer las cifras, plan de la
+  semana, banco de ideas) con los revisores de errores escondidos y de Python.
+- **Arreglado:** si publicabas dos vídeos largos en pocos días y el programa estuvo cerrado, JARVIS
+  podía mandarte **dos encuestas para Comunidad** con una hora de diferencia. Ahora manda solo una
+  (la del vídeo más nuevo).
+- Lo demás está en orden: no hay avisos repetidos ni perdidos, las horas cuadran y nada falla en
+  Windows.
+- Los avisos de seguridad de GitHub (CodeQL) siguen sin poder leerse desde aquí (sin permiso), pero
+  la comprobación de seguridad de cada subida salió bien.
+- Todavía **no llega con «Actualizar»**: escribe «publícalo» y te llega todo junto.
+
 ## 2026-12-09 — Versión 0.130: un Short que despega pide vídeo largo
 
 - Si un Short tuyo, entre su primer día y sus dos semanas, lleva **el triple (o más)** de visitas
