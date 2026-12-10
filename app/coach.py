@@ -612,6 +612,67 @@ def poll_text(title: str, question: str, options: list[str]) -> str:
     return f"📊 Encuesta para Comunidad («{_clip(title, 20)}»): {question} " + " / ".join(options)
 
 
+STUDIO_KEY = "studio_data_alerted"  # vídeos a los que ya se pidió copiar CTR y retención
+STUDIO_DAYS = range(2, 6)  # a los 2 días YouTube Studio ya tiene cifras fiables
+
+
+def check_studio_data(db: Session, now: datetime | None = None) -> bool:
+    """A los 2 días de publicar un vídeo largo, si en Rendimiento le faltan el CTR o el %
+    visto (se copian a mano de YouTube Studio), JARVIS recuerda apuntarlos: sin ellos el
+    análisis no sabe si falla la miniatura o el gancho. Una vez por vídeo (hasta el 5.º
+    día, por si el programa estuvo cerrado); si hay varios, un solo aviso."""
+    from app import agenda
+    from app.analytics import _published
+    from app.pipeline.end_screen import _is_short_title, _short_titles
+
+    now = now or datetime.now()
+    try:
+        alerted = json.loads(get_setting(db, STUDIO_KEY) or "[]")
+    except ValueError:
+        alerted = None
+    if not isinstance(alerted, list):
+        log.warning("Lista de vídeos sin datos de Studio ya avisados dañada: se empieza de cero")
+        alerted = []
+    done = [x for x in alerted if isinstance(x, str)]
+    short_titles = _short_titles(db)
+    pending: list[tuple[datetime, Video]] = []
+    for video in db.scalars(select(Video).where(Video.project_id.is_not(None))):
+        project = db.get(Project, video.project_id)
+        title = video.title or ""
+        if project is None or project.duration == "Short" or video.video_id in done:
+            continue
+        if "#short" in title.lower() or _is_short_title(title, short_titles):
+            continue
+        kept = (video.retention, video.retention_30s, video.retention_mid)
+        if video.ctr is not None and any(x is not None for x in kept):
+            continue  # ya tiene lo importante (el CTR y algún dato de cuánto ven)
+        published = _published(video)
+        if published is None or (now.date() - published.date()).days not in STUDIO_DAYS:
+            continue
+        pending.append((published, video))
+    if not pending:
+        return False
+    pending.sort(key=lambda item: item[0], reverse=True)
+    newest = pending[0][1]
+    more = f" (y {len(pending) - 1} más)" if len(pending) > 1 else ""
+    text = (
+        f"📝 Copia de YouTube Studio el CTR y el % visto de «{_clip(newest.title, 35)}»{more} "
+        "en Rendimiento (las casillas vacías): sin ellos no sé si falla la miniatura o el gancho"
+    )
+    # Se apunta antes de dejar el aviso, para no repetirlo.
+    set_setting(db, STUDIO_KEY, json.dumps([*done, *(v.video_id for _, v in pending)][-50:]))
+    log.info("Aviso de datos de YouTube Studio: %s vídeo(s)", len(pending))
+    try:
+        agenda.add_reminder(db, text, now)
+    except Exception:
+        # El aviso no se guardó: se desapunta para intentarlo en la próxima lectura.
+        log.exception("No se pudo dejar el aviso de datos de YouTube Studio")
+        db.rollback()
+        set_setting(db, STUDIO_KEY, json.dumps(done[-50:]))
+        raise
+    return True
+
+
 SLOW_KEY = "slow_start_alerted"  # vídeos a los que ya se propuso cambiar la miniatura
 SLOW_RATIO = 0.5  # va a menos de la mitad de lo normal a su edad
 SLOW_HOURS = (24, 96)  # del primer día al cuarto: a tiempo de que otra miniatura ayude

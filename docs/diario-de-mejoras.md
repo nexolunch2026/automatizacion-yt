@@ -2,6 +2,21 @@
 
 Lo que se ha hecho en cada sesión, explicado para Simón. Lo más nuevo, arriba.
 
+## 2026-12-10 — Versión 0.131: recordar copiar los datos de YouTube Studio
+
+- A los **2 días** de publicar un vídeo largo, si en Rendimiento le faltan el **CTR** o el
+  **% visto**, JARVIS te lo recuerda: «📝 Copia de YouTube Studio el CTR y el % visto de «Kodak»
+  en Rendimiento».
+- Sin esos dos números el análisis no puede saber si lo que falla es la **miniatura** (CTR bajo) o
+  el **gancho** (la gente se va pronto).
+- Dónde encontrarlos: en YouTube Studio, entra en el vídeo → **Estadísticas**. Cópialos en
+  **Rendimiento**, en la fila del vídeo, y pulsa **«Guardar»**.
+- Solo un aviso por vídeo; si hay varios sin datos, van juntos en un solo mensaje.
+- Arreglo interno: una prueba automática consultaba el tiempo de verdad en internet; ahora usa
+  datos simulados, como todas (a ti no te cambia nada).
+- La lista de mejoras queda terminada: la próxima noche se añaden 3 nuevas.
+- Todavía **no llega con «Actualizar»**: escribe «publícalo» y te llega todo junto.
+
 ## 2026-12-09 — Versión 0.130.1: Revisión de salud
 
 - Revisé todos los cambios de la última semana (avisos de JARVIS tras leer las cifras, plan de la

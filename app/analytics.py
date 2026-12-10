@@ -163,6 +163,7 @@ def run_extras(db: Session, now: datetime) -> list[str]:
         ("la encuesta para Comunidad", lambda db: coach.check_community_poll(db, now)),
         ("el aviso de vídeo que arranca flojo", lambda db: coach.check_slow_start(db, now)),
         ("el aviso de Short que despega", lambda db: coach.check_breakout_short(db, now)),
+        ("el aviso de datos de YouTube Studio", lambda db: coach.check_studio_data(db, now)),
     ]
     # Estos avisos se fían de que los vídeos ya estén enlazados con su proyecto: si enlazar
     # falló, podrían decir algo falso («no lo veo en YouTube»), así que esperan a la próxima.
@@ -173,6 +174,7 @@ def run_extras(db: Session, now: datetime) -> list[str]:
         "la encuesta para Comunidad",
         "el aviso de vídeo que arranca flojo",
         "el aviso de Short que despega",
+        "el aviso de datos de YouTube Studio",
     }
     failed = []
     for name, extra in extras:

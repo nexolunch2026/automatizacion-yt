@@ -212,7 +212,7 @@ añadir ideas cuando quiera (escribiéndoselo a Claude).
   probar otra de sus miniaturas (una vez).
 - [x] **Short que despega pide vídeo largo** (0.130.0): si un Short consigue muchas más visitas que tus otros
   Shorts, JARVIS propone hacer un vídeo largo de ese tema (la gente ya ha dicho que le interesa).
-- [ ] **Recordar apuntar los datos de YouTube Studio**: a los 2–3 días de publicar, si al vídeo le
+- [x] **Recordar apuntar los datos de YouTube Studio** (0.131.0): a los 2–3 días de publicar, si al vídeo le
   faltan el CTR o la retención en Rendimiento, JARVIS recuerda copiarlos (sin ellos el análisis no
   sabe si falla la miniatura o el gancho).
 - [x] **Los Shorts que mejor van** (0.124.0): en el resumen del domingo, el Short que más visitas sumó

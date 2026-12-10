@@ -151,6 +151,13 @@ def no_real_internet(monkeypatch):
 
     monkeypatch.setattr(info, "_get", offline)
     info._cache.clear()
+    from app import agenda
+
+    def no_weather(city):  # el tiempo de JARVIS (Open-Meteo) tampoco sale a internet
+        raise httpx.ConnectError("sin internet en los tests")
+
+    monkeypatch.setattr(agenda, "fetch_weather", no_weather)
+    agenda._weather_cache.clear()
     return voice
 
 

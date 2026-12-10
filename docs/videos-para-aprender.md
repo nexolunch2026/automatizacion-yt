@@ -4,6 +4,15 @@ Vídeos de YouTube encontrados para mejorar el canal. Claude no puede ver los v�
 elige por el título, el canal y lo que dicen de ellos las búsquedas. Si alguno no te sirve,
 díselo y busca otros. La sesión de cada noche añade 2 o 3 nuevos arriba.
 
+## Nuevos (10 de diciembre de 2026: leer las cifras de YouTube Studio)
+
+- [Beginner's Guide to YouTube Analytics // watch time, CTR, and average view duration EXPLAINED](https://www.youtube.com/watch?v=EWXYRAMwFKM)
+  — qué son el CTR, el tiempo de visualización y la duración media, explicado para principiantes.
+- [How to check Click Through rate CTR in YouTube Studio](https://www.youtube.com/watch?v=9iiRoTImG3Q)
+  — dónde está el CTR en YouTube Studio para copiarlo a Rendimiento.
+- [Understanding Views, Impressions & CTR in YouTube Studio](https://www.youtube.com/watch?v=9Rx0a0neuqM)
+  — la diferencia entre impresiones, visitas y CTR (para saber si falla la miniatura).
+
 ## Nuevos (9 de diciembre de 2026: de un Short que funciona a un vídeo largo)
 
 - [From Shorts to Success: The Secret to Making Your Long ...](https://m.youtube.com/watch?v=i8dnKmTH-78)
