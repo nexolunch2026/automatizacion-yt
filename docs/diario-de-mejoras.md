@@ -2,6 +2,20 @@
 
 Lo que se ha hecho en cada sesión, explicado para Simón. Lo más nuevo, arriba.
 
+## 2026-12-11 — Versión 0.132: la duración de vídeo que mejor te funciona
+
+- El **plan de la semana** de JARVIS dice ahora qué **duración** de vídeo largo te da más visitas,
+  con tus propias cifras: «📏 Tus vídeos de 10–15 min consiguen unas 1000 visitas en 48 h (de 3
+  vídeos), un 100 % más que los de otras duraciones».
+- Compara las visitas de las **primeras 48 horas** según la duración que elegiste al crear cada
+  proyecto.
+- Solo lo dice cuando hay al menos 3 vídeos de cada duración y la diferencia es clara (un 30 % o
+  más). Si van parecido, no dice nada. Es una pista, no una regla: el tema y la miniatura también
+  cuentan.
+- Dónde verlo: en el **plan de la semana** de JARVIS (lunes, o pídeselo).
+- La lista de mejoras tenía todo hecho: he añadido 3 nuevas (esta es la primera).
+- Todavía **no llega con «Actualizar»**: escribe «publícalo» y te llega todo junto.
+
 ## 2026-12-10 — Versión 0.131: recordar copiar los datos de YouTube Studio
 
 - A los **2 días** de publicar un vídeo largo, si en Rendimiento le faltan el **CTR** o el

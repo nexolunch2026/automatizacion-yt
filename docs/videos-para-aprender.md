@@ -4,6 +4,13 @@ Vídeos de YouTube encontrados para mejorar el canal. Claude no puede ver los v�
 elige por el título, el canal y lo que dicen de ellos las búsquedas. Si alguno no te sirve,
 díselo y busca otros. La sesión de cada noche añade 2 o 3 nuevos arriba.
 
+## Nuevos (11 de diciembre de 2026: cuánto debe durar un vídeo)
+
+- [The New RULES for Video Length in 2026](https://www.youtube.com/watch?v=VKbfbl9nTxc)
+  — Shorts, vídeos de 10 minutos o más largos: qué conviene en 2026.
+- [The Perfect YouTube Video Length](https://www.youtube.com/watch?v=oIDJ1hh-2lI)
+  — cómo decidir la duración según lo que aguanta tu público (compáralo con tu línea 📏 de JARVIS).
+
 ## Nuevos (10 de diciembre de 2026: leer las cifras de YouTube Studio)
 
 - [Beginner's Guide to YouTube Analytics // watch time, CTR, and average view duration EXPLAINED](https://www.youtube.com/watch?v=EWXYRAMwFKM)

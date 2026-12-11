@@ -215,6 +215,12 @@ añadir ideas cuando quiera (escribiéndoselo a Claude).
 - [x] **Recordar apuntar los datos de YouTube Studio** (0.131.0): a los 2–3 días de publicar, si al vídeo le
   faltan el CTR o la retención en Rendimiento, JARVIS recuerda copiarlos (sin ellos el análisis no
   sabe si falla la miniatura o el gancho).
+- [x] **La duración que mejor te funciona** (0.132.0): en el plan de la semana, si los vídeos de una
+  duración (p. ej. 10–15 min) consiguen claramente más visitas en 48 h que los de otras, JARVIS lo dice.
+- [ ] **Responder comentarios el día de publicar**: unas horas después de que salga un vídeo largo,
+  JARVIS recuerda contestar a los primeros comentarios (YouTube premia la conversación al principio).
+- [ ] **Resumen del mes**: el día 1, JARVIS manda cuánto creció el canal el mes anterior (vídeos
+  publicados, visitas, suscriptores y el mejor vídeo).
 - [x] **Los Shorts que mejor van** (0.124.0): en el resumen del domingo, el Short que más visitas sumó
   esa semana (para saber qué tipo de Short repetir).
 - [x] **Capítulos con nombres que enganchan** (0.94.0): los títulos de las secciones del

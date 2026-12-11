@@ -1701,6 +1701,9 @@ def week_plan_reply(db: Session) -> Reply:
         lines.append(f"📈 {escape(best['text'])}")
     if hour and hour["status"] == "best":
         lines.append(f"🕒 {escape(hour['text'])}")
+    length = best_day.length_advice(db)
+    if length and length["status"] == "best":
+        lines.append(f"📏 {escape(length['text'])}")
     shorts_day, shorts_hour = best_day.short_advices(db)
     if shorts_day and shorts_day["status"] == "best":
         lines.append(f"📱 {escape(shorts_day['text'])}")

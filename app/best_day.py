@@ -331,3 +331,60 @@ def advice_both(
     except Exception:
         log.warning("No se pudo calcular la mejor hora para publicar", exc_info=True)
     return day, hour
+
+
+# ---------------------------------------------------------------- mejor duración
+
+MIN_PER_LENGTH = 3  # una duración cuenta si tiene al menos 3 vídeos
+
+
+def best_length(rows: list[dict], durations: dict[int, str]) -> dict:
+    """Qué duración de vídeo largo consigue más visitas en sus primeras 48 h (por la
+    duración elegida en su proyecto). {"status": "few" | "same" | "best", "text", ...}.
+    Solo da consejo con al menos 2 duraciones de 3 vídeos y una diferencia clara."""
+    from app.models import DURATIONS
+    from app.skills import number
+
+    by_length: dict[str, list[int]] = {}
+    for r in _usable(rows):
+        length = durations.get(r["project_id"])
+        if length in DURATIONS and length != "Short":  # solo duraciones de la lista actual
+            by_length.setdefault(length, []).append(r["views_48h"])
+    counted = {k: median(v) for k, v in by_length.items() if len(v) >= MIN_PER_LENGTH}
+    if len(counted) < 2:
+        return {"status": "few", "length": None, "text": ""}
+    length, value = max(counted.items(), key=lambda item: item[1])
+    # Solo las otras duraciones con muestra suficiente (las de 1 o 2 vídeos no deciden).
+    others = [v for k, views in by_length.items() if k != length and k in counted for v in views]
+    normal = median(others)
+    ratio = value / normal if normal else 0
+    if ratio < RATIO:
+        return {"status": "same", "length": None, "text": ""}
+    return {
+        "status": "best",
+        "length": length,
+        "ratio": ratio,
+        "text": f"Tus vídeos de {length} consiguen unas {number(round(value))} visitas en 48 h (de "
+        f"{len(by_length[length])} vídeos), un {round((ratio - 1) * 100)} % más que los de "
+        "otras duraciones. Prueba a hacer más de esa duración (se elige al crear el proyecto; "
+        "el tema y la miniatura también cuentan).",
+    }
+
+
+def length_advice(db: Session) -> dict | None:
+    """El consejo de duración para el plan de la semana. Si las cifras fallan, se apunta en
+    el registro y no se enseña nada: el plan tiene que salir igual."""
+    from sqlalchemy import select
+
+    from app.analytics import video_rows
+    from app.models import Project
+
+    try:
+        durations = {
+            pid: length for pid, length in db.execute(select(Project.id, Project.duration))
+        }
+        return best_length(video_rows(db), durations)
+    except Exception:
+        log.warning("No se pudo calcular la mejor duración de vídeo", exc_info=True)
+        db.rollback()
+        return None
