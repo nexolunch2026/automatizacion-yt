@@ -612,6 +612,88 @@ def poll_text(title: str, question: str, options: list[str]) -> str:
     return f"📊 Encuesta para Comunidad («{_clip(title, 20)}»): {question} " + " / ".join(options)
 
 
+REPLY_KEY = "reply_comments_alerted"  # vídeos para los que ya se recordó contestar
+REPLY_HOURS = (3, 24)  # de unas horas después de publicar hasta el día siguiente
+REPLY_UNKNOWN_AFTER = 18  # sin la cifra de comentarios, se avisa igual al final del plazo
+
+
+def check_reply_comments(db: Session, now: datetime | None = None) -> bool:
+    """Unas horas después de publicar un vídeo largo, si ya tiene comentarios (o no se
+    sabe), JARVIS recuerda contestar a los primeros: YouTube premia la conversación al
+    principio. Solo con la hora exacta de publicación; una vez por vídeo; si hay varios,
+    un solo aviso con el más nuevo."""
+    from app import agenda
+    from app.analytics import _published
+    from app.models import VideoStat
+    from app.pipeline.end_screen import _is_short_title, _short_titles
+
+    now = now or datetime.now()
+    try:
+        alerted = json.loads(get_setting(db, REPLY_KEY) or "[]")
+    except ValueError:
+        alerted = None
+    if not isinstance(alerted, list):
+        log.warning("Lista de recordatorios de comentarios dañada: se empieza de cero")
+        alerted = []
+    done = [x for x in alerted if isinstance(x, str)]
+    short_titles = _short_titles(db)
+    pending: list[tuple[datetime, Video, int | None]] = []
+    for video in db.scalars(select(Video).where(Video.project_id.is_not(None))):
+        title = video.title or ""
+        if video.video_id in done or "T" not in (video.published or ""):
+            continue  # ya avisado, o sin la hora exacta (no se sabe si pasaron unas horas)
+        published = _published(video)
+        if published is None:
+            continue
+        hours = (now - published).total_seconds() / 3600
+        if not REPLY_HOURS[0] <= hours <= REPLY_HOURS[1]:
+            continue
+        if "#short" in title.lower() or _is_short_title(title, short_titles):
+            continue
+        project = db.get(Project, video.project_id)
+        if project is None or project.duration == "Short":
+            continue
+        last = db.scalars(
+            select(VideoStat)
+            .where(VideoStat.video_id == video.video_id)
+            .order_by(VideoStat.taken_at.desc())
+            .limit(1)
+        ).first()
+        fresh = last is not None and now - last.taken_at <= SLOW_FRESH
+        comments = last.comments if fresh else None
+        if comments == 0:
+            continue  # aún nadie ha comentado: se mira en la próxima lectura
+        if comments is None and hours < REPLY_UNKNOWN_AFTER:
+            continue  # no se sabe cuántos hay: se espera a una lectura con la cifra
+        pending.append((published, video, comments))
+    if not pending:
+        return False
+    pending.sort(key=lambda item: item[0], reverse=True)
+    _, newest, comments = pending[0]
+    more = f" (y {len(pending) - 1} más)" if len(pending) > 1 else ""
+    if comments:
+        plural = "" if comments == 1 else "s"
+        what = f"ya tiene {comments} comentario{plural}: contesta a los primeros ahora"
+    else:
+        what = "lleva unas horas publicado: mira si hay comentarios y contesta a los primeros"
+    text = (
+        f"💬 «{_clip(newest.title, 30)}»{more} {what} (YouTube premia la conversación al "
+        "principio). Ideas en Rendimiento → «Lo que pide tu audiencia»"
+    )
+    # Se apunta antes de dejar el aviso, para no repetirlo.
+    set_setting(db, REPLY_KEY, json.dumps([*done, *(v.video_id for _, v, _c in pending)][-50:]))
+    log.info("Recordatorio de contestar comentarios: %s vídeo(s)", len(pending))
+    try:
+        agenda.add_reminder(db, text, now)
+    except Exception:
+        # El aviso no se guardó: se desapunta para intentarlo en la próxima lectura.
+        log.exception("No se pudo dejar el recordatorio de contestar comentarios")
+        db.rollback()
+        set_setting(db, REPLY_KEY, json.dumps(done[-50:]))
+        raise
+    return True
+
+
 STUDIO_KEY = "studio_data_alerted"  # vídeos a los que ya se pidió copiar CTR y retención
 STUDIO_DAYS = range(2, 6)  # a los 2 días YouTube Studio ya tiene cifras fiables
 

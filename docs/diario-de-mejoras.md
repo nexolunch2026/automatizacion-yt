@@ -2,6 +2,18 @@
 
 Lo que se ha hecho en cada sesión, explicado para Simón. Lo más nuevo, arriba.
 
+## 2026-12-12 — Versión 0.133: contestar a los primeros comentarios
+
+- Unas horas después de publicar un vídeo largo (de 3 a 24 h), JARVIS te recuerda **contestar a
+  los primeros comentarios**: «💬 «Kodak» ya tiene 4 comentarios: contesta a los primeros ahora».$
+- Las respuestas al principio animan a más gente a comentar, y eso ayuda al vídeo.
+- Si tienes puesta la clave de YouTube, en **Rendimiento → «Lo que pide tu audiencia»** tienes
+  ideas de respuesta listas para copiar.
+- Si aún nadie ha comentado, espera a la siguiente lectura de cifras para avisarte. Solo avisa una
+  vez por vídeo.
+- Dónde verlo: en **Telegram** y en la pantalla de JARVIS.
+- Todavía **no llega con «Actualizar»**: escribe «publícalo» y te llega todo junto.
+
 ## 2026-12-11 — Versión 0.132: la duración de vídeo que mejor te funciona
 
 - El **plan de la semana** de JARVIS dice ahora qué **duración** de vídeo largo te da más visitas,

@@ -164,6 +164,10 @@ def run_extras(db: Session, now: datetime) -> list[str]:
         ("el aviso de vídeo que arranca flojo", lambda db: coach.check_slow_start(db, now)),
         ("el aviso de Short que despega", lambda db: coach.check_breakout_short(db, now)),
         ("el aviso de datos de YouTube Studio", lambda db: coach.check_studio_data(db, now)),
+        (
+            "el recordatorio de contestar comentarios",
+            lambda db: coach.check_reply_comments(db, now),
+        ),
     ]
     # Estos avisos se fían de que los vídeos ya estén enlazados con su proyecto: si enlazar
     # falló, podrían decir algo falso («no lo veo en YouTube»), así que esperan a la próxima.
@@ -175,6 +179,7 @@ def run_extras(db: Session, now: datetime) -> list[str]:
         "el aviso de vídeo que arranca flojo",
         "el aviso de Short que despega",
         "el aviso de datos de YouTube Studio",
+        "el recordatorio de contestar comentarios",
     }
     failed = []
     for name, extra in extras:

@@ -4,6 +4,15 @@ Vídeos de YouTube encontrados para mejorar el canal. Claude no puede ver los v�
 elige por el título, el canal y lo que dicen de ellos las búsquedas. Si alguno no te sirve,
 díselo y busca otros. La sesión de cada noche añade 2 o 3 nuevos arriba.
 
+## Nuevos (12 de diciembre de 2026: los comentarios)
+
+- [Boost Engagement Mastering YouTube Comments Strategy](https://www.youtube.com/watch?v=xlJZvjGytz8)
+  — cómo usar los comentarios para que el vídeo tenga más vida y la gente vuelva.
+- [How to Increase Engagement on YouTube with Replies and Comments](https://www.youtube.com/watch?v=BCMWX4Gk5ks)
+  — ideas sencillas para contestar y hacer que comente más gente.
+- [How to reply to a comment in your YouTube channel](https://www.youtube.com/watch?v=d1rEN0iF-5w)
+  — paso a paso para contestar desde YouTube Studio.
+
 ## Nuevos (11 de diciembre de 2026: cuánto debe durar un vídeo)
 
 - [The New RULES for Video Length in 2026](https://www.youtube.com/watch?v=VKbfbl9nTxc)
