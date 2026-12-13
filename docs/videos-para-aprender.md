@@ -4,6 +4,13 @@ Vídeos de YouTube encontrados para mejorar el canal. Claude no puede ver los v�
 elige por el título, el canal y lo que dicen de ellos las búsquedas. Si alguno no te sirve,
 díselo y busca otros. La sesión de cada noche añade 2 o 3 nuevos arriba.
 
+## Nuevos (13 de diciembre de 2026: repasar las cifras cada mes)
+
+- [Give Your YouTube Channel A Monthly Analytic Report!](https://www.youtube.com/watch?v=JjZyQjZjnj8)
+  — cómo hacer un repaso mensual del canal para saber qué funciona (como el nuevo resumen del mes).
+- [3 Insanely Useful YouTube Analytics (for small channels)](https://www.youtube.com/watch?v=S-XKf_5Fb9s)
+  — las pocas cifras que de verdad importan en un canal pequeño.
+
 ## Nuevos (12 de diciembre de 2026: los comentarios)
 
 - [Boost Engagement Mastering YouTube Comments Strategy](https://www.youtube.com/watch?v=xlJZvjGytz8)

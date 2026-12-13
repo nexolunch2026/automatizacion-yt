@@ -1010,6 +1010,63 @@ def sunday_summary(db: Session, now: datetime | None = None) -> list[Reply]:
     return [Reply("\n".join(lines), buttons=[[("📈 Ver rendimiento", "perf")]])]
 
 
+MONTH_KEY = "month_summary_month"  # el mes (AAAA-MM) cuyo resumen ya se mandó
+
+
+def month_summary(db: Session, now: datetime | None = None) -> list[Reply]:
+    """El día 1 (a la hora del piloto; o el 2 o el 3 si el programa estuvo cerrado), cómo
+    le fue al canal el mes anterior: vídeos publicados, visitas, suscriptores y el vídeo
+    del mes (una vez)."""
+    from app import weekly_summary
+    from app.agenda import MONTHS
+    from app.skills import number
+
+    now = now or datetime.now()
+    if not linked_chats(db) or now.day > 3:
+        return []
+    if now.day == 1 and now.hour < autopilot_state(db)["hour"]:
+        return []
+    month = (now.replace(day=1) - timedelta(days=1)).strftime("%Y-%m")
+    if get_setting(db, MONTH_KEY) == month:
+        return []
+    try:
+        data = weekly_summary.month_summary(db, now)
+    except Exception:  # noqa: BLE001 — un fallo en las cifras no debe parar a JARVIS
+        log.exception("No se pudo preparar el resumen del mes")
+        db.rollback()
+        set_setting(db, MONTH_KEY, month)  # no se reintenta en bucle: se pierde este mes
+        return []
+    if data is None:  # aún no hay cifras del mes entero: se reintenta hasta el día 3
+        if now.day >= 3:
+            set_setting(db, MONTH_KEY, month)
+        return []
+    set_setting(db, MONTH_KEY, month)  # una vez al mes
+    longs, shorts = data["longs"], data["shorts"]
+    made = (
+        f"🎬 Publicaste {longs} vídeo{'' if longs == 1 else 's'} largo{'' if longs == 1 else 's'}"
+        f" y {shorts} Short{'' if shorts == 1 else 's'}."
+    )
+    lines = [
+        f"🗓️ <b>Resumen de {MONTHS[data['month'] - 1]}</b>\n",
+        made,
+        f"👀 Visitas del mes: <b>{number(data['views'])}</b>",
+    ]
+    if data["best"]:
+        lines.append(
+            f"⭐ El vídeo del mes: «{escape(data['best']['title'])}» "
+            f"(+{number(data['best']['views'])})"
+        )
+    if data["subs"] is not None:
+        extra = (
+            f" ({'+' if data['new_subs'] >= 0 else ''}{number(data['new_subs'])} este mes)"
+            if data["new_subs"] is not None
+            else ""
+        )
+        lines.append(f"👥 Suscriptores: {number(data['subs'])}{extra}")
+    lines.append(f"\n💡 {escape(weekly_summary.month_tip(data))}")
+    return [Reply("\n".join(lines), buttons=[[("📈 Ver rendimiento", "perf")]])]
+
+
 def weekly_check(db: Session, now: datetime | None = None) -> list[Reply]:
     """Cada lunes (a la hora del piloto, o el primer día que se abra el programa después)
     JARVIS revisa el ordenador y solo avisa por Telegram si algo falla."""
@@ -3020,6 +3077,7 @@ def tick(db: Session, now: datetime | None = None) -> list[Reply]:
         lambda: briefing(db, now),
         lambda: weekly_check(db, now),
         lambda: sunday_summary(db, now),
+        lambda: month_summary(db, now),
         lambda: rising_alerts(db, now),
         lambda: comment_reminders(db, now),
         lambda: ctr_alerts(db, now),

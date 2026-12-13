@@ -2,6 +2,19 @@
 
 Lo que se ha hecho en cada sesión, explicado para Simón. Lo más nuevo, arriba.
 
+## 2026-12-13 — Versión 0.134: el resumen del mes
+
+- El **día 1 de cada mes**, JARVIS te manda por Telegram cómo le fue al canal el mes anterior:
+  «🗓️ Resumen de noviembre».
+- Te dice cuántos **vídeos largos y Shorts** publicaste, las **visitas del mes**, el **vídeo del
+  mes** (el que más visitas sumó) y cuántos **suscriptores** ganaste.
+- Acaba con un consejo: si publicaste menos de 4 vídeos largos, te anima a llegar a uno por semana.
+- Si el programa estuvo cerrado el día 1, te llega el día 2 o el 3. Si no tiene las cifras del mes
+  entero (por ejemplo, el primer mes), no te manda nada para no darte números falsos.
+- Dónde verlo: en **Telegram** (y en la pantalla de JARVIS), a la hora del piloto automático.
+- La lista de mejoras queda terminada: la próxima noche se añaden 3 nuevas.
+- Todavía **no llega con «Actualizar»**: escribe «publícalo» y te llega todo junto.
+
 ## 2026-12-12 — Versión 0.133: contestar a los primeros comentarios
 
 - Unas horas después de publicar un vídeo largo (de 3 a 24 h), JARVIS te recuerda **contestar a

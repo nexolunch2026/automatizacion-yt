@@ -20,12 +20,16 @@ log = logging.getLogger(__name__)
 WEEK = timedelta(days=7)
 
 
-def _snapshots(db: Session, now: datetime) -> dict[str, list[tuple[datetime, int]]]:
-    """Las fotos de visitas de cada vídeo del último mes, de la más vieja a la más nueva."""
+def _snapshots(
+    db: Session, now: datetime, since: datetime | None = None
+) -> dict[str, list[tuple[datetime, int]]]:
+    """Las fotos de visitas de cada vídeo desde `since` (si no, las de las últimas 5
+    semanas), de la más vieja a la más nueva."""
+    since = since if since is not None else now - 5 * WEEK
     found: dict[str, list[tuple[datetime, int]]] = {}
     for stat in db.scalars(
         select(VideoStat)
-        .where(VideoStat.taken_at <= now, VideoStat.taken_at >= now - 5 * WEEK)
+        .where(VideoStat.taken_at <= now, VideoStat.taken_at >= since)
         .order_by(VideoStat.taken_at)
     ):
         found.setdefault(stat.video_id, []).append((stat.taken_at, stat.views or 0))
@@ -247,3 +251,85 @@ def check_drop(db: Session, now: datetime | None = None) -> bool:
         now,
     )
     return True
+
+
+# ---------------------------------------------------------------- resumen del mes
+
+
+def _month_start(moment: datetime) -> datetime:
+    return moment.replace(day=1, hour=0, minute=0, second=0, microsecond=0)
+
+
+def _is_short_video(video: Video, short_projects: set[int], titles: set[str]) -> bool:
+    """Como en el Short de la semana: el proyecto manda; sin él, el título."""
+    from app.pipeline.end_screen import _is_short_title
+
+    if video.project_id is not None:
+        return video.project_id in short_projects
+    title = video.title or ""
+    return bool(re.search(r"#shorts?\b", title.lower()) or _is_short_title(title, titles))
+
+
+def month_summary(db: Session, now: datetime) -> dict | None:
+    """Las cifras del mes anterior (del día 1 al último). None si las fotos de visitas no
+    cubren el mes entero (el programa es nuevo o estuvo apagado) o están viejas."""
+    from app.analytics import published_local
+    from app.pipeline.end_screen import _short_titles
+
+    end = _month_start(now)
+    start = _month_start(end - timedelta(days=1))
+    oldest = db.scalar(select(VideoStat.taken_at).order_by(VideoStat.taken_at).limit(1))
+    newest = db.scalar(select(VideoStat.taken_at).order_by(VideoStat.taken_at.desc()).limit(1))
+    if oldest is None or oldest > start + timedelta(days=2):
+        log.info("Sin resumen del mes: las cifras empiezan después del día 1 (%s)", oldest)
+        return None
+    if newest < end - timedelta(days=2):
+        log.info("Sin resumen del mes: las últimas cifras son viejas (%s)", newest)
+        return None
+    # Desde unos días antes del día 1, para tener la foto de partida de cada vídeo.
+    shots = _snapshots(db, now, since=start - timedelta(days=7))
+    videos = list(db.scalars(select(Video)))
+    published = {v.video_id: v.published or "" for v in videos}
+    gains = {vid: _gain(seq, start, end, published.get(vid, "")) for vid, seq in shots.items()}
+    best_id = max(gains, key=gains.get) if gains else None
+    best = db.get(Video, best_id) if best_id and gains[best_id] > 0 else None
+    titles = _short_titles(db)
+    short_projects = {p.id for p in db.scalars(select(Project).where(Project.duration == "Short"))}
+    longs = shorts = 0
+    for video in videos:
+        day = published_local(video.published or "")
+        if day is None or not start <= day < end:
+            continue
+        if _is_short_video(video, short_projects, titles):
+            shorts += 1
+        else:
+            longs += 1
+    # El último día del mes (no el 1 del siguiente) y el día antes de empezar.
+    subs_end = _subs_at(db, end - timedelta(minutes=1))
+    subs_start = _subs_at(db, start - timedelta(minutes=1))
+    return {
+        "month": start.month,
+        "key": start.strftime("%Y-%m"),
+        "views": sum(gains.values()),
+        "best": {"title": best.title, "views": gains[best_id]} if best else None,
+        "longs": longs,
+        "shorts": shorts,
+        "subs": subs_end,
+        "new_subs": subs_end - subs_start
+        if subs_end is not None and subs_start is not None
+        else None,
+    }
+
+
+def month_tip(data: dict) -> str:
+    if not data["longs"]:
+        return (
+            "Este mes no salió ningún vídeo largo: elige uno del banco de ideas y publícalo "
+            "esta semana (los largos son los que dan horas para monetizar)."
+        )
+    if data["longs"] < 4:
+        made = "Salió 1 vídeo largo" if data["longs"] == 1 else f"Salieron {data['longs']} largos"
+        return (
+            f"{made}: intenta llegar a uno por semana (4 al mes), es lo que más ayuda al principio."
+        )
+    return "¡Un vídeo largo por semana! Sigue así y repite el estilo de tu vídeo del mes."
