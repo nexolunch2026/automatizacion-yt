@@ -660,6 +660,24 @@ IDEAS: list[dict] = [
         "region": "Mundo",
         "hook": "El 24 de noviembre de 2026 pidió la quiebra y pactó vender casi todo su negocio.",
     },
+    {
+        "topic": "Plus Ultra: la aerolínea rescatada con dinero público que dejó de volar",
+        "format": "investigacion",
+        "region": "España",
+        "hook": "Rescatada con 53 millones públicos, en noviembre de 2026 pidió el preconcurso.",
+    },
+    {
+        "topic": "Aguas Santa Amalia: la embotelladora chilena que se ahogó exportando",
+        "format": "auge_caida",
+        "region": "Latinoamérica",
+        "hook": "Tras más de 15 años en el mercado, pidió su liquidación en noviembre de 2026.",
+    },
+    {
+        "topic": "LiveWire: la moto eléctrica de Harley-Davidson que acabó en quiebra",
+        "format": "errores",
+        "region": "Mundo",
+        "hook": "En diciembre de 2026 pidió la quiebra y Harley pujó por quedarse con sus restos.",
+    },
 ]
 
 

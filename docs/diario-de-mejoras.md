@@ -2,6 +2,32 @@
 
 Lo que se ha hecho en cada sesión, explicado para Simón. Lo más nuevo, arriba.
 
+## 2026-12-13 — Versión 0.135: Radar de historias
+
+Tres historias nuevas en el banco de ideas (pídeselas a JARVIS con «banco de ideas»):
+
+- **Plus Ultra** (España): la aerolínea que recibió 53 millones de euros de rescate público (SEPI)
+  pidió el preconcurso en noviembre de 2026 y dejó de volar a Sudamérica.
+- **Aguas Santa Amalia / Andes Mountain Water** (Chile): tras más de 15 años, la embotelladora pidió
+  su liquidación en noviembre de 2026 por problemas para cobrar sus exportaciones.
+- **LiveWire** (Estados Unidos): la marca de motos eléctricas que salió de Harley-Davidson pidió la
+  quiebra en diciembre de 2026; Harley puja por quedarse con lo que queda.
+
+Fuentes:
+- Plus Ultra: [Prensa Mercosur](https://prensamercosur.org/2026/11/14/plus-ultra-pide-el-preconcurso-de-acreedores-y-ajusta-su-operativa/),
+  [Artículo 14](https://www.articulo14.es/economia/el-preconcurso-de-plus-ultra-complica-la-solvencia-defendida-por-belen-gualda-al-frente-de-la-sepi-20261120.html),
+  [iProfesional](https://www.iprofesional.com/negocios/470450-tras-suspender-vuelos-plus-ultra-evalua-el-cierre-o-el-traspaso),
+  [Vozpópuli](https://www.vozpopuli.com/economia/plus-ultra-rescate-concurso.html).
+- Aguas Santa Amalia: [Meganoticias](https://www.meganoticias.cl/nacional/537172-embotelladora-y-comercializadora-de-agua-chilena-pide-la-quiebra-24-11-2026.html),
+  [Enfoque Digital](https://enfoquedigital.cl/embotelladora-santa-amalia-solicita-liquidacion-voluntaria-ante-crisis-de-exportaciones/),
+  [Veredictum](https://veredictum.cl/agua-embotellada-chilena-solicita-su-quiebra-tras-15-anos/).
+- LiveWire: [Electrek](https://electrek.co/2026/12/10/harley-davidsons-electric-motorcycle-company-livewire-just-filed-for-bankruptcy-but-theres-more/),
+  [electrive](https://electrive.com/2026/12/11/electric-motorcycle-manufacturer-livewire-files-for-bankruptcy),
+  [WPR](https://wpr.org/news/harley-davidsons-ev-spinoff-livewire-files-for-chapter-11-bankruptcy),
+  [The Autopian](https://www.theautopian.com/harley-davidsons-electric-motorcycle-brand-just-filed-for-bankruptcy-and-things-are-looking-bleak/).
+
+Todavía **no llega con «Actualizar»**: escribe «publícalo» y te llega todo junto.
+
 ## 2026-12-13 — Versión 0.134: el resumen del mes
 
 - El **día 1 de cada mes**, JARVIS te manda por Telegram cómo le fue al canal el mes anterior:
