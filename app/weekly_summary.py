@@ -243,7 +243,7 @@ def check_drop(db: Session, now: datetime | None = None) -> bool:
     pct = round((1 - views / previous) * 100)
     # Primero se apunta: si algo falla después, se pierde un aviso en vez de repetirlo.
     set_setting(db, DROP_KEY, this_week)
-    agenda.add_reminder(
+    agenda.add_auto(
         db,
         f"Tus visitas bajan: {number(views)} en los últimos 7 días, un {pct} % menos "
         f"que los 7 anteriores ({number(previous)}). Mira en Rendimiento qué vídeo "

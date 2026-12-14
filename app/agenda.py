@@ -320,8 +320,8 @@ def briefing_text(db: Session, now: datetime | None = None, name: str = "") -> s
         )
     today = [
         r
-        for r in reminders(db, now)
-        if not r["fired"] and datetime.fromisoformat(r["at"]).date() == now.date()
+        for r in pending_reminders(db, now)
+        if datetime.fromisoformat(r["at"]).date() == now.date()
     ]
     if today:
         parts.append(
@@ -454,6 +454,34 @@ def add_reminder(db: Session, text: str, when: datetime, kind: str = "reminder")
     items.append(item)
     _save_reminders(db, items)
     return item
+
+
+QUIET_UNTIL = 8  # los avisos automáticos no suenan de madrugada (de 0:00 a 8:00)
+
+
+def polite(now: datetime) -> datetime:
+    """Cuándo dejar un aviso automático de JARVIS (no uno que pidió Simón): si se prepara
+    de madrugada, a las 8:00 de ese día; si no, ya. Así no suena el móvil por la noche."""
+    if now.hour < QUIET_UNTIL:
+        return now.replace(hour=QUIET_UNTIL, minute=0, second=0, microsecond=0)
+    return now
+
+
+def add_auto(db: Session, text: str, now: datetime, kind: str = "reminder") -> dict:
+    """Un aviso que JARVIS deja por su cuenta: no suena de madrugada y no sale en la lista
+    de recordatorios de Simón mientras espera (no lo pidió él)."""
+    item = add_reminder(db, text, polite(now), kind)
+    items = _load_reminders(db)
+    for stored in items:
+        if stored["id"] == item["id"]:
+            stored["auto"] = True
+    _save_reminders(db, items)
+    return {**item, "auto": True}
+
+
+def pending_reminders(db: Session, now: datetime | None = None) -> list[dict]:
+    """Los recordatorios de Simón que aún no han sonado (sin los avisos automáticos)."""
+    return [i for i in reminders(db, now) if not i["fired"] and not i.get("auto")]
 
 
 def reminders(db: Session, now: datetime | None = None) -> list[dict]:

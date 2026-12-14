@@ -204,7 +204,7 @@ def hud_data(db: DB, user: CurrentUser) -> dict:
         "tasks": agenda.personal_tasks(db),
         "pilot": {"on": pilot["on"], "hour": pilot["hour"], "queue": pilot["queue"][:6]},
         "system": agenda.system(),
-        "reminders": [r for r in agenda.reminders(db) if not r["fired"]],
+        "reminders": agenda.pending_reminders(db),
         "alerts": agenda.fire_due(db),  # la pantalla anuncia los que aún no anunció
         "telegram": bool(api_key_hint(db, "telegram")) and bool(assistant.linked_chats(db)),
     }
@@ -276,7 +276,7 @@ def hud_plan(db) -> dict | None:
 @router.post("/recordatorios/{reminder_id}/borrar")
 def remove_reminder(db: DB, user: CurrentUser, reminder_id: int) -> dict:
     agenda.cancel_reminder(db, reminder_id)
-    return {"reminders": [r for r in agenda.reminders(db) if not r["fired"]]}
+    return {"reminders": agenda.pending_reminders(db)}
 
 
 @router.get("/hud/saludo")

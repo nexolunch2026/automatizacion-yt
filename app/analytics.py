@@ -223,7 +223,7 @@ def _before_project(published: datetime | None, project: Project) -> bool:
 def _celebrate(db: Session, text: str, now: datetime) -> None:
     from app import agenda
 
-    agenda.add_reminder(db, text, now, kind="milestone")
+    agenda.add_auto(db, text, now, kind="milestone")
 
 
 def _check_milestones(db: Session, video: Video, views: int, now: datetime) -> None:

@@ -221,6 +221,12 @@ añadir ideas cuando quiera (escribiéndoselo a Claude).
   JARVIS recuerda contestar a los primeros comentarios (YouTube premia la conversación al principio).
 - [x] **Resumen del mes** (0.134.0): el día 1, JARVIS manda cuánto creció el canal el mes anterior (vídeos
   publicados, visitas, suscriptores y el mejor vídeo).
+- [x] **Avisos a horas razonables** (0.136.0): lo que JARVIS avisa por su cuenta de madrugada (de 0:00
+  a 8:00) espera a las 8:00, para no despertar a Simón; sus propios recordatorios suenan a su hora.
+- [ ] **Racha en peligro el sábado**: si el sábado aún no ha salido el vídeo largo de la semana,
+  JARVIS avisa una vez de que la racha se corta el domingo.
+- [ ] **Resumen del año**: el 1 de enero, JARVIS cuenta cómo fue el año del canal (vídeos, visitas,
+  suscriptores y el vídeo del año), si hay cifras de todo el año (si no, desde que se empezó a medir).
 - [x] **Los Shorts que mejor van** (0.124.0): en el resumen del domingo, el Short que más visitas sumó
   esa semana (para saber qué tipo de Short repetir).
 - [x] **Capítulos con nombres que enganchan** (0.94.0): los títulos de las secciones del

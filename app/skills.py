@@ -307,7 +307,7 @@ def _timer(db: Session, intent) -> list:
 
 def _reminder_list(db: Session, intent) -> list:
     now = datetime.now()
-    pending = [i for i in agenda.reminders(db, now) if not i["fired"]]
+    pending = agenda.pending_reminders(db, now)
     if not pending:
         return [_r("⏰ No tienes recordatorios. Dime por ejemplo: «recuérdame a las 6 grabar».")]
     lines = [

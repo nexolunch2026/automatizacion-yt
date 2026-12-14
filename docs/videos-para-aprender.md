@@ -4,6 +4,15 @@ Vídeos de YouTube encontrados para mejorar el canal. Claude no puede ver los v�
 elige por el título, el canal y lo que dicen de ellos las búsquedas. Si alguno no te sirve,
 díselo y busca otros. La sesión de cada noche añade 2 o 3 nuevos arriba.
 
+## Nuevos (14 de diciembre de 2026: constancia con poco tiempo)
+
+- [How to Stay Consistent on YouTube (Even With a 9-5 job)](https://www.youtube.com/watch?v=CpDLOq_yWiQ)
+  — cómo publicar cada semana aunque trabajes a jornada completa.
+- [The 2 Hour A Week YouTube Workflow (how I stay consistent on YouTube)](https://www.youtube.com/watch?v=897CkkhSjUI)
+  — un sistema para hacer vídeos con muy pocas horas a la semana.
+- [200 Uploads: How To Be Consistent On YouTube (4 Steps)](https://www.youtube.com/watch?v=IOVfBJ9_KXQ)
+  — cuatro pasos de alguien que ya subió 200 vídeos sin parar.
+
 ## Nuevos (13 de diciembre de 2026: repasar las cifras cada mes)
 
 - [Give Your YouTube Channel A Monthly Analytic Report!](https://www.youtube.com/watch?v=JjZyQjZjnj8)

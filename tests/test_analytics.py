@@ -48,13 +48,17 @@ def test_refresh_saves_snapshots_links_projects_and_celebrates(logged_in, channe
 
         channel["latest"][0]["views"] = 640
         channel["subscribers"] = 12
-        analytics.refresh(db, NOW + timedelta(hours=4))
-        alerts = [a["text"] for a in agenda.fire_due(db, NOW + timedelta(hours=4))]
+        analytics.refresh(db, NOW + timedelta(hours=4))  # a las 3:00
+        night = [a["text"] for a in agenda.fire_due(db, NOW + timedelta(hours=4))]
+        assert not any("suscriptores" in a or "visitas" in a for a in night)  # de madrugada no
+        morning = NOW + timedelta(hours=9)  # las 8:00: ya suenan los logros
+        alerts = [a["text"] for a in agenda.fire_due(db, morning)]
         assert any("pasado las 500 visitas" in a for a in alerts)
         assert not any("100 visitas" in a for a in alerts)  # solo el mayor hito
         assert any("10 suscriptores" in a for a in alerts)
-        analytics.refresh(db, NOW + timedelta(hours=8))
-        assert len(agenda.fire_due(db, NOW + timedelta(hours=8))) == len(alerts)  # sin repetir
+        analytics.refresh(db, morning + timedelta(hours=1))
+        again = agenda.fire_due(db, morning + timedelta(hours=1))
+        assert len(again) == len(alerts)  # sin repetir
 
         rows = analytics.video_rows(db, NOW + timedelta(hours=8))
     first = rows[0]

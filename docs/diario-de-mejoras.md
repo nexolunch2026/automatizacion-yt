@@ -2,6 +2,20 @@
 
 Lo que se ha hecho en cada sesión, explicado para Simón. Lo más nuevo, arriba.
 
+## 2026-12-14 — Versión 0.136: avisos a horas razonables
+
+- Los avisos que JARVIS manda **por su cuenta** (vídeo que arranca flojo, encuesta para Comunidad,
+  contestar comentarios, bajón de visitas, logros…) ya **no suenan de madrugada**.
+- Si se preparan entre las 0:00 y las 8:00 (por ejemplo, porque el programa leyó las cifras de
+  noche), te llegan a las **8:00 de la mañana**.
+- Los recordatorios que **tú le pides** («recuérdame a las 5 sacar el pan») siguen sonando a su
+  hora exacta.
+- Mientras esperan a las 8:00, esos avisos no salen en tu lista de recordatorios (no los pediste
+  tú).
+- Dónde verlo: en **Telegram** y en la pantalla de JARVIS (simplemente, nada por la noche).
+- He añadido 3 mejoras nuevas a la lista; esta es la primera.
+- Todavía **no llega con «Actualizar»**: escribe «publícalo» y te llega todo junto.
+
 ## 2026-12-13 — Versión 0.135: Radar de historias
 
 Tres historias nuevas en el banco de ideas (pídeselas a JARVIS con «banco de ideas»):

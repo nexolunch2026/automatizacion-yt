@@ -469,7 +469,7 @@ def check_forgotten_shorts(db: Session, now: datetime | None = None) -> int:
         # Primero se apunta: si algo falla después, se pierde un aviso en vez de repetirlo.
         alerted[key] = now.isoformat(timespec="seconds")
         set_setting(db, FORGOTTEN_KEY, json.dumps(alerted))
-        agenda.add_reminder(db, f"«{title}»{tail}", now)
+        agenda.add_auto(db, f"«{title}»{tail}", now)
         made += 1
     return made
 
@@ -520,7 +520,7 @@ def check_missed_publish(db: Session, now: datetime | None = None) -> bool:
     latest = ready[-1]  # el último terminado: el que suele tocar hoy
     title = latest.title if len(latest.title) <= 60 else latest.title[:59] + "…"
     more = f" (y {len(ready) - 1} más listos)" if len(ready) > 1 else ""
-    agenda.add_reminder(
+    agenda.add_auto(
         db,
         f"Hoy {WEEKDAYS[day]} tocaba publicar «{title}»{more} a las {hour:02d}:00 y aún no "
         "lo veo en YouTube. Si ya lo subiste, enlázalo en Rendimiento",
@@ -603,7 +603,7 @@ def check_community_poll(db: Session, now: datetime | None = None) -> bool:
     # Se apunta antes de dejar el aviso: si algo falla después, se pierde en vez de repetirse.
     set_setting(db, POLL_KEY, json.dumps([*done, *window][-50:]))
     log.info("Propuesta de encuesta para Comunidad: %s", video.video_id)
-    agenda.add_reminder(db, text, now)
+    agenda.add_auto(db, text, now)
     return True
 
 
@@ -684,7 +684,7 @@ def check_reply_comments(db: Session, now: datetime | None = None) -> bool:
     set_setting(db, REPLY_KEY, json.dumps([*done, *(v.video_id for _, v, _c in pending)][-50:]))
     log.info("Recordatorio de contestar comentarios: %s vídeo(s)", len(pending))
     try:
-        agenda.add_reminder(db, text, now)
+        agenda.add_auto(db, text, now)
     except Exception:
         # El aviso no se guardó: se desapunta para intentarlo en la próxima lectura.
         log.exception("No se pudo dejar el recordatorio de contestar comentarios")
@@ -745,7 +745,7 @@ def check_studio_data(db: Session, now: datetime | None = None) -> bool:
     set_setting(db, STUDIO_KEY, json.dumps([*done, *(v.video_id for _, v in pending)][-50:]))
     log.info("Aviso de datos de YouTube Studio: %s vídeo(s)", len(pending))
     try:
-        agenda.add_reminder(db, text, now)
+        agenda.add_auto(db, text, now)
     except Exception:
         # El aviso no se guardó: se desapunta para intentarlo en la próxima lectura.
         log.exception("No se pudo dejar el aviso de datos de YouTube Studio")
@@ -800,7 +800,7 @@ def check_slow_start(db: Session, now: datetime | None = None) -> bool:
         set_setting(db, SLOW_KEY, json.dumps([*done, row["video_id"]][-50:]))
         log.info("Aviso de vídeo que arranca flojo: %s", row["video_id"])
         try:
-            agenda.add_reminder(db, text, now)
+            agenda.add_auto(db, text, now)
         except Exception:
             # El aviso no se guardó: se desapunta para intentarlo en la próxima lectura.
             log.exception("No se pudo dejar el aviso de vídeo que arranca flojo")
@@ -879,7 +879,7 @@ def check_breakout_short(db: Session, now: datetime | None = None) -> bool:
         set_setting(db, BREAKOUT_KEY, json.dumps([*done, row["video_id"]][-50:]))
         log.info("Aviso de Short que despega: %s", row["video_id"])
         try:
-            agenda.add_reminder(db, text, now, "milestone")
+            agenda.add_auto(db, text, now, "milestone")
         except Exception:
             # El aviso no se guardó: se desapunta para intentarlo en la próxima lectura.
             log.exception("No se pudo dejar el aviso de Short que despega")
@@ -957,7 +957,7 @@ def check_unlinked_shorts(db: Session, now: datetime | None = None) -> int:
         set_setting(db, UNLINKED_KEY, json.dumps(sorted(done)))
         log.info("Aviso de %s Short(s) sin enlace", len(pending))
         try:
-            agenda.add_reminder(db, _unlinked_text(pending), now)
+            agenda.add_auto(db, _unlinked_text(pending), now)
         except Exception:
             # El mensaje no se guardó: se desapuntan para que se avisen en la próxima lectura.
             log.exception("No se pudo dejar el aviso de Shorts sin enlace")
