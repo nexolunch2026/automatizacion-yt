@@ -2,6 +2,18 @@
 
 Lo que se ha hecho en cada sesión, explicado para Simón. Lo más nuevo, arriba.
 
+## 2026-12-15 — Versión 0.137: aviso de racha en peligro
+
+- Si llevas al menos una semana seguida publicando vídeo largo y **el sábado aún no ha salido el de
+  esta semana**, JARVIS te avisa: «🔥 Tu racha de 3 semanas se corta mañana».
+- Si tienes algún vídeo **ya terminado**, te lo dice («tienes 1 vídeo listo, súbelo y mantén la
+  racha»).
+- Si el programa estuvo cerrado el sábado, el aviso llega el domingo («se corta hoy a medianoche»).
+- Solo una vez por semana, y con dos canales te dice cuál es el que va justo. Si ya tienes un
+  vídeo programado en YouTube Studio, no te avisa.
+- Dónde verlo: en **Telegram** y en la pantalla de JARVIS, el sábado desde las 10:00.
+- Todavía **no llega con «Actualizar»**: escribe «publícalo» y te llega todo junto.
+
 ## 2026-12-14 — Versión 0.136: avisos a horas razonables
 
 - Los avisos que JARVIS manda **por su cuenta** (vídeo que arranca flojo, encuesta para Comunidad,

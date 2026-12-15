@@ -4,6 +4,13 @@ Vídeos de YouTube encontrados para mejorar el canal. Claude no puede ver los v�
 elige por el título, el canal y lo que dicen de ellos las búsquedas. Si alguno no te sirve,
 díselo y busca otros. La sesión de cada noche añade 2 o 3 nuevos arriba.
 
+## Nuevos (15 de diciembre de 2026: lo que de verdad mira YouTube)
+
+- [How the YouTube Algorithm Actually Works in 2026 (All 8 Ranking Factors)](https://www.youtube.com/watch?v=2kZ-d7BG6Mw)
+  — qué tiene en cuenta YouTube para recomendar tus vídeos.
+- [How I Run a Faceless YouTube Channel With AI (Full 2026 Pipeline)](https://www.youtube.com/watch?v=ciF-s9t63Qs)
+  — cómo organiza otro creador su canal sin rostro de principio a fin, para comparar con el tuyo.
+
 ## Nuevos (14 de diciembre de 2026: constancia con poco tiempo)
 
 - [How to Stay Consistent on YouTube (Even With a 9-5 job)](https://www.youtube.com/watch?v=CpDLOq_yWiQ)

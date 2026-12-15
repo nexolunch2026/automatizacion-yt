@@ -612,6 +612,76 @@ def poll_text(title: str, question: str, options: list[str]) -> str:
     return f"📊 Encuesta para Comunidad («{_clip(title, 20)}»): {question} " + " / ".join(options)
 
 
+RISK_KEY = "streak_risk_week"  # la semana (ISO) en que ya se avisó de la racha en peligro
+RISK_FROM_HOUR = 10  # el sábado, desde esta hora (con tiempo para subir el vídeo)
+
+
+def check_streak_risk(db: Session, now: datetime | None = None) -> bool:
+    """El fin de semana, si llevas al menos una semana de racha y esta semana aún no ha
+    salido el vídeo largo, JARVIS avisa una vez de que la racha se corta el domingo (con
+    cuántos vídeos tienes listos para subir). Se llama justo después de leer las cifras
+    de YouTube; con un vídeo suelto más nuevo que puede ser de ese canal, no dice nada."""
+    from app import agenda
+
+    now = now or datetime.now()
+    if now.weekday() not in (5, 6) or (now.weekday() == 5 and now.hour < RISK_FROM_HOUR):
+        return False
+    year, week, _ = now.isocalendar()
+    this_week = f"{year}-W{week:02}"
+    if get_setting(db, RISK_KEY) == this_week:
+        return False
+    channels = list(db.scalars(select(Channel).order_by(Channel.id)))
+    several = len(channels) > 1
+    scheduled = set(
+        db.scalars(select(Project.channel_id).where(Project.status == "Programado"))
+    )  # con un vídeo ya programado en YouTube Studio, la racha no corre peligro
+    at_risk = []
+    for channel in channels if several else [None]:
+        streak = publishing_streak(db, now, channel.id if channel else None)
+        if not streak or streak["weeks"] < 1 or streak["this_week"] or streak.get("uncertain"):
+            continue
+        if (channel.id in scheduled) if channel else scheduled:
+            continue
+        at_risk.append((channel, streak["weeks"]))
+    if not at_risk:
+        return False
+    when = "mañana" if now.weekday() == 5 else "hoy a medianoche"
+    ids = {channel.id for channel, _ in at_risk if channel}
+    ready = [
+        p
+        for p in ready_to_upload(db)
+        if p.status != "Programado" and (not several or p.channel_id in ids)
+    ]
+    if len(at_risk) == 1:
+        channel, weeks = at_risk[0]
+        whose = f" de «{_clip(channel.name, 25)}»" if channel else ""
+        plural = "" if weeks == 1 else "s"
+        head = f"🔥 Tu racha{whose} de {weeks} semana{plural} se corta {when}"
+    else:
+        names = ", ".join(f"«{_clip(channel.name, 20)}»" for channel, _ in at_risk)
+        head = f"🔥 Las rachas de {names} se cortan {when}"
+    n = len(ready)
+    tail = (
+        f": tienes {n} vídeo{'' if n == 1 else 's'} listo{'' if n == 1 else 's'}, "
+        f"{'súbelo' if n == 1 else 'sube uno'} y mantén la racha"
+        if n
+        else ": aún no ha salido el vídeo largo de esta semana. Si te da tiempo, publica uno"
+    )
+    before = get_setting(db, RISK_KEY) or ""
+    # Se apunta antes de dejar el aviso, para no repetirlo.
+    set_setting(db, RISK_KEY, this_week)
+    log.info("Aviso de racha en peligro (%s)", this_week)
+    try:
+        agenda.add_auto(db, head + tail, now)
+    except Exception:
+        # El aviso no se guardó: se desapunta para intentarlo en la próxima lectura.
+        log.exception("No se pudo dejar el aviso de racha en peligro")
+        db.rollback()
+        set_setting(db, RISK_KEY, before)
+        raise
+    return True
+
+
 REPLY_KEY = "reply_comments_alerted"  # vídeos para los que ya se recordó contestar
 REPLY_HOURS = (3, 24)  # de unas horas después de publicar hasta el día siguiente
 REPLY_UNKNOWN_AFTER = 18  # sin la cifra de comentarios, se avisa igual al final del plazo

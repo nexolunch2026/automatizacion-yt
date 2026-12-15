@@ -223,7 +223,7 @@ añadir ideas cuando quiera (escribiéndoselo a Claude).
   publicados, visitas, suscriptores y el mejor vídeo).
 - [x] **Avisos a horas razonables** (0.136.0): lo que JARVIS avisa por su cuenta de madrugada (de 0:00
   a 8:00) espera a las 8:00, para no despertar a Simón; sus propios recordatorios suenan a su hora.
-- [ ] **Racha en peligro el sábado**: si el sábado aún no ha salido el vídeo largo de la semana,
+- [x] **Racha en peligro el sábado** (0.137.0): si el sábado aún no ha salido el vídeo largo de la semana,
   JARVIS avisa una vez de que la racha se corta el domingo.
 - [ ] **Resumen del año**: el 1 de enero, JARVIS cuenta cómo fue el año del canal (vídeos, visitas,
   suscriptores y el vídeo del año), si hay cifras de todo el año (si no, desde que se empezó a medir).
