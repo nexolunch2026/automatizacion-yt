@@ -2,6 +2,20 @@
 
 Lo que se ha hecho en cada sesión, explicado para Simón. Lo más nuevo, arriba.
 
+## 2026-12-16 — Versión 0.138: el resumen del año
+
+- El **1 de enero**, JARVIS te mandará por Telegram cómo fue tu año en el canal: «🎆 Tu 2026 en el
+  canal».
+- Te dice cuántos **vídeos largos y Shorts** publicaste en el año, las **visitas**, el **vídeo del
+  año** (el que más sumó) y cuántos **suscriptores** tienes.
+- Como el programa empezó a medir a mitad de año, las visitas cuentan **desde ese día** (y te lo
+  dice: «desde el 5 de octubre, cuando empecé a medir»).
+- Acaba con un objetivo para el año nuevo: un vídeo largo por semana son 52 al año.
+- Si el programa está cerrado el día 1, te llega el 2 o el 3.
+- Dónde verlo: en **Telegram** y en la pantalla de JARVIS, el 1 de enero a la hora del piloto.
+- La lista de mejoras queda terminada: la próxima noche se añaden 3 nuevas.
+- Todavía **no llega con «Actualizar»**: escribe «publícalo» y te llega todo junto.
+
 ## 2026-12-15 — Versión 0.137: aviso de racha en peligro
 
 - Si llevas al menos una semana seguida publicando vídeo largo y **el sábado aún no ha salido el de

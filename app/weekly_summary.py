@@ -27,12 +27,13 @@ def _snapshots(
     semanas), de la más vieja a la más nueva."""
     since = since if since is not None else now - 5 * WEEK
     found: dict[str, list[tuple[datetime, int]]] = {}
-    for stat in db.scalars(
-        select(VideoStat)
+    rows = db.execute(  # solo las columnas que hacen falta (un año son muchas fotos)
+        select(VideoStat.video_id, VideoStat.taken_at, VideoStat.views)
         .where(VideoStat.taken_at <= now, VideoStat.taken_at >= since)
         .order_by(VideoStat.taken_at)
-    ):
-        found.setdefault(stat.video_id, []).append((stat.taken_at, stat.views or 0))
+    )
+    for video_id, taken_at, views in rows:
+        found.setdefault(video_id, []).append((taken_at, views or 0))
     return found
 
 
@@ -270,27 +271,18 @@ def _is_short_video(video: Video, short_projects: set[int], titles: set[str]) ->
     return bool(re.search(r"#shorts?\b", title.lower()) or _is_short_title(title, titles))
 
 
-def month_summary(db: Session, now: datetime) -> dict | None:
-    """Las cifras del mes anterior (del día 1 al último). None si las fotos de visitas no
-    cubren el mes entero (el programa es nuevo o estuvo apagado) o están viejas."""
+def _period_numbers(db: Session, start: datetime, end: datetime, now: datetime, since: datetime):
+    """Las cifras de un periodo: visitas ganadas desde `since` (el inicio del periodo o,
+    si se empezó a medir después, ese día), el vídeo que más sumó, los vídeos largos y
+    Shorts publicados entre `start` y `end`, y los suscriptores."""
     from app.analytics import published_local
     from app.pipeline.end_screen import _short_titles
 
-    end = _month_start(now)
-    start = _month_start(end - timedelta(days=1))
-    oldest = db.scalar(select(VideoStat.taken_at).order_by(VideoStat.taken_at).limit(1))
-    newest = db.scalar(select(VideoStat.taken_at).order_by(VideoStat.taken_at.desc()).limit(1))
-    if oldest is None or oldest > start + timedelta(days=2):
-        log.info("Sin resumen del mes: las cifras empiezan después del día 1 (%s)", oldest)
-        return None
-    if newest < end - timedelta(days=2):
-        log.info("Sin resumen del mes: las últimas cifras son viejas (%s)", newest)
-        return None
-    # Desde unos días antes del día 1, para tener la foto de partida de cada vídeo.
-    shots = _snapshots(db, now, since=start - timedelta(days=7))
+    # Desde unos días antes, para tener la foto de partida de cada vídeo.
+    shots = _snapshots(db, now, since=since - timedelta(days=7))
     videos = list(db.scalars(select(Video)))
     published = {v.video_id: v.published or "" for v in videos}
-    gains = {vid: _gain(seq, start, end, published.get(vid, "")) for vid, seq in shots.items()}
+    gains = {vid: _gain(seq, since, end, published.get(vid, "")) for vid, seq in shots.items()}
     best_id = max(gains, key=gains.get) if gains else None
     best = db.get(Video, best_id) if best_id and gains[best_id] > 0 else None
     titles = _short_titles(db)
@@ -304,12 +296,10 @@ def month_summary(db: Session, now: datetime) -> dict | None:
             shorts += 1
         else:
             longs += 1
-    # El último día del mes (no el 1 del siguiente) y el día antes de empezar.
+    # El último día del periodo (no el siguiente) y el día antes de empezar a contar.
     subs_end = _subs_at(db, end - timedelta(minutes=1))
-    subs_start = _subs_at(db, start - timedelta(minutes=1))
+    subs_start = _subs_at(db, since - timedelta(minutes=1))
     return {
-        "month": start.month,
-        "key": start.strftime("%Y-%m"),
         "views": sum(gains.values()),
         "best": {"title": best.title, "views": gains[best_id]} if best else None,
         "longs": longs,
@@ -319,6 +309,65 @@ def month_summary(db: Session, now: datetime) -> dict | None:
         if subs_end is not None and subs_start is not None
         else None,
     }
+
+
+def _stat_range(db: Session) -> tuple[datetime | None, datetime | None]:
+    oldest = db.scalar(select(VideoStat.taken_at).order_by(VideoStat.taken_at).limit(1))
+    newest = db.scalar(select(VideoStat.taken_at).order_by(VideoStat.taken_at.desc()).limit(1))
+    return oldest, newest
+
+
+def month_summary(db: Session, now: datetime) -> dict | None:
+    """Las cifras del mes anterior (del día 1 al último). None si las fotos de visitas no
+    cubren el mes entero (el programa es nuevo o estuvo apagado) o están viejas."""
+    end = _month_start(now)
+    start = _month_start(end - timedelta(days=1))
+    oldest, newest = _stat_range(db)
+    if oldest is None or oldest > start + timedelta(days=2):
+        log.info("Sin resumen del mes: las cifras empiezan después del día 1 (%s)", oldest)
+        return None
+    if newest < end - timedelta(days=2):
+        log.info("Sin resumen del mes: las últimas cifras son viejas (%s)", newest)
+        return None
+    return {
+        "month": start.month,
+        "key": start.strftime("%Y-%m"),
+        **_period_numbers(db, start, end, now, start),
+    }
+
+
+YEAR_MIN_DAYS = 60  # con menos de dos meses de cifras, un «resumen del año» no dice nada
+
+
+def year_summary(db: Session, now: datetime) -> dict | None:
+    """Las cifras del año anterior. Si el programa empezó a medir a mitad de año, las
+    visitas cuentan desde ese día ("since" lo dice); los vídeos publicados, del año entero.
+    None con menos de dos meses de cifras o si las últimas están viejas."""
+    end = now.replace(month=1, day=1, hour=0, minute=0, second=0, microsecond=0)
+    start = end.replace(year=end.year - 1)
+    oldest, newest = _stat_range(db)
+    if oldest is None or oldest > end - timedelta(days=YEAR_MIN_DAYS):
+        log.info("Sin resumen del año: hay muy pocas cifras (desde %s)", oldest)
+        return None
+    if newest < end - timedelta(days=2):
+        log.info("Sin resumen del año: las últimas cifras son viejas (%s)", newest)
+        return None
+    since = start if oldest <= start + timedelta(days=2) else oldest
+    return {
+        "year": start.year,
+        "since": None if since == start else since,
+        **_period_numbers(db, start, end, now, since),
+    }
+
+
+def year_tip(data: dict) -> str:
+    longs = data["longs"]
+    if longs >= 40:
+        return f"¡{longs} vídeos largos en un año! Repite el estilo de tu vídeo del año."
+    return (
+        f"Para {data['year'] + 1}: un vídeo largo por semana son 52 al año (este año salieron "
+        f"{longs}). Cada uno suma horas para monetizar."
+    )
 
 
 def month_tip(data: dict) -> str:

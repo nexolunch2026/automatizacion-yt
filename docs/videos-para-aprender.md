@@ -4,6 +4,13 @@ Vídeos de YouTube encontrados para mejorar el canal. Claude no puede ver los v�
 elige por el título, el canal y lo que dicen de ellos las búsquedas. Si alguno no te sirve,
 díselo y busca otros. La sesión de cada noche añade 2 o 3 nuevos arriba.
 
+## Nuevos (16 de diciembre de 2026: canales pequeños en el año nuevo)
+
+- [The New Way Small Channels Get Views in 2026](https://www.youtube.com/watch?v=AMlVWoRNszc)
+  — cómo consiguen visitas hoy los canales pequeños, para planear el año que viene.
+- [Small Channels Do This to GET MORE VIEWS in 2026](https://www.youtube.com/watch?v=chnCphZV_WU)
+  — ideas concretas para un canal que empieza.
+
 ## Nuevos (15 de diciembre de 2026: lo que de verdad mira YouTube)
 
 - [How the YouTube Algorithm Actually Works in 2026 (All 8 Ranking Factors)](https://www.youtube.com/watch?v=2kZ-d7BG6Mw)

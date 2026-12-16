@@ -225,7 +225,7 @@ añadir ideas cuando quiera (escribiéndoselo a Claude).
   a 8:00) espera a las 8:00, para no despertar a Simón; sus propios recordatorios suenan a su hora.
 - [x] **Racha en peligro el sábado** (0.137.0): si el sábado aún no ha salido el vídeo largo de la semana,
   JARVIS avisa una vez de que la racha se corta el domingo.
-- [ ] **Resumen del año**: el 1 de enero, JARVIS cuenta cómo fue el año del canal (vídeos, visitas,
+- [x] **Resumen del año** (0.138.0): el 1 de enero, JARVIS cuenta cómo fue el año del canal (vídeos, visitas,
   suscriptores y el vídeo del año), si hay cifras de todo el año (si no, desde que se empezó a medir).
 - [x] **Los Shorts que mejor van** (0.124.0): en el resumen del domingo, el Short que más visitas sumó
   esa semana (para saber qué tipo de Short repetir).

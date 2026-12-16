@@ -1027,7 +1027,7 @@ def month_summary(db: Session, now: datetime | None = None) -> list[Reply]:
     if now.day == 1 and now.hour < autopilot_state(db)["hour"]:
         return []
     month = (now.replace(day=1) - timedelta(days=1)).strftime("%Y-%m")
-    if get_setting(db, MONTH_KEY) == month:
+    if get_setting(db, MONTH_KEY) == month or _tried_recently(db, "month_summary_tried", now):
         return []
     try:
         data = weekly_summary.month_summary(db, now)
@@ -1064,6 +1064,78 @@ def month_summary(db: Session, now: datetime | None = None) -> list[Reply]:
         )
         lines.append(f"👥 Suscriptores: {number(data['subs'])}{extra}")
     lines.append(f"\n💡 {escape(weekly_summary.month_tip(data))}")
+    return [Reply("\n".join(lines), buttons=[[("📈 Ver rendimiento", "perf")]])]
+
+
+def _tried_recently(db: Session, key: str, now: datetime) -> bool:
+    """¿Se intentó hace menos de una hora? (Los resúmenes sin cifras aún se reintentan,
+    pero no en cada vuelta de JARVIS, que es cada pocos segundos.) Si no, lo apunta."""
+    raw = get_setting(db, key) or ""
+    try:
+        if raw and timedelta(0) <= now - datetime.fromisoformat(raw) < timedelta(hours=1):
+            return True
+    except ValueError:
+        pass
+    set_setting(db, key, now.isoformat(timespec="seconds"))
+    return False
+
+
+YEAR_KEY = "year_summary_year"  # el año cuyo resumen ya se mandó
+
+
+def year_summary(db: Session, now: datetime | None = None) -> list[Reply]:
+    """El 1 de enero (a la hora del piloto; o el 2 o el 3 si el programa estuvo cerrado),
+    cómo le fue al canal el año anterior (una vez)."""
+    from app import weekly_summary
+    from app.agenda import MONTHS
+    from app.skills import number
+
+    now = now or datetime.now()
+    if not linked_chats(db) or now.month != 1 or now.day > 3:
+        return []
+    if now.day == 1 and now.hour < autopilot_state(db)["hour"]:
+        return []
+    year = str(now.year - 1)
+    if get_setting(db, YEAR_KEY) == year or _tried_recently(db, "year_summary_tried", now):
+        return []
+    try:
+        data = weekly_summary.year_summary(db, now)
+    except Exception:  # noqa: BLE001 — un fallo en las cifras no debe parar a JARVIS
+        log.exception("No se pudo preparar el resumen del año")
+        db.rollback()
+        set_setting(db, YEAR_KEY, year)  # no se reintenta en bucle: se pierde este año
+        return []
+    if data is None:  # aún no hay cifras suficientes: se reintenta hasta el día 3
+        if now.day >= 3:
+            set_setting(db, YEAR_KEY, year)
+        return []
+    longs, shorts = data["longs"], data["shorts"]
+    since = data["since"]
+    from_when = (
+        f" (desde el {since.day} de {MONTHS[since.month - 1]}, cuando empecé a medir)"
+        if since
+        else ""
+    )
+    lines = [
+        f"🎆 <b>Tu {data['year']} en el canal</b>\n",
+        f"🎬 Publicaste {longs} vídeo{'' if longs == 1 else 's'} largo"
+        f"{'' if longs == 1 else 's'} y {shorts} Short{'' if shorts == 1 else 's'}.",
+        f"👀 Visitas: <b>{number(data['views'])}</b>{from_when}",
+    ]
+    if data["best"]:
+        lines.append(
+            f"⭐ El vídeo del año: «{escape(data['best']['title'])}» "
+            f"(+{number(data['best']['views'])})"
+        )
+    if data["subs"] is not None:
+        extra = (
+            f" ({'+' if data['new_subs'] >= 0 else ''}{number(data['new_subs'])})"
+            if data["new_subs"] is not None
+            else ""
+        )
+        lines.append(f"👥 Suscriptores: {number(data['subs'])}{extra}")
+    lines.append(f"\n💡 {escape(weekly_summary.year_tip(data))}")
+    set_setting(db, YEAR_KEY, year)  # una vez al año (ya con el mensaje preparado)
     return [Reply("\n".join(lines), buttons=[[("📈 Ver rendimiento", "perf")]])]
 
 
@@ -3077,6 +3149,7 @@ def tick(db: Session, now: datetime | None = None) -> list[Reply]:
         lambda: briefing(db, now),
         lambda: weekly_check(db, now),
         lambda: sunday_summary(db, now),
+        lambda: year_summary(db, now),
         lambda: month_summary(db, now),
         lambda: rising_alerts(db, now),
         lambda: comment_reminders(db, now),
