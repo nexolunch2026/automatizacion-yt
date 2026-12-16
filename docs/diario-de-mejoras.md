@@ -2,6 +2,19 @@
 
 Lo que se ha hecho en cada sesión, explicado para Simón. Lo más nuevo, arriba.
 
+## 2026-12-16 — Versión 0.138.1: Revisión de salud
+
+- Revisé todos los cambios de la última semana (avisos de JARVIS, resúmenes del mes y del año,
+  plan de la semana) con tres revisores: errores escondidos, Python y seguridad.
+- **Arreglado:** el consejo de «la duración que mejor te funciona» no salía si los vídeos de las
+  otras duraciones tenían 0 visitas (justo cuando la diferencia es más clara). Ahora sí sale.
+- **Arreglado:** al guardar un aviso automático de JARVIS se escribía la lista dos veces; en un
+  momento muy justo, el aviso podía llegar repetido. Ahora se guarda de una vez.
+- Seguridad: todo en orden (los títulos de YouTube se muestran como texto, sin riesgo).
+- Los avisos de seguridad de GitHub (CodeQL) siguen sin poder leerse desde aquí, pero la
+  comprobación de seguridad de cada subida sale bien.
+- Todavía **no llega con «Actualizar»**: escribe «publícalo» y te llega todo junto.
+
 ## 2026-12-16 — Versión 0.138: el resumen del año
 
 - El **1 de enero**, JARVIS te mandará por Telegram cómo fue tu año en el canal: «🎆 Tu 2026 en el

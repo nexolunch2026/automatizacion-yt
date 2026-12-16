@@ -357,17 +357,24 @@ def best_length(rows: list[dict], durations: dict[int, str]) -> dict:
     # Solo las otras duraciones con muestra suficiente (las de 1 o 2 vídeos no deciden).
     others = [v for k, views in by_length.items() if k != length and k in counted for v in views]
     normal = median(others)
-    ratio = value / normal if normal else 0
+    if normal:
+        ratio = value / normal
+    else:  # las demás duraciones no tuvieron visitas: si esta sí, gana claramente
+        ratio = float("inf") if value > 0 else 0
     if ratio < RATIO:
         return {"status": "same", "length": None, "text": ""}
+    more = (
+        f"un {round((ratio - 1) * 100)} % más que los de otras duraciones"
+        if normal
+        else "y los de otras duraciones casi ninguna"
+    )
     return {
         "status": "best",
         "length": length,
         "ratio": ratio,
         "text": f"Tus vídeos de {length} consiguen unas {number(round(value))} visitas en 48 h (de "
-        f"{len(by_length[length])} vídeos), un {round((ratio - 1) * 100)} % más que los de "
-        "otras duraciones. Prueba a hacer más de esa duración (se elige al crear el proyecto; "
-        "el tema y la miniatura también cuentan).",
+        f"{len(by_length[length])} vídeos), {more}. Prueba a hacer más de esa duración "
+        "(se elige al crear el proyecto; el tema y la miniatura también cuentan).",
     }
 
 

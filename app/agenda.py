@@ -441,7 +441,9 @@ def _save_reminders(db: Session, items: list[dict]) -> None:
     set_setting(db, "jarvis_reminders", json.dumps(items, ensure_ascii=False))
 
 
-def add_reminder(db: Session, text: str, when: datetime, kind: str = "reminder") -> dict:
+def add_reminder(
+    db: Session, text: str, when: datetime, kind: str = "reminder", auto: bool = False
+) -> dict:
     items = _load_reminders(db)
     item = {
         "id": max((i["id"] for i in items), default=0) + 1,
@@ -451,6 +453,8 @@ def add_reminder(db: Session, text: str, when: datetime, kind: str = "reminder")
         "fired": "",
         "sent": False,
     }
+    if auto:  # lo dejó JARVIS por su cuenta (no sale en la lista de recordatorios)
+        item["auto"] = True
     items.append(item)
     _save_reminders(db, items)
     return item
@@ -470,13 +474,7 @@ def polite(now: datetime) -> datetime:
 def add_auto(db: Session, text: str, now: datetime, kind: str = "reminder") -> dict:
     """Un aviso que JARVIS deja por su cuenta: no suena de madrugada y no sale en la lista
     de recordatorios de Simón mientras espera (no lo pidió él)."""
-    item = add_reminder(db, text, polite(now), kind)
-    items = _load_reminders(db)
-    for stored in items:
-        if stored["id"] == item["id"]:
-            stored["auto"] = True
-    _save_reminders(db, items)
-    return {**item, "auto": True}
+    return add_reminder(db, text, polite(now), kind, auto=True)
 
 
 def pending_reminders(db: Session, now: datetime | None = None) -> list[dict]:
