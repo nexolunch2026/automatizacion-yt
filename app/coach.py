@@ -1134,6 +1134,60 @@ def weekly_plan(db: Session, now: datetime | None = None) -> dict:
     }
 
 
+SHORTS_GOAL = 3  # Shorts por semana: lo justo para que el canal no se pare entre vídeos
+
+
+def shorts_per_week(db: Session, now: datetime | None = None) -> dict | None:
+    """Cuántos Shorts salieron esta semana (lunes a hoy) y la anterior. Un Short se
+    reconoce como en el resumen del domingo: por su proyecto o, si no tiene, por
+    «#shorts» o por ser un título que preparó el programa. None si aún no hay vídeos."""
+    from app.analytics import published_local
+    from app.pipeline.end_screen import _short_titles
+    from app.weekly_summary import _is_short_video
+
+    now = now or datetime.now()
+    videos = list(db.scalars(select(Video)))
+    if not videos:
+        return None
+    titles = _short_titles(db)
+    short_projects = {p.id for p in db.scalars(select(Project).where(Project.duration == "Short"))}
+    this_week, last_week = _week(now), _week(now - timedelta(days=7))
+    counts = {
+        "this_week": 0,
+        "last_week": 0,
+        "goal": SHORTS_GOAL,
+        # Video no guarda el canal: con dos o más se cuentan todos juntos (y se dice).
+        "all_channels": (db.scalar(select(func.count()).select_from(Channel)) or 0) > 1,
+        "fresh": stats_are_fresh(db, now),
+    }
+    for video in videos:
+        day = published_local(video.published or "")
+        if day is None or day > now or not _is_short_video(video, short_projects, titles):
+            continue
+        if _week(day) == this_week:
+            counts["this_week"] += 1
+        elif _week(day) == last_week:
+            counts["last_week"] += 1
+    return counts
+
+
+def shorts_goal_text(counts: dict) -> str:
+    goal, now, before = counts["goal"], counts["this_week"], counts["last_week"]
+    where = " entre tus canales" if counts.get("all_channels") else ""
+    if not counts.get("fresh", True):  # sin cifras recientes puede faltar alguno ya subido
+        return (
+            f"🎯 Shorts{where}: al menos {now} esta semana y {before} la anterior (meta: {goal} "
+            "por semana; las cifras de YouTube no están al día)."
+        )
+    if now >= goal:
+        return f"🎯 Shorts{where}: ya llevas {now} esta semana (meta: {goal}). ¡Cumplida!"
+    missing = goal - now
+    return (
+        f"🎯 Shorts{where}: {now} esta semana y {before} la anterior (meta: {goal} por semana). "
+        f"Te falta{'' if missing == 1 else 'n'} {missing}: sácalos de tu último vídeo largo."
+    )
+
+
 def _week(day: datetime) -> tuple[int, int]:
     year, week, _ = day.isocalendar()
     return year, week

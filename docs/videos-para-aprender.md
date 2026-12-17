@@ -4,6 +4,13 @@ Vídeos de YouTube encontrados para mejorar el canal. Claude no puede ver los v�
 elige por el título, el canal y lo que dicen de ellos las búsquedas. Si alguno no te sirve,
 díselo y busca otros. La sesión de cada noche añade 2 o 3 nuevos arriba.
 
+## Nuevos (17 de diciembre de 2026: Shorts que ayudan al vídeo largo)
+
+- [How to Use Shorts Strategically in 2026](https://www.youtube.com/watch?v=WUl0Sra5XBM)
+  — cómo usar los Shorts con cabeza para que el canal crezca, no solo por subir.
+- [YouTube Shorts VS Longs (My 2026 Strategy For Growth)](https://www.youtube.com/watch?v=rROlLbzUTig)
+  — cómo reparte un creador su tiempo entre Shorts y vídeos largos.
+
 ## Nuevos (16 de diciembre de 2026: canales pequeños en el año nuevo)
 
 - [The New Way Small Channels Get Views in 2026](https://www.youtube.com/watch?v=AMlVWoRNszc)

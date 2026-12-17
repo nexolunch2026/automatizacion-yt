@@ -2,6 +2,19 @@
 
 Lo que se ha hecho en cada sesión, explicado para Simón. Lo más nuevo, arriba.
 
+## 2026-12-17 — Versión 0.139: meta de Shorts por semana
+
+- El **plan de la semana** de JARVIS dice ahora cuántos **Shorts** subiste esta semana y la anterior,
+  frente a una meta de **3 por semana**: «🎯 Shorts: 1 esta semana y 2 la anterior (meta: 3 por
+  semana). Te faltan 2: sácalos de tu último vídeo largo».
+- Cuando llegas a 3, te lo celebra: «¡Cumplida!».
+- Cuenta los Shorts aunque no lleven «#shorts» en el título, si los preparó el programa.
+- Con dos canales cuenta los Shorts de los dos juntos (y lo dice). Si las cifras de YouTube no están al
+  día, dice «al menos» y no te pide más Shorts por si ya los subiste.
+- Dónde verlo: en el **plan de la semana** de JARVIS (lunes, o pídeselo).
+- He añadido 3 mejoras nuevas a la lista; esta es la primera.
+- Todavía **no llega con «Actualizar»**: escribe «publícalo» y te llega todo junto.
+
 ## 2026-12-16 — Versión 0.138.1: Revisión de salud
 
 - Revisé todos los cambios de la última semana (avisos de JARVIS, resúmenes del mes y del año,

@@ -227,6 +227,12 @@ añadir ideas cuando quiera (escribiéndoselo a Claude).
   JARVIS avisa una vez de que la racha se corta el domingo.
 - [x] **Resumen del año** (0.138.0): el 1 de enero, JARVIS cuenta cómo fue el año del canal (vídeos, visitas,
   suscriptores y el vídeo del año), si hay cifras de todo el año (si no, desde que se empezó a medir).
+- [x] **Meta de Shorts por semana** (0.139.0): el plan de la semana dice cuántos Shorts salieron esta
+  semana y la anterior frente a una meta de 3 por semana.
+- [ ] **Hito de suscriptores cerca**: si faltan pocos suscriptores para un número redondo (100, 500,
+  1.000…), el resumen del domingo lo dice («te faltan 12 para 1.000»).
+- [ ] **Recordar mirar «Probar y comparar»**: dos semanas después de publicar, JARVIS recuerda mirar en
+  YouTube Studio qué miniatura ganó la prueba, para hacer las siguientes en ese estilo.
 - [x] **Los Shorts que mejor van** (0.124.0): en el resumen del domingo, el Short que más visitas sumó
   esa semana (para saber qué tipo de Short repetir).
 - [x] **Capítulos con nombres que enganchan** (0.94.0): los títulos de las secciones del

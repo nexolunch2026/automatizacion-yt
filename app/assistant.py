@@ -1781,6 +1781,17 @@ def _unlinked_lines(db: Session, now: datetime | None = None) -> list[str]:
         return []
 
 
+def _shorts_goal_line(db: Session, now: datetime | None = None) -> list[str]:
+    """La meta de Shorts de la semana (si falla, el plan sale igual, sin ella)."""
+    try:
+        counts = coach.shorts_per_week(db, now)
+    except Exception:  # noqa: BLE001 — es un extra del plan de la semana
+        log.exception("No se pudieron contar los Shorts de la semana")
+        db.rollback()
+        return []
+    return [escape(coach.shorts_goal_text(counts))] if counts else []
+
+
 def _channel_plan_lines(db: Session) -> list[str]:
     """«Por canal»: con dos canales, qué toca en cada uno (si falla, el plan sale igual)."""
     try:
@@ -1833,6 +1844,7 @@ def week_plan_reply(db: Session) -> Reply:
     length = best_day.length_advice(db)
     if length and length["status"] == "best":
         lines.append(f"📏 {escape(length['text'])}")
+    lines += _shorts_goal_line(db)
     shorts_day, shorts_hour = best_day.short_advices(db)
     if shorts_day and shorts_day["status"] == "best":
         lines.append(f"📱 {escape(shorts_day['text'])}")
