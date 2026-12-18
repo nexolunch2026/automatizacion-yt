@@ -382,3 +382,43 @@ def month_tip(data: dict) -> str:
             f"{made}: intenta llegar a uno por semana (4 al mes), es lo que más ayuda al principio."
         )
     return "¡Un vídeo largo por semana! Sigue así y repite el estilo de tu vídeo del mes."
+
+
+# ---------------------------------------------------------------- hito de suscriptores
+
+NEAR_SHARE = 0.1  # «cerca» = falta un 10 % o menos del número redondo
+NEAR_WEEKS = 4  # o se llega en 4 semanas o menos a este ritmo
+
+
+def near_milestone(subs: int | None, weekly_gain: int | None) -> dict | None:
+    """El siguiente número redondo de suscriptores, si está cerca: {"goal", "missing",
+    "weeks"} ("weeks" a este ritmo, o None si esta semana no se ganaron). None si queda
+    lejos o no se sabe cuántos hay."""
+    from app.analytics import SUB_MILESTONES
+
+    if subs is None:
+        return None
+    goal = next((m for m in SUB_MILESTONES if m > subs), None)
+    if goal is None:
+        return None
+    missing = goal - subs
+    weeks = -(-missing // weekly_gain) if weekly_gain and weekly_gain > 0 else None
+    if missing > goal * NEAR_SHARE and (weeks is None or weeks > NEAR_WEEKS):
+        return None
+    # Por encima de 1.000, YouTube redondea la cifra (1,2 K): solo se puede decir «unos».
+    return {"goal": goal, "missing": missing, "weeks": weeks, "approx": subs >= 1000}
+
+
+def milestone_text(near: dict) -> str:
+    from app.skills import number
+
+    missing, goal, weeks = near["missing"], near["goal"], near["weeks"]
+    if near.get("approx"):  # cifra redondeada por YouTube: ni exacta ni con ritmo fiable
+        return f"🎯 Estás cerca de {number(goal)} suscriptores (faltan unos {number(missing)})."
+    verb = "Te falta" if missing == 1 else "Te faltan"
+    text = f"🎯 {verb} {number(missing)} para {number(goal)} suscriptores"
+    if weeks == 1:
+        return text + " (a este ritmo, la semana que viene)."
+    if weeks:
+        return text + f" (a este ritmo, unas {weeks} semanas)."
+    return text + ". Pide en tus vídeos que se suscriban."

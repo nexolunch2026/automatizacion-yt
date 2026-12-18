@@ -996,6 +996,12 @@ def sunday_summary(db: Session, now: datetime | None = None) -> list[Reply]:
             else ""
         )
         lines.append(f"👥 Suscriptores: {number(data['subs'])}{extra}")
+        try:
+            near = weekly_summary.near_milestone(data["subs"], data["new_subs"])
+            if near:
+                lines.append(escape(weekly_summary.milestone_text(near)))
+        except Exception:  # noqa: BLE001 — un extra del resumen: sin él, sale igual
+            log.exception("No se pudo calcular el próximo hito de suscriptores")
     if data.get("channels"):
         lines.append("\n<b>Por canal</b>")
         for row in data["channels"]:

@@ -2,6 +2,17 @@
 
 Lo que se ha hecho en cada sesión, explicado para Simón. Lo más nuevo, arriba.
 
+## 2026-12-18 — Versión 0.140: cuántos suscriptores faltan para el próximo número redondo
+
+- Cuando estás cerca de un número redondo de suscriptores (100, 250, 500, 1.000…), el **resumen del
+  domingo** te lo dice: «🎯 Te faltan 12 para 1.000 suscriptores (a este ritmo, unas 3 semanas)».
+- «Cerca» es que falte un 10 % o menos, o que al ritmo de esa semana llegues en 4 semanas o menos.
+- Si esa semana no ganaste suscriptores, te anima a pedir en tus vídeos que se suscriban.
+- Por encima de 1.000, YouTube redondea la cifra, así que dice «faltan unos…» en vez de un número
+  exacto.
+- Dónde verlo: en el mensaje de JARVIS de los **domingos**.
+- Todavía **no llega con «Actualizar»**: escribe «publícalo» y te llega todo junto.
+
 ## 2026-12-17 — Versión 0.139: meta de Shorts por semana
 
 - El **plan de la semana** de JARVIS dice ahora cuántos **Shorts** subiste esta semana y la anterior,

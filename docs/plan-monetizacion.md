@@ -229,7 +229,7 @@ añadir ideas cuando quiera (escribiéndoselo a Claude).
   suscriptores y el vídeo del año), si hay cifras de todo el año (si no, desde que se empezó a medir).
 - [x] **Meta de Shorts por semana** (0.139.0): el plan de la semana dice cuántos Shorts salieron esta
   semana y la anterior frente a una meta de 3 por semana.
-- [ ] **Hito de suscriptores cerca**: si faltan pocos suscriptores para un número redondo (100, 500,
+- [x] **Hito de suscriptores cerca** (0.140.0): si faltan pocos suscriptores para un número redondo (100, 500,
   1.000…), el resumen del domingo lo dice («te faltan 12 para 1.000»).
 - [ ] **Recordar mirar «Probar y comparar»**: dos semanas después de publicar, JARVIS recuerda mirar en
   YouTube Studio qué miniatura ganó la prueba, para hacer las siguientes en ese estilo.

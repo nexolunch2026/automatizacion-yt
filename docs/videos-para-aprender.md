@@ -4,6 +4,15 @@ Vídeos de YouTube encontrados para mejorar el canal. Claude no puede ver los v�
 elige por el título, el canal y lo que dicen de ellos las búsquedas. Si alguno no te sirve,
 díselo y busca otros. La sesión de cada noche añade 2 o 3 nuevos arriba.
 
+## Nuevos (18 de diciembre de 2026: pedir que se suscriban sin agobiar)
+
+- [How To Ask For Like And Subscribe - Without Asking](https://www.youtube.com/watch?v=SOBqNsTg81Q)
+  — cómo conseguir suscriptores sin cortar el vídeo para pedirlo.
+- [Your CTA Is Killing Your Views — Here's the Fix](https://www.youtube.com/watch?v=QbpyqK2L9PA)
+  — por qué un «suscríbete» mal puesto hace que la gente se vaya, y dónde ponerlo.
+- [How To Avoid the Creator *CRINGE*](https://www.youtube.com/watch?v=0l5B8eUQ4R0)
+  — cómo pedir cosas al público sin que suene forzado.
+
 ## Nuevos (17 de diciembre de 2026: Shorts que ayudan al vídeo largo)
 
 - [How to Use Shorts Strategically in 2026](https://www.youtube.com/watch?v=WUl0Sra5XBM)
