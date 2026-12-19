@@ -231,8 +231,14 @@ añadir ideas cuando quiera (escribiéndoselo a Claude).
   semana y la anterior frente a una meta de 3 por semana.
 - [x] **Hito de suscriptores cerca** (0.140.0): si faltan pocos suscriptores para un número redondo (100, 500,
   1.000…), el resumen del domingo lo dice («te faltan 12 para 1.000»).
-- [ ] **Recordar mirar «Probar y comparar»**: dos semanas después de publicar, JARVIS recuerda mirar en
-  YouTube Studio qué miniatura ganó la prueba, para hacer las siguientes en ese estilo.
+- [x] **Recordar mirar «Probar y comparar»** (ya existía): JARVIS ya lo hace desde antes (a las dos
+  semanas pregunta qué miniatura ganó y la apunta con un botón); no hacía falta nada nuevo.
+- [x] **Vídeo que gusta mucho** (0.141.0): si un vídeo largo reciente tiene el doble de «me gusta» por
+  visita que lo normal en el canal, JARVIS lo celebra y propone una segunda parte.
+- [ ] **Vídeo que genera conversación**: si un vídeo tiene muchos más comentarios por visita que lo
+  normal, JARVIS propone fijar un comentario con una pregunta para que siga la charla.
+- [ ] **Proyecto parado**: si un vídeo a medias lleva una semana sin tocarse, el plan de la semana
+  lo recuerda con el paso que le falta.
 - [x] **Los Shorts que mejor van** (0.124.0): en el resumen del domingo, el Short que más visitas sumó
   esa semana (para saber qué tipo de Short repetir).
 - [x] **Capítulos con nombres que enganchan** (0.94.0): los títulos de las secciones del

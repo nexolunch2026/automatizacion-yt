@@ -2,6 +2,19 @@
 
 Lo que se ha hecho en cada sesión, explicado para Simón. Lo más nuevo, arriba.
 
+## 2026-12-19 — Versión 0.141: aviso de vídeo que gusta mucho
+
+- Si un vídeo largo (de 3 a 30 días) tiene **el doble de «me gusta» por visita** que lo normal en tu
+  canal, JARVIS lo celebra: «❤️ «Kodak» gusta mucho: 6 % de «me gusta» (lo normal en tu canal:
+  2 %)».
+- Te propone hacer **una segunda parte o un vídeo parecido**: a tu público le encanta ese tema.
+- Solo con vídeos de al menos 100 visitas y cuando hay 5 vídeos o más para comparar; una vez por
+  vídeo.
+- La mejora que tocaba («Probar y comparar») ya existía: JARVIS ya te pregunta a las dos semanas qué
+  miniatura ganó. Por eso he añadido mejoras nuevas a la lista.
+- Dónde verlo: en **Telegram** y en la pantalla de JARVIS (como «🎉 ¡Logro!»), tras leer las cifras.
+- Todavía **no llega con «Actualizar»**: escribe «publícalo» y te llega todo junto.
+
 ## 2026-12-18 — Versión 0.140: cuántos suscriptores faltan para el próximo número redondo
 
 - Cuando estás cerca de un número redondo de suscriptores (100, 250, 500, 1.000…), el **resumen del

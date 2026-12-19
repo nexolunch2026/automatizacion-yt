@@ -4,6 +4,13 @@ Vídeos de YouTube encontrados para mejorar el canal. Claude no puede ver los v�
 elige por el título, el canal y lo que dicen de ellos las búsquedas. Si alguno no te sirve,
 díselo y busca otros. La sesión de cada noche añade 2 o 3 nuevos arriba.
 
+## Nuevos (19 de diciembre de 2026: repetir lo que funciona)
+
+- [Your Channel Isn't Failing, YouTube Growth Works Like This](https://www.youtube.com/watch?v=A6WcuKRB3Bk)
+  — cómo crece de verdad un canal (a saltos), para no desanimarse.
+- [The Art of Winning at YouTube (Even If You Get 5 Views)](https://www.youtube.com/watch?v=Yr-ZPrie_-o)
+  — cómo aprender de cada vídeo aunque tenga pocas visitas.
+
 ## Nuevos (18 de diciembre de 2026: pedir que se suscriban sin agobiar)
 
 - [How To Ask For Like And Subscribe - Without Asking](https://www.youtube.com/watch?v=SOBqNsTg81Q)

@@ -825,6 +825,89 @@ def check_studio_data(db: Session, now: datetime | None = None) -> bool:
     return True
 
 
+LOVED_KEY = "loved_video_alerted"  # vídeos que ya se avisó que gustan mucho
+LOVED_RATIO = 2  # el doble (o más) de «me gusta» por visita que lo normal en el canal
+LOVED_MIN_VIEWS = 100  # con menos visitas, el porcentaje baila demasiado
+LOVED_MIN_OTHERS = 5  # vídeos largos con que comparar
+LOVED_DAYS = (3, 30)  # ni recién salido ni muy viejo (para que la segunda parte llegue a tiempo)
+
+
+def check_loved_video(db: Session, now: datetime | None = None) -> bool:
+    """Si un vídeo largo reciente tiene el doble (o más) de «me gusta» por visita que lo
+    normal en tu canal, JARVIS lo celebra y propone una segunda parte o un vídeo parecido:
+    a tu público le encanta ese tema. Una vez por vídeo; si hay varios, el más nuevo."""
+    from statistics import median
+
+    from app import agenda, analytics
+    from app.pipeline.end_screen import _short_titles
+
+    now = now or datetime.now()
+    try:
+        alerted = json.loads(get_setting(db, LOVED_KEY) or "[]")
+    except ValueError:
+        alerted = None
+    if not isinstance(alerted, list):
+        log.warning("Lista de vídeos que gustan mucho ya avisados dañada: se empieza de cero")
+        alerted = []
+    done = [x for x in alerted if isinstance(x, str)]
+    short_titles = _short_titles(db)
+    rated = [
+        r
+        for r in analytics.video_rows(db, now)
+        if not _is_short_row(r, short_titles)
+        and r["views"] >= LOVED_MIN_VIEWS
+        and r["like_rate"] is not None
+    ]
+    several = (db.scalar(select(func.count()).select_from(Channel)) or 0) > 1
+    # Lo normal sale de vídeos con al menos unos días (los recién salidos aún bailan).
+    settled = [r for r in rated if r["days"] >= LOVED_DAYS[0]]
+    for row in rated:  # del más nuevo al más viejo
+        if not row["project_id"] or row["video_id"] in done:
+            continue
+        if not LOVED_DAYS[0] <= row["days"] <= LOVED_DAYS[1]:
+            continue
+        if not row.get("updated") or now - row["updated"] > SLOW_FRESH:
+            continue  # su última cifra es vieja (no salió en la última lectura): no se juzga
+        # Con varios canales, lo normal es el de su canal (los sueltos no se sabe de cuál son).
+        others = [
+            r["like_rate"]
+            for r in settled
+            if r["video_id"] != row["video_id"]
+            and (r["channel_id"] == row["channel_id"] or (not several and r["channel_id"] is None))
+        ]
+        if len(others) < LOVED_MIN_OTHERS:
+            continue
+        normal = median(others)
+        if normal <= 0 or row["like_rate"] < normal * LOVED_RATIO:
+            continue
+        text = loved_text(row["title"], row["like_rate"], normal)
+        # Se apunta antes de dejar el aviso, para no repetirlo.
+        set_setting(db, LOVED_KEY, json.dumps([*done, row["video_id"]][-50:]))
+        log.info("Aviso de vídeo que gusta mucho: %s", row["video_id"])
+        try:
+            agenda.add_auto(db, text, now, "milestone")
+        except Exception:
+            # El aviso no se guardó: se desapunta para intentarlo en la próxima lectura.
+            log.exception("No se pudo dejar el aviso de vídeo que gusta mucho")
+            db.rollback()
+            set_setting(db, LOVED_KEY, json.dumps(done[-50:]))
+            raise
+        return True
+    return False
+
+
+def loved_text(title: str, rate: float, normal: float) -> str:
+    """El aviso (cabe en los 200 caracteres de un recordatorio)."""
+
+    def pct(value: float) -> str:
+        return f"{value:.1f}".replace(".", ",")
+
+    return (
+        f"❤️ «{_clip(title, 35)}» gusta mucho: {pct(rate)} % de «me gusta» (lo normal en tu "
+        f"canal: {pct(normal)} %). Haz una segunda parte o un vídeo parecido"
+    )
+
+
 SLOW_KEY = "slow_start_alerted"  # vídeos a los que ya se propuso cambiar la miniatura
 SLOW_RATIO = 0.5  # va a menos de la mitad de lo normal a su edad
 SLOW_HOURS = (24, 96)  # del primer día al cuarto: a tiempo de que otra miniatura ayude
