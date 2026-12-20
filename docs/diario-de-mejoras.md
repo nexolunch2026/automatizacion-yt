@@ -2,6 +2,32 @@
 
 Lo que se ha hecho en cada sesión, explicado para Simón. Lo más nuevo, arriba.
 
+## 2026-12-20 — Versión 0.143: Radar de historias
+
+Tres historias nuevas en el banco de ideas (pídeselas a JARVIS con «banco de ideas»):
+
+- **Vicinay** (España): la histórica fábrica de cadenas para barcos de Sestao cerró en diciembre de
+  2026 un ERE con 51 salidas y parará la planta un mes.
+- **Casa Montes** (Argentina): la bodega de San Juan (vinos Ampakama, Fuego Negro) pidió concurso
+  preventivo en diciembre de 2026 tras acumular 355 cheques rechazados.
+- **Optimum** (Estados Unidos): la operadora de cable (antes Altice USA) pidió la quiebra en
+  diciembre de 2026 para borrar unos 17.900 millones de dólares de deuda; sus bancos se quedan con
+  casi toda la empresa.
+
+Fuentes:
+- Vicinay: [Orain](https://orain.eus/es/actualidad/economia/2026/12/10/finaliza-sin-acuerdo-la-negociacion-del-ere-erte-en-vicinay/),
+  [Onda Vasca](https://www.ondavasca.com/vicinay-cierra-su-ere-con-51-salidas-29-de-ellas-voluntarias-o-prejubilaciones/),
+  [El Cronista](https://www.cronista.com/espana/economia-finanzas/una-historica-fabrica-de-cadenas-industriales-para-barcos-propone-detener-su-produccion-60-trabajadores-podrian-ser-despedidos/).
+- Casa Montes: [iProfesional](https://www.iprofesional.com/vinos/472152-crisis-vino-argentino-bodegas-historicas-millonarias-deudas-diciembre-2026),
+  [iProfesional (cheques)](https://www.iprofesional.com/negocios/471565-bodega-de-san-juan-entra-en-concurso-acumulo-355-cheques-rechazados),
+  [Bichos de Campo](https://bichosdecampo.com/problemas-de-montes-dos-importantes-bodegas-de-mendoza-y-san-juan-solicitaron-el-concurso-preventivo-y-encienden-alertas-en-el-sector/),
+  [MDZ](https://www.mdzol.com/economia/2026/12/11/otras-dos-bodegas-entraron-en-concurso-de-acreedores-y-se-profundiza-la-crisis-del-vino-2001560.html).
+- Optimum: [Light Reading](https://lightreading.com/finance/optimum-files-chapter-11-with-plan-to-slash-debt-by-18b),
+  [Fierce Network](https://www.fierce-network.com/broadband/cable-operator-optimum-files-chapter-11-bankruptcy),
+  [DCD](https://www.datacenterdynamics.com/en/news/optimum-files-for-chapter-11-bankruptcy-in-effort-to-cut-18bn-debt/).
+
+Todavía **no llega con «Actualizar»**: escribe «publícalo» y te llega todo junto.
+
 ## 2026-12-20 — Versión 0.142: aviso de vídeo que da que hablar
 
 - Si un vídeo largo (de 3 a 30 días) tiene **el doble de comentarios por visita** que lo normal en

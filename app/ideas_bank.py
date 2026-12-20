@@ -678,6 +678,24 @@ IDEAS: list[dict] = [
         "region": "Mundo",
         "hook": "En diciembre de 2026 pidió la quiebra y Harley pujó por quedarse con sus restos.",
     },
+    {
+        "topic": "Vicinay: las cadenas de barco de Sestao que tuvieron que recortar",
+        "format": "cronologia",
+        "region": "España",
+        "hook": "En diciembre de 2026 cerró un ERE con 51 salidas en su planta de Sestao.",
+    },
+    {
+        "topic": "Casa Montes: la bodega de San Juan ahogada por los cheques rechazados",
+        "format": "auge_caida",
+        "region": "Latinoamérica",
+        "hook": "Con 355 cheques rechazados, en diciembre de 2026 pidió concurso preventivo.",
+    },
+    {
+        "topic": "Optimum: la operadora de cable de EE. UU. que acabó en manos de sus bancos",
+        "format": "errores",
+        "region": "Mundo",
+        "hook": "En diciembre de 2026 pidió la quiebra para borrar unos 17.900 millones de deuda.",
+    },
 ]
 
 
