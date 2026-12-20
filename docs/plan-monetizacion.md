@@ -235,7 +235,7 @@ añadir ideas cuando quiera (escribiéndoselo a Claude).
   semanas pregunta qué miniatura ganó y la apunta con un botón); no hacía falta nada nuevo.
 - [x] **Vídeo que gusta mucho** (0.141.0): si un vídeo largo reciente tiene el doble de «me gusta» por
   visita que lo normal en el canal, JARVIS lo celebra y propone una segunda parte.
-- [ ] **Vídeo que genera conversación**: si un vídeo tiene muchos más comentarios por visita que lo
+- [x] **Vídeo que genera conversación** (0.142.0): si un vídeo tiene muchos más comentarios por visita que lo
   normal, JARVIS propone fijar un comentario con una pregunta para que siga la charla.
 - [ ] **Proyecto parado**: si un vídeo a medias lleva una semana sin tocarse, el plan de la semana
   lo recuerda con el paso que le falta.

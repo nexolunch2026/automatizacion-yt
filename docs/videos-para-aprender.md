@@ -4,6 +4,15 @@ Vídeos de YouTube encontrados para mejorar el canal. Claude no puede ver los v�
 elige por el título, el canal y lo que dicen de ellos las búsquedas. Si alguno no te sirve,
 díselo y busca otros. La sesión de cada noche añade 2 o 3 nuevos arriba.
 
+## Nuevos (20 de diciembre de 2026: el comentario fijado)
+
+- [How to Use Pinned Comments to Boost Engagement!](https://www.youtube.com/watch?v=FJyXifxBtqo)
+  — cómo usar el comentario fijado para que la gente comente más.
+- [Why YouTube's Pinned Comment Feature is So Important](https://www.youtube.com/watch?v=zPePNeCgxyA)
+  — para qué sirve fijar un comentario y qué poner en él.
+- [Pin Comments on Scheduled YouTube Videos (Before Premiere!)](https://www.youtube.com/watch?v=YkdzTqmWwaM)
+  — cómo dejar el comentario fijado antes de que salga el vídeo programado.
+
 ## Nuevos (19 de diciembre de 2026: repetir lo que funciona)
 
 - [Your Channel Isn't Failing, YouTube Growth Works Like This](https://www.youtube.com/watch?v=A6WcuKRB3Bk)

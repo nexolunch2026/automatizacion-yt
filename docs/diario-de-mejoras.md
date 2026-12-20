@@ -2,6 +2,19 @@
 
 Lo que se ha hecho en cada sesión, explicado para Simón. Lo más nuevo, arriba.
 
+## 2026-12-20 — Versión 0.142: aviso de vídeo que da que hablar
+
+- Si un vídeo largo (de 3 a 30 días) tiene **el doble de comentarios por visita** que lo normal en
+  tu canal, JARVIS te avisa: «💬 «Kodak» da que hablar: 12 comentarios por cada 1.000 visitas (lo
+  normal: 4)».
+- Te propone **fijar un comentario con una pregunta** para que siga la charla: a YouTube le gustan
+  los vídeos con conversación.
+- Cómo fijarlo: escribe tu comentario debajo del vídeo, pulsa los tres puntos y **«Fijar»**.
+- Solo una vez por vídeo, con 500 visitas y 10 comentarios o más, y cuando hay 5 vídeos para
+  comparar.
+- Dónde verlo: en **Telegram** y en la pantalla de JARVIS, después de leer las cifras.
+- Todavía **no llega con «Actualizar»**: escribe «publícalo» y te llega todo junto.
+
 ## 2026-12-19 — Versión 0.141: aviso de vídeo que gusta mucho
 
 - Si un vídeo largo (de 3 a 30 días) tiene **el doble de «me gusta» por visita** que lo normal en tu

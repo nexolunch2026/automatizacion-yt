@@ -832,68 +832,135 @@ LOVED_MIN_OTHERS = 5  # vídeos largos con que comparar
 LOVED_DAYS = (3, 30)  # ni recién salido ni muy viejo (para que la segunda parte llegue a tiempo)
 
 
-def check_loved_video(db: Session, now: datetime | None = None) -> bool:
-    """Si un vídeo largo reciente tiene el doble (o más) de «me gusta» por visita que lo
-    normal en tu canal, JARVIS lo celebra y propone una segunda parte o un vídeo parecido:
-    a tu público le encanta ese tema. Una vez por vídeo; si hay varios, el más nuevo."""
+def _check_standout(
+    db: Session,
+    now: datetime,
+    key: str,
+    rate_of,
+    make_text,
+    kind: str,
+    what: str,
+    min_views: int = LOVED_MIN_VIEWS,
+    worth=None,
+) -> bool:
+    """Busca el vídeo largo reciente (3–30 días, con cifras recientes y 100+ visitas) cuyo
+    `rate_of(fila)` sea el doble (o más) que lo normal en su canal, y deja un aviso con
+    `make_text(título, valor, normal)`. Una vez por vídeo (apuntado en `key`)."""
     from statistics import median
 
     from app import agenda, analytics
     from app.pipeline.end_screen import _short_titles
 
-    now = now or datetime.now()
     try:
-        alerted = json.loads(get_setting(db, LOVED_KEY) or "[]")
+        alerted = json.loads(get_setting(db, key) or "[]")
     except ValueError:
         alerted = None
     if not isinstance(alerted, list):
-        log.warning("Lista de vídeos que gustan mucho ya avisados dañada: se empieza de cero")
+        log.warning("Lista dañada de avisos ya dados (%s): se empieza de cero", what)
         alerted = []
     done = [x for x in alerted if isinstance(x, str)]
     short_titles = _short_titles(db)
-    rated = [
-        r
-        for r in analytics.video_rows(db, now)
-        if not _is_short_row(r, short_titles)
-        and r["views"] >= LOVED_MIN_VIEWS
-        and r["like_rate"] is not None
-    ]
+    rated = []
+    for r in analytics.video_rows(db, now):
+        if _is_short_row(r, short_titles) or r["views"] < min_views:
+            continue
+        rate = rate_of(r)
+        if rate is not None:
+            rated.append((r, rate))
     several = (db.scalar(select(func.count()).select_from(Channel)) or 0) > 1
     # Lo normal sale de vídeos con al menos unos días (los recién salidos aún bailan).
-    settled = [r for r in rated if r["days"] >= LOVED_DAYS[0]]
-    for row in rated:  # del más nuevo al más viejo
+    settled = [(r, rate) for r, rate in rated if r["days"] >= LOVED_DAYS[0]]
+    for row, rate in rated:  # del más nuevo al más viejo
         if not row["project_id"] or row["video_id"] in done:
             continue
         if not LOVED_DAYS[0] <= row["days"] <= LOVED_DAYS[1]:
             continue
         if not row.get("updated") or now - row["updated"] > SLOW_FRESH:
             continue  # su última cifra es vieja (no salió en la última lectura): no se juzga
+        if worth is not None and not worth(row):
+            continue  # pocos casos para fiarse (p. ej. dos comentarios)
         # Con varios canales, lo normal es el de su canal (los sueltos no se sabe de cuál son).
         others = [
-            r["like_rate"]
-            for r in settled
+            other_rate
+            for r, other_rate in settled
             if r["video_id"] != row["video_id"]
             and (r["channel_id"] == row["channel_id"] or (not several and r["channel_id"] is None))
         ]
         if len(others) < LOVED_MIN_OTHERS:
             continue
         normal = median(others)
-        if normal <= 0 or row["like_rate"] < normal * LOVED_RATIO:
+        if normal <= 0 or rate < normal * LOVED_RATIO:
             continue
-        text = loved_text(row["title"], row["like_rate"], normal)
+        text = make_text(row["title"], rate, normal)
         # Se apunta antes de dejar el aviso, para no repetirlo.
-        set_setting(db, LOVED_KEY, json.dumps([*done, row["video_id"]][-50:]))
-        log.info("Aviso de vídeo que gusta mucho: %s", row["video_id"])
+        set_setting(db, key, json.dumps([*done, row["video_id"]][-50:]))
+        log.info("Aviso de %s: %s", what, row["video_id"])
         try:
-            agenda.add_auto(db, text, now, "milestone")
+            agenda.add_auto(db, text, now, kind)
         except Exception:
             # El aviso no se guardó: se desapunta para intentarlo en la próxima lectura.
-            log.exception("No se pudo dejar el aviso de vídeo que gusta mucho")
+            log.exception("No se pudo dejar el aviso (%s)", what)
             db.rollback()
-            set_setting(db, LOVED_KEY, json.dumps(done[-50:]))
+            set_setting(db, key, json.dumps(done[-50:]))
             raise
         return True
     return False
+
+
+def check_loved_video(db: Session, now: datetime | None = None) -> bool:
+    """Si un vídeo largo reciente tiene el doble (o más) de «me gusta» por visita que lo
+    normal en tu canal, JARVIS lo celebra y propone una segunda parte o un vídeo parecido:
+    a tu público le encanta ese tema. Una vez por vídeo; si hay varios, el más nuevo."""
+    return _check_standout(
+        db,
+        now or datetime.now(),
+        LOVED_KEY,
+        lambda r: r["like_rate"],
+        loved_text,
+        "milestone",
+        "vídeo que gusta mucho",
+    )
+
+
+TALKED_KEY = "talked_video_alerted"  # vídeos que ya se avisó que dan que hablar
+TALKED_MIN_VIEWS = 500  # los comentarios son pocos: con menos visitas, uno solo lo dispara
+TALKED_MIN_COMMENTS = 10  # y hacen falta unos cuantos para hablar de «charla»
+
+
+def _comment_rate(row: dict) -> float | None:
+    """Comentarios por cada 1.000 visitas (None si YouTube no da los comentarios)."""
+    if row.get("comments") is None or not row["views"]:
+        return None
+    return row["comments"] / row["views"] * 1000
+
+
+def check_talked_video(db: Session, now: datetime | None = None) -> bool:
+    """Si un vídeo largo reciente tiene el doble (o más) de comentarios por visita que lo
+    normal en tu canal, JARVIS propone fijar un comentario con una pregunta para que siga
+    la conversación (YouTube premia los vídeos con charla). Una vez por vídeo."""
+    return _check_standout(
+        db,
+        now or datetime.now(),
+        TALKED_KEY,
+        _comment_rate,
+        talked_text,
+        "reminder",
+        "vídeo que da que hablar",
+        min_views=TALKED_MIN_VIEWS,
+        worth=lambda r: (r.get("comments") or 0) >= TALKED_MIN_COMMENTS,
+    )
+
+
+def talked_text(title: str, rate: float, normal: float) -> str:
+    """El aviso (cabe en los 200 caracteres de un recordatorio)."""
+
+    def num(value: float) -> str:
+        return f"{value:.1f}".replace(".", ",").removesuffix(",0")
+
+    return (
+        f"💬 «{_clip(title, 35)}» da que hablar: {num(rate)} comentarios por cada 1.000 visitas "
+        f"(lo normal: {num(normal)}). Fija un comentario con una pregunta para seguir la charla"
+    )
 
 
 def loved_text(title: str, rate: float, normal: float) -> str:

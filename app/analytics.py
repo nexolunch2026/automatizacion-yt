@@ -170,6 +170,7 @@ def run_extras(db: Session, now: datetime) -> list[str]:
         ),
         ("el aviso de racha en peligro", lambda db: coach.check_streak_risk(db, now)),
         ("el aviso de vídeo que gusta mucho", lambda db: coach.check_loved_video(db, now)),
+        ("el aviso de vídeo que da que hablar", lambda db: coach.check_talked_video(db, now)),
     ]
     # Estos avisos se fían de que los vídeos ya estén enlazados con su proyecto: si enlazar
     # falló, podrían decir algo falso («no lo veo en YouTube»), así que esperan a la próxima.
@@ -184,6 +185,7 @@ def run_extras(db: Session, now: datetime) -> list[str]:
         "el recordatorio de contestar comentarios",
         "el aviso de racha en peligro",
         "el aviso de vídeo que gusta mucho",
+        "el aviso de vídeo que da que hablar",
     }
     failed = []
     for name, extra in extras:
