@@ -325,6 +325,47 @@ def stale_ready(db: Session, now: datetime | None = None) -> list[tuple[Project,
     return sorted(found, key=lambda item: -item[1])
 
 
+STALLED = timedelta(days=7)  # un vídeo a medias sin tocar una semana se queda olvidado
+STALLED_GIVEN_UP = timedelta(days=60)  # sin tocar dos meses: se da por aparcado (no se insiste)
+
+
+def stalled_projects(db: Session, now: datetime | None = None) -> list[tuple[Project, str, int]]:
+    """Vídeos a medias (sin terminar) que nadie ha tocado en una semana o más, con el paso
+    que les falta: (Proyecto, paso, días), el más olvidado primero. Los terminados sin
+    subir van aparte (`stale_ready`). `now` en UTC, como las fechas de la base de datos."""
+    from datetime import UTC
+
+    from app.models import Job
+
+    now = now or datetime.now(UTC).replace(tzinfo=None)
+    published = _published_ids(db)
+    finished = {p.id for p in ready_to_upload(db)}  # terminados: los recuerda `stale_ready`
+    found = []
+    query = select(Project).order_by(Project.id.desc()).limit(RECENT_PROJECTS)
+    for project in db.scalars(query):
+        if project.id in published or project.id in finished:
+            continue
+        if project.status in ("Publicado", "Programado"):
+            continue
+        times = [project.created_at]
+        times.append(
+            db.scalar(
+                select(func.max(StageResult.updated_at)).where(StageResult.project_id == project.id)
+            )
+        )
+        times.append(
+            db.scalar(select(func.max(Job.created_at)).where(Job.project_id == project.id))
+        )
+        last = max((t for t in times if t is not None), default=None)
+        if last is None or not STALLED <= now - last < STALLED_GIVEN_UP:
+            continue
+        step = project_step(db, project)
+        if not step or step["stage"] in (None, "upload"):
+            continue  # trabajando ahora, o ya terminado (eso lo recuerda `stale_ready`)
+        found.append((project, step["text"], (now - last).days))
+    return sorted(found, key=lambda item: -item[2])
+
+
 UPLOADED_KEY = "shorts_uploaded"  # Shorts que ya subiste («proyecto:número»)
 
 

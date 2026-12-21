@@ -237,7 +237,7 @@ añadir ideas cuando quiera (escribiéndoselo a Claude).
   visita que lo normal en el canal, JARVIS lo celebra y propone una segunda parte.
 - [x] **Vídeo que genera conversación** (0.142.0): si un vídeo tiene muchos más comentarios por visita que lo
   normal, JARVIS propone fijar un comentario con una pregunta para que siga la charla.
-- [ ] **Proyecto parado**: si un vídeo a medias lleva una semana sin tocarse, el plan de la semana
+- [x] **Proyecto parado** (0.144.0): si un vídeo a medias lleva una semana sin tocarse, el plan de la semana
   lo recuerda con el paso que le falta.
 - [x] **Los Shorts que mejor van** (0.124.0): en el resumen del domingo, el Short que más visitas sumó
   esa semana (para saber qué tipo de Short repetir).

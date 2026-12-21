@@ -4,6 +4,13 @@ Vídeos de YouTube encontrados para mejorar el canal. Claude no puede ver los v�
 elige por el título, el canal y lo que dicen de ellos las búsquedas. Si alguno no te sirve,
 díselo y busca otros. La sesión de cada noche añade 2 o 3 nuevos arriba.
 
+## Nuevos (21 de diciembre de 2026: terminar lo que empiezas)
+
+- [Procrastination? I'll Help! Start Video Editing NOW](https://www.youtube.com/watch?v=8LLT3fe-1iU)
+  — ánimo y trucos para ponerte con el vídeo aunque no te apetezca.
+- [Don't batch your videos (do this instead)](https://www.youtube.com/watch?v=4O0mGzVIU5s)
+  — por qué al empezar conviene terminar un vídeo entero antes de empezar otro.
+
 ## Nuevos (20 de diciembre de 2026: el comentario fijado)
 
 - [How to Use Pinned Comments to Boost Engagement!](https://www.youtube.com/watch?v=FJyXifxBtqo)

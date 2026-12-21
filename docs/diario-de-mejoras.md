@@ -2,6 +2,18 @@
 
 Lo que se ha hecho en cada sesión, explicado para Simón. Lo más nuevo, arriba.
 
+## 2026-12-21 — Versión 0.144: vídeos a medias que se quedan parados
+
+- Si un vídeo a medias lleva **una semana o más sin tocarse**, el **plan de la semana** de JARVIS te
+  lo recuerda: «⏸️ «Kodak» lleva 10 días sin avanzar. Le falta: escribir el guion».
+- Te dice exactamente **qué paso le falta**, para que sepas por dónde seguir.
+- Si hay varios, nombra el más olvidado y dice cuántos más hay.
+- Si un vídeo lleva más de dos meses sin tocarse, se da por aparcado y no insiste.
+- Los vídeos ya terminados sin subir siguen con su propio aviso («📦 … lleva N días terminado»).
+- Dónde verlo: en el **plan de la semana** de JARVIS (lunes, o pídeselo).
+- La lista de mejoras queda terminada: la próxima noche se añaden 3 nuevas.
+- Todavía **no llega con «Actualizar»**: escribe «publícalo» y te llega todo junto.
+
 ## 2026-12-20 — Versión 0.143: Radar de historias
 
 Tres historias nuevas en el banco de ideas (pídeselas a JARVIS con «banco de ideas»):

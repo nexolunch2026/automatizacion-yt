@@ -1748,6 +1748,25 @@ def _stale_ready_lines(db: Session, now: datetime | None = None) -> list[str]:
     ]
 
 
+def _stalled_lines(db: Session, now: datetime | None = None) -> list[str]:
+    """Vídeos a medias parados una semana o más (si falla, el plan sale igual)."""
+    try:
+        stalled = coach.stalled_projects(db, now)
+    except Exception:  # noqa: BLE001 — es un extra del plan
+        log.exception("No se pudieron revisar los vídeos a medias parados")
+        db.rollback()
+        return []
+    if not stalled:
+        return []
+    project, step, days = stalled[0]
+    others = len(stalled) - 1
+    more = f" (y {others} vídeo{'s' if others > 1 else ''} más)" if others else ""
+    return [
+        f"⏸️ «{escape(project.title)}» lleva {days} días sin avanzar{more}. Le falta: "
+        f"{escape(step)}. Dale un rato esta semana para que no se quede olvidado."
+    ]
+
+
 def _streak_line(db: Session, now: datetime | None = None) -> list[str]:
     """La racha de semanas publicando (si falla, el mensaje sale igual, sin ella)."""
     try:
@@ -1834,6 +1853,7 @@ def week_plan_reply(db: Session) -> Reply:
     lines += _streak_line(db)
     lines += _unlinked_lines(db)
     lines += _stale_ready_lines(db)
+    lines += _stalled_lines(db)
     lines += _channel_plan_lines(db)
     day = agenda.WEEKDAYS[plan["publish_day"]]
     lines.append(
