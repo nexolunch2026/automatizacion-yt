@@ -1325,6 +1325,66 @@ def weekly_plan(db: Session, now: datetime | None = None) -> dict:
     }
 
 
+BEST_HOOK_MIN = 3  # vídeos con el «% a los 30 s» apuntado para comparar
+BEST_HOOK_MARGIN = 5  # puntos por encima de la media de los demás para destacarlo
+BEST_HOOK_LAST = 10  # entre los últimos vídeos (lo de hace un año ya no dice tanto)
+
+
+def best_hook(db: Session) -> dict | None:
+    """El vídeo largo cuyo gancho retuvo a más gente (el «% que sigue a los 30 s» que se
+    copia de YouTube Studio), si destaca sobre la media de los demás de su canal.
+    {"title", "value", "average", "count", "channel"} o None. Solo vídeos enlazados a
+    su proyecto; con varios canales, cada uno se compara con los suyos."""
+    from app.analytics import video_rows
+    from app.pipeline.end_screen import _short_titles
+
+    channels = {c.id: c.name for c in db.scalars(select(Channel))}
+    several = len(channels) > 1
+    short_titles = _short_titles(db)
+    groups: dict[int | None, list[dict]] = {}
+    for r in video_rows(db):
+        value = r.get("retention_30s")
+        # Un «0,78» es un 78 mal escrito: no se tiene en cuenta (falsearía la media).
+        if value is None or value <= 1 or _is_short_row(r, short_titles):
+            continue
+        if not r["project_id"]:
+            continue  # solo los hechos con el programa (un Short suelto no se reconoce)
+        key = r["channel_id"] if several else None
+        groups.setdefault(key, []).append(r)
+    found = None
+    for key, rows in groups.items():
+        rows = rows[:BEST_HOOK_LAST]
+        if len(rows) < BEST_HOOK_MIN:
+            continue
+        best = max(rows, key=lambda r: r["retention_30s"])
+        others = [r["retention_30s"] for r in rows if r is not best]
+        average = sum(others) / len(others)
+        lead = best["retention_30s"] - average
+        if lead < BEST_HOOK_MARGIN or (found and lead <= found["lead"]):
+            continue
+        found = {
+            "title": best["title"],
+            "value": best["retention_30s"],
+            "average": average,
+            "count": len(rows),
+            "channel": channels.get(key) if several else None,
+            "lead": lead,
+        }
+    return found
+
+
+def best_hook_text(found: dict) -> str:
+    def pct(value: float) -> str:
+        return f"{value:.0f}"
+
+    where = f" en «{found['channel']}»" if found.get("channel") else ""
+    return (
+        f"🪝 Tu mejor gancho{where}: «{found['title']}» ({pct(found['value'])} % sigue a los "
+        f"30 s; la media de tus otros vídeos, {pct(found['average'])} %). Vuelve a verlo y "
+        "empieza el próximo guion con un gancho parecido."
+    )
+
+
 SHORTS_GOAL = 3  # Shorts por semana: lo justo para que el canal no se pare entre vídeos
 
 

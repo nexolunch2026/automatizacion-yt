@@ -2,6 +2,20 @@
 
 Lo que se ha hecho en cada sesión, explicado para Simón. Lo más nuevo, arriba.
 
+## 2026-12-22 — Versión 0.145: tu mejor gancho
+
+- El **plan de la semana** de JARVIS dice ahora cuál de tus vídeos tuvo el **mejor gancho**: el que
+  más gente siguió viendo a los 30 segundos. Por ejemplo: «🪝 Tu mejor gancho: «Kodak» (78 % sigue a
+  los 30 s; la media de tus otros vídeos, 61 %)».
+- Te propone volver a verlo y **empezar el próximo guion de una forma parecida**.
+- Usa el dato «Sigue a los 30 s» que copias de YouTube Studio en **Rendimiento**: cuantos más
+  vídeos lo tengan, mejor funciona.
+- Solo sale cuando hay al menos 3 vídeos con ese dato y uno destaca (5 puntos o más por encima).
+  Con dos canales, cada uno se compara con sus propios vídeos.
+- Dónde verlo: en el **plan de la semana** de JARVIS (lunes, o pídeselo).
+- He añadido 3 mejoras nuevas a la lista; esta es la primera.
+- Todavía **no llega con «Actualizar»**: escribe «publícalo» y te llega todo junto.
+
 ## 2026-12-21 — Versión 0.144: vídeos a medias que se quedan parados
 
 - Si un vídeo a medias lleva **una semana o más sin tocarse**, el **plan de la semana** de JARVIS te

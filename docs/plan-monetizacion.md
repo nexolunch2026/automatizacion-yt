@@ -239,6 +239,12 @@ añadir ideas cuando quiera (escribiéndoselo a Claude).
   normal, JARVIS propone fijar un comentario con una pregunta para que siga la charla.
 - [x] **Proyecto parado** (0.144.0): si un vídeo a medias lleva una semana sin tocarse, el plan de la semana
   lo recuerda con el paso que le falta.
+- [x] **Tu mejor gancho** (0.145.0): el plan de la semana dice qué vídeo retuvo a más gente a los 30 s
+  (dato de YouTube Studio), si destaca sobre los demás, para empezar el próximo guion parecido.
+- [ ] **El vídeo que más se ve entero**: igual, con el «% visto» medio: qué vídeo mantuvo a la gente
+  hasta el final, para repetir su estructura.
+- [ ] **Duración real distinta de la elegida**: el control de calidad avisa si el vídeo montado dura
+  mucho más o menos que la duración elegida en el proyecto (para que los consejos de duración acierten).
 - [x] **Los Shorts que mejor van** (0.124.0): en el resumen del domingo, el Short que más visitas sumó
   esa semana (para saber qué tipo de Short repetir).
 - [x] **Capítulos con nombres que enganchan** (0.94.0): los títulos de las secciones del

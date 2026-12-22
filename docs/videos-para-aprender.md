@@ -4,6 +4,15 @@ Vídeos de YouTube encontrados para mejorar el canal. Claude no puede ver los v�
 elige por el título, el canal y lo que dicen de ellos las búsquedas. Si alguno no te sirve,
 díselo y busca otros. La sesión de cada noche añade 2 o 3 nuevos arriba.
 
+## Nuevos (22 de diciembre de 2026: ganchos que retienen)
+
+- [The 3-Part Hook Framework That Fixes Audience Retention](https://www.youtube.com/watch?v=YiZyZHle3PM)
+  — un esquema de tres partes para el principio del vídeo que hace que la gente se quede.
+- [How to Hook Viewers in 5 Seconds - YouTube Intro Editing Explained](https://www.youtube.com/watch?v=iW9eD39RGBk)
+  — cómo montar los primeros segundos para que no se vayan.
+- [How to Hook Any Audience in 30 Seconds](https://www.youtube.com/watch?v=fUqTX6oWdSY)
+  — cómo enganchar en medio minuto, útil para comparar con tu «🪝 mejor gancho».
+
 ## Nuevos (21 de diciembre de 2026: terminar lo que empiezas)
 
 - [Procrastination? I'll Help! Start Video Editing NOW](https://www.youtube.com/watch?v=8LLT3fe-1iU)
