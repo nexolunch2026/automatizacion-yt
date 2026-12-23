@@ -40,8 +40,8 @@ def test_the_most_watched_video_is_named(logged_in):
         found = coach.best_watched(db)
     assert found["title"] == "Kodak: el error" and found["value"] == 52
     assert coach.best_watched_text(found).startswith(
-        "🎬 El vídeo que más se ve entero: «Kodak: el error» (52 % visto de media; tus otros "
-        "vídeos, 38 %)."
+        "🎬 Entre tus vídeos de 5–10 min, el que más se ve entero: «Kodak: el error» (52 % "
+        "visto de media; los demás, 38 %)."
     )
 
 
@@ -82,7 +82,7 @@ def test_same_video_as_best_hook_is_one_mention(logged_in):
         db.commit()
         text = assistant.week_plan_reply(db).text
     assert text.count("«Kodak: el error»") == 1
-    assert "🎬 Y además es el que más se ve entero (52 % visto)." in text
+    assert "🎬 Y además es el que más se ve entero de los de 5–10 min (52 % visto)." in text
 
 
 def test_an_impossible_watched_value_is_ignored(logged_in):
@@ -100,9 +100,7 @@ def test_it_is_in_the_week_plan_and_errors_do_not_break_it(logged_in, monkeypatc
         add(db, "kodakaaaaa1", 5, 52, "Kodak: el error")
         add(db, "nokiaaaaaa1", 12, 37)
         add(db, "blackberry1", 19, 39)
-        assert "🎬 El vídeo que más se ve entero: «Kodak: el error»" in (
-            assistant.week_plan_reply(db).text
-        )
+        assert "el que más se ve entero: «Kodak: el error»" in (assistant.week_plan_reply(db).text)
 
         def broken(db):
             raise RuntimeError("fallo")

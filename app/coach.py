@@ -1291,7 +1291,9 @@ def weekly_plan(db: Session, now: datetime | None = None) -> dict:
     day, hour = publish_slot(db)
     when = f"el {WEEKDAYS[day]} a las {hour}:00"
     ready = ready_to_upload(db)
+    named = None  # el proyecto que nombra la línea del vídeo largo (para no repetirlo)
     if ready:
+        named = ready[0].id
         qc = project_review(db, ready[0])
         long_text = f"Sube «{ready[0].title}» {when} (nota {qc['score']}/100)."
         if qc["counts"]["fail"] or qc["score"] < 85:
@@ -1300,6 +1302,7 @@ def weekly_plan(db: Session, now: datetime | None = None) -> dict:
         steps = [(p, s) for p, s in next_steps(db) if s["stage"]]
         if steps:
             project, step = steps[0]
+            named = project.id
             long_text = f"Termina «{project.title}» antes del {WEEKDAYS[day]}: {step['text']}."
         else:
             long_text = "No hay ningún vídeo en marcha: empieza uno hoy («banco de ideas»)."
@@ -1313,6 +1316,7 @@ def weekly_plan(db: Session, now: datetime | None = None) -> dict:
         "publish_day": day,
         "publish_hour": hour,
         "long": long_text,
+        "long_project_id": named,
         "shorts": [
             (WEEKDAYS[d] + (" (hoy)" if d == now.weekday() else ""), title)
             for d, title, _ in schedule
@@ -1393,6 +1397,7 @@ def _best_by(db: Session, field: str, same_length: bool = False) -> dict | None:
             "count": len(rows),
             "channel": channels.get(key[0]) if several else None,
             "lead": lead,
+            "length": key[1],  # la duración elegida (solo si se compara por duración)
         }
     return found
 
@@ -1411,10 +1416,12 @@ def best_hook_text(found: dict) -> str:
 
 def best_watched_text(found: dict) -> str:
     where = f" en «{found['channel']}»" if found.get("channel") else ""
+    # Se compara solo con los de su duración: hay que decirlo (otro más corto puede verse más).
+    among = f" de {found['length']}" if found.get("length") else ""
     return (
-        f"🎬 El vídeo que más se ve entero{where}: «{found['title']}» ({found['value']:.0f} % "
-        f"visto de media; tus otros vídeos, {found['average']:.0f} %). Repite cómo ordena la "
-        "historia y cada cuánto pasa algo nuevo."
+        f"🎬 Entre tus vídeos{among}{where}, el que más se ve entero: «{found['title']}» "
+        f"({found['value']:.0f} % visto de media; los demás, {found['average']:.0f} %). "
+        "Repite cómo ordena la historia y cada cuánto pasa algo nuevo."
     )
 
 

@@ -2,6 +2,22 @@
 
 Lo que se ha hecho en cada sesión, explicado para Simón. Lo más nuevo, arriba.
 
+## 2026-12-23 — Versión 0.146.1: Revisión de salud
+
+Repasé lo de la última semana y arreglé tres fallos:
+
+- **El plan de la semana nombraba dos veces el mismo vídeo**: si el vídeo que toca terminar
+  llevaba días parado, salía como «el de esta semana» y otra vez en «⏸️ lleva N días sin
+  avanzar». Ahora sale solo una vez.
+- **«El vídeo que más se ve entero» podía no ser el que más se ve**: solo se compara con los de su
+  misma duración (uno de 3–5 min siempre se ve más entero que uno de 15). Ahora lo dice: «🎬 Entre
+  tus vídeos de 10–15 min, el que más se ve entero: …».
+- **El plan de la semana iba lento** cuando ya hay meses de cifras: leía las cifras vídeo a vídeo.
+  Ahora las lee todas de una vez, así que con muchos vídeos responde varias veces más rápido.
+
+Cada arreglo tiene su prueba. El aviso de seguridad de GitHub (CodeQL) no se pudo consultar
+(sin permiso desde aquí).
+
 ## 2026-12-23 — Versión 0.146: el vídeo que más se ve entero
 
 - El **plan de la semana** de JARVIS dice ahora qué vídeo tuyo **ve la gente más entero** (el mayor

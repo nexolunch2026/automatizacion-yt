@@ -1748,10 +1748,11 @@ def _stale_ready_lines(db: Session, now: datetime | None = None) -> list[str]:
     ]
 
 
-def _stalled_lines(db: Session, now: datetime | None = None) -> list[str]:
-    """Vídeos a medias parados una semana o más (si falla, el plan sale igual)."""
+def _stalled_lines(db: Session, now: datetime | None = None, skip: int | None = None) -> list[str]:
+    """Vídeos a medias parados una semana o más (si falla, el plan sale igual). `skip`: el
+    que ya nombra el plan («Termina…»), para no repetirlo."""
     try:
-        stalled = coach.stalled_projects(db, now)
+        stalled = [s for s in coach.stalled_projects(db, now) if s[0].id != skip]
     except Exception:  # noqa: BLE001 — es un extra del plan
         log.exception("No se pudieron revisar los vídeos a medias parados")
         db.rollback()
@@ -1840,7 +1841,10 @@ def _best_watched_line(db: Session) -> list[str]:
         db.rollback()
         return []
     if hook and hook.get("video_id") == found.get("video_id"):  # el mismo: no se repite
-        return [f"🎬 Y además es el que más se ve entero ({found['value']:.0f} % visto)."]
+        among = f" de los de {found['length']}" if found.get("length") else ""
+        return [
+            escape(f"🎬 Y además es el que más se ve entero{among} ({found['value']:.0f} % visto).")
+        ]
     return [escape(coach.best_watched_text(found))]
 
 
@@ -1880,7 +1884,7 @@ def week_plan_reply(db: Session) -> Reply:
     lines += _streak_line(db)
     lines += _unlinked_lines(db)
     lines += _stale_ready_lines(db)
-    lines += _stalled_lines(db)
+    lines += _stalled_lines(db, skip=plan.get("long_project_id"))
     lines += _channel_plan_lines(db)
     day = agenda.WEEKDAYS[plan["publish_day"]]
     lines.append(

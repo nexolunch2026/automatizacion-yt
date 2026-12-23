@@ -671,12 +671,12 @@ def video_rows(db: Session, now: datetime | None = None) -> list[dict]:
 
     now = now or datetime.now()
     rows = []
+    # Todas las cifras de una vez (una consulta por vídeo hacía lento el plan de la semana).
+    all_stats: dict[str, list[VideoStat]] = {}
+    for s in db.scalars(select(VideoStat).order_by(VideoStat.taken_at, VideoStat.id)):
+        all_stats.setdefault(s.video_id, []).append(s)
     for video in db.scalars(select(Video).order_by(Video.published.desc())):
-        stats = db.scalars(
-            select(VideoStat)
-            .where(VideoStat.video_id == video.video_id)
-            .order_by(VideoStat.taken_at)
-        ).all()
+        stats = all_stats.get(video.video_id, [])
         if not stats:
             continue
         last = stats[-1]
