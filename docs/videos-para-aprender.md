@@ -4,6 +4,15 @@ Vídeos de YouTube encontrados para mejorar el canal. Claude no puede ver los v�
 elige por el título, el canal y lo que dicen de ellos las búsquedas. Si alguno no te sirve,
 díselo y busca otros. La sesión de cada noche añade 2 o 3 nuevos arriba.
 
+## Nuevos (23 de diciembre de 2026: que lo vean hasta el final)
+
+- [Get People to Watch Your Videos All the Way Through](https://www.youtube.com/watch?v=aZYh4O2-7qQ)
+  — ideas para que la gente se quede hasta el final del vídeo.
+- [Your Viewers Aren't Dropping Off Because of Bad Tips. It's the Structure.](https://www.youtube.com/watch?v=DmUr8kUd6dc)
+  — por qué el orden de la historia pesa más que los trucos sueltos.
+- [How to Use YouTube's Audience Retention Graph to Improve Videos](https://www.youtube.com/watch?v=N3MV20Sc8EQ)
+  — cómo leer la gráfica de retención de YouTube Studio para ver dónde se va la gente.
+
 ## Nuevos (22 de diciembre de 2026: ganchos que retienen)
 
 - [The 3-Part Hook Framework That Fixes Audience Retention](https://www.youtube.com/watch?v=YiZyZHle3PM)

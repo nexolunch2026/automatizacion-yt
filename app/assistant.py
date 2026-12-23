@@ -1828,6 +1828,22 @@ def _best_hook_line(db: Session) -> list[str]:
     return [escape(coach.best_hook_text(found))] if found else []
 
 
+def _best_watched_line(db: Session) -> list[str]:
+    """El vídeo que más se ve entero (si falla, el plan sale igual, sin él)."""
+    try:
+        found = coach.best_watched(db)
+        if not found:
+            return []
+        hook = coach.best_hook(db)
+    except Exception:  # noqa: BLE001 — es un extra del plan de la semana
+        log.exception("No se pudo buscar el vídeo que más se ve entero")
+        db.rollback()
+        return []
+    if hook and hook.get("video_id") == found.get("video_id"):  # el mismo: no se repite
+        return [f"🎬 Y además es el que más se ve entero ({found['value']:.0f} % visto)."]
+    return [escape(coach.best_watched_text(found))]
+
+
 def _channel_plan_lines(db: Session) -> list[str]:
     """«Por canal»: con dos canales, qué toca en cada uno (si falla, el plan sale igual)."""
     try:
@@ -1883,6 +1899,7 @@ def week_plan_reply(db: Session) -> Reply:
         lines.append(f"📏 {escape(length['text'])}")
     lines += _shorts_goal_line(db)
     lines += _best_hook_line(db)
+    lines += _best_watched_line(db)
     shorts_day, shorts_hour = best_day.short_advices(db)
     if shorts_day and shorts_day["status"] == "best":
         lines.append(f"📱 {escape(shorts_day['text'])}")

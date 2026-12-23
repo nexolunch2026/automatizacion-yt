@@ -1327,6 +1327,7 @@ def weekly_plan(db: Session, now: datetime | None = None) -> dict:
 
 BEST_HOOK_MIN = 3  # vídeos con el «% a los 30 s» apuntado para comparar
 BEST_HOOK_MARGIN = 5  # puntos por encima de la media de los demás para destacarlo
+WATCHED_MAX = 85  # un vídeo largo casi nunca pasa de aquí de «% visto»
 BEST_HOOK_LAST = 10  # entre los últimos vídeos (lo de hace un año ya no dice tanto)
 
 
@@ -1335,39 +1336,62 @@ def best_hook(db: Session) -> dict | None:
     copia de YouTube Studio), si destaca sobre la media de los demás de su canal.
     {"title", "value", "average", "count", "channel"} o None. Solo vídeos enlazados a
     su proyecto; con varios canales, cada uno se compara con los suyos."""
+    return _best_by(db, "retention_30s")
+
+
+def best_watched(db: Session) -> dict | None:
+    """Como `best_hook`, con el «% visto» medio: el vídeo que la gente ve más entero. Solo
+    se compara con los de la misma duración elegida (un vídeo corto siempre se ve más
+    entero que uno largo)."""
+    return _best_by(db, "retention", same_length=True)
+
+
+def _best_by(db: Session, field: str, same_length: bool = False) -> dict | None:
+    """El vídeo largo con el mayor `field` (un % de YouTube Studio) si saca al menos
+    BEST_HOOK_MARGIN puntos a la media de los demás de su canal (ver `best_hook`)."""
     from app.analytics import video_rows
     from app.pipeline.end_screen import _short_titles
 
     channels = {c.id: c.name for c in db.scalars(select(Channel))}
+    lengths = (
+        {pid: length for pid, length in db.execute(select(Project.id, Project.duration))}
+        if same_length
+        else {}
+    )
     several = len(channels) > 1
     short_titles = _short_titles(db)
-    groups: dict[int | None, list[dict]] = {}
+    groups: dict[tuple, list[dict]] = {}
     for r in video_rows(db):
-        value = r.get("retention_30s")
+        value = r.get(field)
         # Un «0,78» es un 78 mal escrito: no se tiene en cuenta (falsearía la media).
         if value is None or value <= 1 or _is_short_row(r, short_titles):
             continue
         if not r["project_id"]:
             continue  # solo los hechos con el programa (un Short suelto no se reconoce)
-        key = r["channel_id"] if several else None
+        if field == "retention" and value > WATCHED_MAX:
+            continue  # tanto % visto en un vídeo largo suele ser un Short mal enlazado
+        key = (r["channel_id"] if several else None, lengths.get(r["project_id"]))
+        if not same_length:
+            key = (key[0], None)
         groups.setdefault(key, []).append(r)
     found = None
     for key, rows in groups.items():
         rows = rows[:BEST_HOOK_LAST]
         if len(rows) < BEST_HOOK_MIN:
             continue
-        best = max(rows, key=lambda r: r["retention_30s"])
-        others = [r["retention_30s"] for r in rows if r is not best]
+        best = max(rows, key=lambda r: r[field])
+        others = [r[field] for r in rows if r is not best]
         average = sum(others) / len(others)
-        lead = best["retention_30s"] - average
+        lead = best[field] - average
         if lead < BEST_HOOK_MARGIN or (found and lead <= found["lead"]):
             continue
         found = {
             "title": best["title"],
-            "value": best["retention_30s"],
+            "video_id": best["video_id"],
+            "value": best[field],
             "average": average,
             "count": len(rows),
-            "channel": channels.get(key) if several else None,
+            "channel": channels.get(key[0]) if several else None,
             "lead": lead,
         }
     return found
@@ -1382,6 +1406,15 @@ def best_hook_text(found: dict) -> str:
         f"🪝 Tu mejor gancho{where}: «{found['title']}» ({pct(found['value'])} % sigue a los "
         f"30 s; la media de tus otros vídeos, {pct(found['average'])} %). Vuelve a verlo y "
         "empieza el próximo guion con un gancho parecido."
+    )
+
+
+def best_watched_text(found: dict) -> str:
+    where = f" en «{found['channel']}»" if found.get("channel") else ""
+    return (
+        f"🎬 El vídeo que más se ve entero{where}: «{found['title']}» ({found['value']:.0f} % "
+        f"visto de media; tus otros vídeos, {found['average']:.0f} %). Repite cómo ordena la "
+        "historia y cada cuánto pasa algo nuevo."
     )
 
 

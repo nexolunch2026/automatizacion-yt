@@ -2,6 +2,20 @@
 
 Lo que se ha hecho en cada sesión, explicado para Simón. Lo más nuevo, arriba.
 
+## 2026-12-23 — Versión 0.146: el vídeo que más se ve entero
+
+- El **plan de la semana** de JARVIS dice ahora qué vídeo tuyo **ve la gente más entero** (el mayor
+  «% visto»): «🎬 El vídeo que más se ve entero: «Kodak» (52 % visto de media; tus otros vídeos,
+  38 %)».
+- Te propone **repetir cómo ordena la historia** y cada cuánto pasa algo nuevo.
+- Usa la casilla «Visto %» que copias de YouTube Studio en **Rendimiento**.
+- Como el mejor gancho: solo con 3 vídeos o más con ese dato, si uno destaca, y cada canal con los
+  suyos.
+- Cada vídeo se compara con los de **su misma duración** (un vídeo corto siempre se ve más entero).
+  Si es el mismo que tu mejor gancho, no se repite: te lo dice en una sola línea.
+- Dónde verlo: en el **plan de la semana** de JARVIS (lunes, o pídeselo).
+- Todavía **no llega con «Actualizar»**: escribe «publícalo» y te llega todo junto.
+
 ## 2026-12-22 — Versión 0.145: tu mejor gancho
 
 - El **plan de la semana** de JARVIS dice ahora cuál de tus vídeos tuvo el **mejor gancho**: el que
