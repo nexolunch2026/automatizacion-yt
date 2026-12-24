@@ -323,6 +323,63 @@ def _minutes(seconds: float) -> str:
     return f"{m}:{s:02}"
 
 
+LENGTH_SHORTER = 0.8  # menos del 80 % del mínimo elegido: «mucho más corto»
+LENGTH_LONGER = 1.2  # más del 120 % del máximo elegido: «mucho más largo»
+
+
+def length_range(duration: str) -> tuple[float, float] | None:
+    """«10–15 min» → (600, 900) segundos; None si no es un rango (p. ej. «Short»)."""
+    m = re.fullmatch(r"\s*(\d+)\s*[–-]\s*(\d+)\s*min\s*", duration or "")
+    return (int(m[1]) * 60, int(m[2]) * 60) if m else None
+
+
+def fitting_duration(seconds: float) -> str | None:
+    """La duración de la lista en la que cabe un vídeo de `seconds`, si cabe en alguna."""
+    from app.models import DURATIONS
+
+    for name in DURATIONS:
+        found = length_range(name)
+        if found and found[0] <= seconds <= found[1]:
+            return name
+    return None
+
+
+def _length_check(project: Project, results: dict) -> list[dict]:
+    """Avisa si el vídeo montado dura mucho más o menos que la duración elegida: los
+    consejos de duración (el plan de la semana) lo cuentan con la elegida. Si dura lo
+    elegido no añade nada (no sube ni baja la nota)."""
+    seconds = last_render(results).get("seconds")
+    span = length_range(project.duration)
+    if not seconds or not span:
+        return []  # sin montar aún, o un Short: no hay nada que comparar
+    seconds = float(seconds)
+    low, high = span
+    if low * LENGTH_SHORTER <= seconds <= high * LENGTH_LONGER:
+        return []
+    shorter = seconds < low * LENGTH_SHORTER
+    real = fitting_duration(seconds)
+    looks = f" (es más bien de «{real}»)" if real else ""
+    # Elegir otra duración la próxima vez no lo arregla: la duración elegida decide
+    # cuántas palabras pide el guion, así que el siguiente fallaría igual.
+    fix = (
+        "Alarga el guion (más detalles o una sección más) y vuelve a hacer la voz y el montaje."
+        if shorter
+        else "Recorta el guion (quita lo que no hace avanzar la historia) y vuelve a hacer la "
+        "voz y el montaje."
+    )
+    return [
+        _check(
+            "length_match", "ads", WARN,
+            f"Es mucho más {'corto' if shorter else 'largo'} de lo elegido",
+            f"El vídeo montado dura {_minutes(seconds)}{looks} y elegiste "
+            f"«{project.duration}». Los consejos de duración lo cuentan como si durara lo "
+            "elegido, así que podrían equivocarse.",
+            fix, "guion",
+        )
+        | {"info": True}  # informativo: no baja la nota (ver `review`)
+    ]  # fmt: skip
+
+
 def _ads_checks(project: Project, results: dict, title: str) -> list[dict]:
     checks = []
     seconds = video_seconds(results)
@@ -1416,6 +1473,7 @@ def review(
     title = chosen_title(results, project)
     checks = (
         _ads_checks(project, results, title)
+        + _length_check(project, results)
         + _original_checks(results, other_scripts, recent_structures or [])
         + _look_check(results, recent_styles or [])
         + _rights_checks(results, music_licenses)
@@ -1426,7 +1484,10 @@ def review(
         + _shorts_link_check(results)
         + _repeated_title_check(results, title)
     )
-    score = round(100 * sum(POINTS[c["status"]] for c in checks) / len(checks)) if checks else 0
+    # Los avisos solo informativos (p. ej. la duración real) no cuentan en la nota: no
+    # pueden impedir que un vídeo esté «listo para subir».
+    scored = [c for c in checks if not c.get("info")]
+    score = round(100 * sum(POINTS[c["status"]] for c in scored) / len(scored)) if scored else 0
     fails = sum(1 for c in checks if c["status"] == FAIL)
     pending = sum(1 for c in checks if c["status"] == PENDING)
     if fails:

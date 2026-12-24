@@ -2,6 +2,18 @@
 
 Lo que se ha hecho en cada sesión, explicado para Simón. Lo más nuevo, arriba.
 
+## 2026-12-24 — Versión 0.147: el vídeo dura lo que elegiste
+
+- El **control de calidad** avisa ahora si el vídeo montado dura **mucho más o mucho menos** que la
+  duración que elegiste al crear el proyecto (por ejemplo, elegiste «10–15 min» y salió de 6:40).
+- Te dice qué hacer: **alargar el guion** (o recortarlo) y volver a hacer la voz y el montaje.
+- ¿Por qué importa? Los consejos de JARVIS sobre qué duración te funciona mejor usan la duración
+  elegida: si el vídeo no dura eso, se equivocarían.
+- Es solo un aviso: no baja la nota ni impide que el vídeo salga «listo para subir». Si dura lo
+  elegido (con un margen), no sale nada.
+- Dónde verlo: en el proyecto, botón **Control de calidad**, en el apartado de anuncios.
+- Nuevos vídeos para aprender sobre cuánto debe durar un vídeo en docs/videos-para-aprender.md.
+
 ## 2026-12-23 — Versión 0.146.1: Revisión de salud
 
 Repasé lo de la última semana y arreglé tres fallos:

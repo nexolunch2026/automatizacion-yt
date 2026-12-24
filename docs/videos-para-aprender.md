@@ -4,6 +4,15 @@ Vídeos de YouTube encontrados para mejorar el canal. Claude no puede ver los v�
 elige por el título, el canal y lo que dicen de ellos las búsquedas. Si alguno no te sirve,
 díselo y busca otros. La sesión de cada noche añade 2 o 3 nuevos arriba.
 
+## Nuevos (24 de diciembre de 2026: cuánto debe durar un vídeo)
+
+- [Best Video Length Explained by YouTube Employee](https://www.youtube.com/watch?v=DhBk1_5MfM4)
+  — alguien de YouTube explica cómo pensar la duración (va con el nuevo aviso de duración).
+- [YouTube Video Length Best Practices (How Long Should Your Videos Be?)](https://www.youtube.com/watch?v=Hq-Tn03FjvU)
+  — «tan largo como haga falta»: mira tu gráfica de retención para decidir.
+- [Como hacer un documental. Guía manual para desarrollar un guion documental](https://www.youtube.com/watch?v=k8ONDrYjDMc)
+  — en español: cómo se arma el guion de un documental, paso a paso.
+
 ## Nuevos (23 de diciembre de 2026: que lo vean hasta el final)
 
 - [Get People to Watch Your Videos All the Way Through](https://www.youtube.com/watch?v=aZYh4O2-7qQ)

@@ -243,7 +243,7 @@ añadir ideas cuando quiera (escribiéndoselo a Claude).
   (dato de YouTube Studio), si destaca sobre los demás, para empezar el próximo guion parecido.
 - [x] **El vídeo que más se ve entero** (0.146.0): igual, con el «% visto» medio: qué vídeo mantuvo a la gente
   hasta el final, para repetir su estructura.
-- [ ] **Duración real distinta de la elegida**: el control de calidad avisa si el vídeo montado dura
+- [x] **Duración real distinta de la elegida** (0.147.0): el control de calidad avisa si el vídeo montado dura
   mucho más o menos que la duración elegida en el proyecto (para que los consejos de duración acierten).
 - [x] **Los Shorts que mejor van** (0.124.0): en el resumen del domingo, el Short que más visitas sumó
   esa semana (para saber qué tipo de Short repetir).
