@@ -1848,6 +1848,17 @@ def _best_watched_line(db: Session) -> list[str]:
     return [escape(coach.best_watched_text(found))]
 
 
+def _making_time_line(db: Session) -> list[str]:
+    """Cuánto sueles tardar en sacar un vídeo (si falla, el plan sale igual, sin él)."""
+    try:
+        found = coach.making_time(db)
+    except Exception:  # noqa: BLE001 — es un extra del plan de la semana
+        log.exception("No se pudo calcular cuánto tardas en sacar un vídeo")
+        db.rollback()
+        return []
+    return [escape(coach.making_time_text(found))] if found else []
+
+
 def _channel_plan_lines(db: Session) -> list[str]:
     """«Por canal»: con dos canales, qué toca en cada uno (si falla, el plan sale igual)."""
     try:
@@ -1904,6 +1915,7 @@ def week_plan_reply(db: Session) -> Reply:
     lines += _shorts_goal_line(db)
     lines += _best_hook_line(db)
     lines += _best_watched_line(db)
+    lines += _making_time_line(db)
     shorts_day, shorts_hour = best_day.short_advices(db)
     if shorts_day and shorts_day["status"] == "best":
         lines.append(f"📱 {escape(shorts_day['text'])}")

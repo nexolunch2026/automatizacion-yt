@@ -4,6 +4,15 @@ Vídeos de YouTube encontrados para mejorar el canal. Claude no puede ver los v�
 elige por el título, el canal y lo que dicen de ellos las búsquedas. Si alguno no te sirve,
 díselo y busca otros. La sesión de cada noche añade 2 o 3 nuevos arriba.
 
+## Nuevos (25 de diciembre de 2026: publicar con constancia)
+
+- [Video Production Process: How I Batch Record YouTube Videos](https://www.youtube.com/watch?v=govrA0vVk_o)
+  — hacer varios vídeos «por lotes» ahorra tiempo y cabeza (como tener el siguiente empezado).
+- [Create a Content Calendar that's SIMPLE and EASY to Implement](https://www.youtube.com/watch?v=JI1muSuSVmA)
+  — un calendario de vídeos sencillo para no fallar ninguna semana.
+- [Cómo PROGRAMAR VIDEOS en YouTube. Calendario de contenidos](https://www.youtube.com/watch?v=ypBZhI6Nhek)
+  — en español: dejar los vídeos programados en YouTube Studio para que salgan solos.
+
 ## Nuevos (24 de diciembre de 2026: cuánto debe durar un vídeo)
 
 - [Best Video Length Explained by YouTube Employee](https://www.youtube.com/watch?v=DhBk1_5MfM4)

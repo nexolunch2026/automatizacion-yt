@@ -85,6 +85,12 @@ La sesión automática de cada noche coge **la primera sin marcar**, la hace, la
 `[x]` y anota lo hecho en `docs/diario-de-mejoras.md`. Simón puede reordenar la lista o
 añadir ideas cuando quiera (escribiéndoselo a Claude).
 
+- [x] **Cuánto tardas en hacer un vídeo** (0.148.0): el plan de la semana dice cuántos días sueles
+  tardar de crear el proyecto a publicarlo, para empezar cada vídeo con ese margen.
+- [ ] **Aniversario de un vídeo**: un año después de publicar un vídeo que fue bien, JARVIS
+  propone sacarle un Short nuevo o volver a compartirlo.
+- [ ] **El título que más clics trae**: el plan de la semana dice qué vídeo tiene el mayor % de
+  clics (CTR de YouTube Studio), si destaca, para copiar cómo están hechos su título y miniatura.
 - [x] **Variedad visual** (0.25.0): turnar entre vídeos el estilo de subtítulos, la música y el
   «look» (como ya se turnan las estructuras), y que el control de calidad avise si el vídeo
   se parece demasiado al anterior.

@@ -11,7 +11,7 @@ Nada de esto gasta IA. Solo `monetization_path` lee el canal (con caché de 15 m
 import json
 import logging
 import re
-from datetime import datetime, timedelta
+from datetime import UTC, datetime, timedelta
 
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
@@ -323,6 +323,69 @@ def stale_ready(db: Session, now: datetime | None = None) -> list[tuple[Project,
         if finished is not None and now - finished >= STALE_READY:
             found.append((project, (now - finished).days))
     return sorted(found, key=lambda item: -item[1])
+
+
+MAKING_MIN = 3  # vídeos publicados con su proyecto para sacar una media fiable
+MAKING_LAST = 5  # los últimos (cómo trabajas ahora, no hace un año)
+MAKING_RECENT = timedelta(days=180)  # lo publicado antes ya no dice cómo trabajas ahora
+
+
+def making_time(db: Session, now: datetime | None = None) -> dict | None:
+    """Cuántos días pasan de crear el proyecto a publicar su vídeo largo (la mediana de
+    los últimos MAKING_LAST proyectos de los últimos 6 meses). {"days", "count"} o None.
+    Cuenta también lo que el vídeo espera listo: sirve para saber con cuánto margen
+    empezar, no lo rápido que trabajas."""
+    from app.analytics import published_local
+    from app.pipeline.end_screen import _is_short_title, _short_titles
+
+    now = now or datetime.now()
+    short_titles = _short_titles(db)
+    rows = db.execute(
+        select(Project.id, Project.created_at, Video.published, Video.title)
+        .join(Project, Project.id == Video.project_id)
+        .where(Project.duration != "Short", Video.published != "")
+    ).all()
+    first: dict[int, tuple] = {}  # por proyecto, su primera publicación (la del vídeo largo)
+    for pid, created, published, title in rows:
+        if not created or "#short" in (title or "").lower() or _is_short_title(title, short_titles):
+            continue
+        out = published_local(published)  # avisa en el registro si la fecha no se entiende
+        if out is None:
+            continue
+        if pid not in first or out < first[pid][0]:
+            first[pid] = (out, created)
+    days = []
+    for out, created in sorted(first.values(), reverse=True):
+        if now - out > MAKING_RECENT:
+            break  # el resto es aún más viejo
+        # created_at se guarda en UTC: se pasa a la hora local antes de quedarse con el día.
+        made = created.replace(tzinfo=UTC).astimezone().date()
+        if out.date() < made:
+            continue  # un vídeo viejo enlazado a un proyecto nuevo: no es lo que tardaste
+        days.append((out.date() - made).days)
+        if len(days) == MAKING_LAST:
+            break
+    if len(days) < MAKING_MIN:
+        return None
+    days.sort()
+    middle = len(days) // 2
+    median = days[middle] if len(days) % 2 else (days[middle - 1] + days[middle]) / 2
+    return {"days": round(median), "count": len(days)}
+
+
+def making_time_text(found: dict) -> str:
+    days, count = found["days"], found["count"]
+    if days == 0:
+        return (
+            "⏱️ Sueles publicar el vídeo largo el mismo día que creas el proyecto (en tus "
+            f"últimos {count})."
+        )
+    how = "1 día" if days == 1 else f"{days} días"
+    return (
+        f"⏱️ De crear el proyecto a publicarlo sueles tardar {how} (en tus últimos {count} "
+        f"vídeos largos). Para publicar el día que quieres, empieza cada vídeo al menos {how} "
+        "antes."
+    )
 
 
 STALLED = timedelta(days=7)  # un vídeo a medias sin tocar una semana se queda olvidado

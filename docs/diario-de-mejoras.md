@@ -2,6 +2,18 @@
 
 Lo que se ha hecho en cada sesión, explicado para Simón. Lo más nuevo, arriba.
 
+## 2026-12-25 — Versión 0.148: cuánto tardas en hacer un vídeo
+
+- El **plan de la semana** de JARVIS te dice ahora cuántos días sueles tardar desde que creas el
+  proyecto hasta que publicas el vídeo: «⏱️ De crear el proyecto a publicarlo sueles tardar 6
+  días… empieza cada vídeo al menos 6 días antes».
+- Así sabes con cuánto margen empezar el siguiente para que salga el día que quieres.
+- Usa tus últimos 5 vídeos largos de los últimos 6 meses (hacen falta 3 como mínimo). Un vídeo que
+  se quedó parado mucho tiempo no tuerce la cuenta.
+- Solo cuenta los vídeos enlazados con su proyecto en **Rendimiento**; los Shorts no cuentan.
+- Dónde verlo: pídele a JARVIS el **plan de la semana**.
+- Nuevas ideas en la lista: el aniversario de un vídeo y el título que más clics trae.
+
 ## 2026-12-24 — Versión 0.147: el vídeo dura lo que elegiste
 
 - El **control de calidad** avisa ahora si el vídeo montado dura **mucho más o mucho menos** que la
