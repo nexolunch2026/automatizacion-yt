@@ -2,6 +2,18 @@
 
 Lo que se ha hecho en cada sesión, explicado para Simón. Lo más nuevo, arriba.
 
+## 2026-12-26 — Versión 0.149: el aniversario de un vídeo
+
+- Cuando se cumple **un año** de uno de tus vídeos largos que mejor fueron, JARVIS te avisa (por
+  Telegram y en su pantalla): «🎂 Hace un año de «Kodak: el error»… Sácale un Short nuevo con su
+  mejor momento».
+- La idea: quien llegó al canal este año no ha visto ese vídeo, y un Short nuevo le lleva hasta él.
+- «Fue bien» quiere decir: al menos 300 visitas y no menos que la mitad de tus vídeos largos del
+  mismo canal. Los Shorts y los vídeos sin enlazar a su proyecto no cuentan.
+- Un solo aviso por vídeo y como mucho uno al día. Si el PC estuvo apagado ese día, avisa
+  igual durante el mes siguiente. Nunca te despierta de madrugada.
+- Dónde verlo: en Telegram o en la pantalla de JARVIS, el día que toque.
+
 ## 2026-12-25 — Versión 0.148: cuánto tardas en hacer un vídeo
 
 - El **plan de la semana** de JARVIS te dice ahora cuántos días sueles tardar desde que creas el

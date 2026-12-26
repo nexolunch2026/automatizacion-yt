@@ -4,6 +4,15 @@ Vídeos de YouTube encontrados para mejorar el canal. Claude no puede ver los v�
 elige por el título, el canal y lo que dicen de ellos las búsquedas. Si alguno no te sirve,
 díselo y busca otros. La sesión de cada noche añade 2 o 3 nuevos arriba.
 
+## Nuevos (26 de diciembre de 2026: Shorts de vídeos viejos)
+
+- [How to create/remix your old Youtube video into Shorts to generate more revenue](https://www.youtube.com/watch?v=qv2WJfE_fwY)
+  — sacar Shorts de vídeos antiguos para que vuelvan a dar visitas (va con el nuevo aviso de aniversario).
+- [Convierte tus VIDEOS LARGOS en SHORTS en 1 CLICK (Función REMIX paso a paso)](https://www.youtube.com/watch?v=e9GT9bvyPnI)
+  — en español: la función «Remix» de YouTube para cortar un Short de un vídeo largo.
+- [Tutorial paso a paso: cómo convertir videos largos en Shorts gratis](https://www.youtube.com/watch?v=uum2aBdE6dc)
+  — en español y gratis, con la herramienta de YouTube Studio, sin programas extra.
+
 ## Nuevos (25 de diciembre de 2026: publicar con constancia)
 
 - [Video Production Process: How I Batch Record YouTube Videos](https://www.youtube.com/watch?v=govrA0vVk_o)

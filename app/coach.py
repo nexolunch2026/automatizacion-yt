@@ -1392,6 +1392,91 @@ def weekly_plan(db: Session, now: datetime | None = None) -> dict:
     }
 
 
+ANNIVERSARY_KEY = "anniversary_alerted"  # vídeos a los que ya se les recordó su aniversario
+ANNIVERSARY_DAY_KEY = "anniversary_alerted_day"  # el último día con aviso (uno al día)
+ANNIVERSARY_DAYS = (365, 395)  # del día que cumple un año a un mes después (por si el PC
+# estuvo apagado esos días; cada vídeo se avisa una sola vez)
+ANNIVERSARY_MIN_VIEWS = 300  # «fue bien»: al menos esto…
+ANNIVERSARY_MIN_OTHERS = 2  # …y no menos que la mitad de tus vídeos largos (hacen falta otros)
+
+
+ANNIVERSARY_START = "🎂 Hace un año de «"
+ANNIVERSARY_END = (
+    "», uno de los vídeos que mejor te fueron. Sácale un Short nuevo con su mejor momento: "
+    "quien llegó este año no lo ha visto."
+)
+
+
+def anniversary_text(title: str) -> str:
+    # Sin la cifra de visitas: de un vídeo de hace un año ya no se leen las cifras (solo
+    # los últimos), así que sería vieja. El título se corta para que quepa entero (200).
+    room = 200 - len(ANNIVERSARY_START) - len(ANNIVERSARY_END)
+    return f"{ANNIVERSARY_START}{_clip(title, room)}{ANNIVERSARY_END}"
+
+
+def check_anniversary(db: Session, now: datetime | None = None) -> bool:
+    """Un año después de publicar un vídeo largo que fue bien (tantas visitas o más que la
+    mitad de tus vídeos largos de su canal), JARVIS propone sacarle un Short nuevo. Una vez
+    por vídeo y, como mucho, uno al día (si hay varios, el resto, los días siguientes).
+    Las visitas pueden ser de hace meses (solo se releen los últimos vídeos): sirven para
+    saber si fue bien, no se dicen."""
+    from statistics import median
+
+    from app import agenda, analytics
+    from app.pipeline.end_screen import _short_titles
+
+    now = now or datetime.now()
+    try:
+        alerted = json.loads(get_setting(db, ANNIVERSARY_KEY) or "[]")
+    except ValueError:
+        alerted = None
+    if not isinstance(alerted, list):
+        log.warning("Lista dañada de aniversarios ya avisados: se empieza de cero")
+        alerted = []
+    done = [x for x in alerted if isinstance(x, str)]
+    today = now.date().isoformat()
+    if get_setting(db, ANNIVERSARY_DAY_KEY) == today:
+        return False  # ya hubo uno hoy
+    short_titles = _short_titles(db)
+    longs = [r for r in analytics.video_rows(db, now) if not _is_short_row(r, short_titles)]
+    several = (db.scalar(select(func.count()).select_from(Channel)) or 0) > 1
+    for row in longs:
+        if row["video_id"] in done or not row["project_id"]:
+            continue  # solo los hechos con el programa (uno suelto puede ser un Short)
+        if row["weekday"] is None:
+            continue  # sin fecha de publicación (la fila usa la de la primera cifra)
+        age = (now.date() - row["published_at"].date()).days
+        if not ANNIVERSARY_DAYS[0] <= age <= ANNIVERSARY_DAYS[1]:
+            continue
+        others = [
+            r["views"]
+            for r in longs
+            if r["video_id"] != row["video_id"]
+            and r["project_id"]
+            and (r["channel_id"] == row["channel_id"] or not several)
+        ]
+        if len(others) < ANNIVERSARY_MIN_OTHERS:
+            continue
+        if row["views"] < max(ANNIVERSARY_MIN_VIEWS, median(others)):
+            continue
+        # Se apunta antes de dejar el aviso, para no repetirlo.
+        before_day = get_setting(db, ANNIVERSARY_DAY_KEY) or ""
+        set_setting(db, ANNIVERSARY_KEY, json.dumps([*done, row["video_id"]][-50:]))
+        set_setting(db, ANNIVERSARY_DAY_KEY, today)
+        log.info("Aviso de aniversario: %s", row["video_id"])
+        try:
+            agenda.add_auto(db, anniversary_text(row["title"]), now, "reminder")
+        except Exception:
+            # El aviso no se guardó: se desapunta para intentarlo en la próxima lectura.
+            log.exception("No se pudo dejar el aviso de aniversario")
+            db.rollback()
+            set_setting(db, ANNIVERSARY_KEY, json.dumps(done[-50:]))
+            set_setting(db, ANNIVERSARY_DAY_KEY, before_day)
+            raise
+        return True
+    return False
+
+
 BEST_HOOK_MIN = 3  # vídeos con el «% a los 30 s» apuntado para comparar
 BEST_HOOK_MARGIN = 5  # puntos por encima de la media de los demás para destacarlo
 WATCHED_MAX = 85  # un vídeo largo casi nunca pasa de aquí de «% visto»

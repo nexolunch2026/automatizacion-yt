@@ -87,7 +87,7 @@ añadir ideas cuando quiera (escribiéndoselo a Claude).
 
 - [x] **Cuánto tardas en hacer un vídeo** (0.148.0): el plan de la semana dice cuántos días sueles
   tardar de crear el proyecto a publicarlo, para empezar cada vídeo con ese margen.
-- [ ] **Aniversario de un vídeo**: un año después de publicar un vídeo que fue bien, JARVIS
+- [x] **Aniversario de un vídeo** (0.149.0): un año después de publicar un vídeo que fue bien, JARVIS
   propone sacarle un Short nuevo o volver a compartirlo.
 - [ ] **El título que más clics trae**: el plan de la semana dice qué vídeo tiene el mayor % de
   clics (CTR de YouTube Studio), si destaca, para copiar cómo están hechos su título y miniatura.
