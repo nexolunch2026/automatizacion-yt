@@ -696,6 +696,24 @@ IDEAS: list[dict] = [
         "region": "Mundo",
         "hook": "En diciembre de 2026 pidió la quiebra para borrar unos 17.900 millones de deuda.",
     },
+    {
+        "topic": "33 mineros: la empresa que los encontró (Terra Service) y acabó liquidada",
+        "format": "auge_caida",
+        "region": "Latinoamérica",
+        "hook": "Su perforadora halló vivos a los 33 mineros en 2010; en 2026 la liquidaron.",
+    },
+    {
+        "topic": "Tip-Top: las galletas chilenas que se despidieron por unas facturas de chocolate",
+        "format": "investigacion",
+        "region": "Latinoamérica",
+        "hook": "En diciembre de 2026 pidieron la quiebra de su fábrica por 29 facturas impagas.",
+    },
+    {
+        "topic": "Brightspeed: la apuesta por la fibra de Apollo que acabó en quiebra",
+        "format": "errores",
+        "region": "Mundo",
+        "hook": "En diciembre de 2026 pidió la quiebra con 2.500 millones para no apagar la red.",
+    },
 ]
 
 

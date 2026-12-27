@@ -2,6 +2,31 @@
 
 Lo que se ha hecho en cada sesión, explicado para Simón. Lo más nuevo, arriba.
 
+## 2026-12-27 — Versión 0.150.1: Radar de historias
+
+Tres historias nuevas en el banco de ideas (pídeselas a JARVIS con «banco de ideas»):
+
+- **33 mineros (Terra Service, Chile):** la empresa cuya perforadora encontró vivos a los 33
+  mineros en 2010 entró en liquidación forzosa en diciembre de 2026.
+- **Tip-Top (Chile):** un proveedor pidió la quiebra de la fábrica de estas galletas por 29
+  facturas de chocolate sin pagar (81,2 millones de pesos), y la marca publicó una despedida.
+- **Brightspeed (EE. UU.):** la operadora de fibra de Apollo pidió la quiebra el 15 de diciembre
+  con 2.500 millones de dólares de financiación para seguir funcionando.
+
+Fuentes:
+- Terra Service: [Diario Financiero](https://www.df.cl/senal-df/la-empresa-que-encontro-a-los-33-mineros-va-a-la-quiebra-tras-incumplir),
+  [Emol](https://www.emol.com/noticias/Economia/2026/12/09/1219484/justicia-quiebra-33-mineros.html),
+  [Meganoticias](https://www.meganoticias.cl/nacional/538344-quiebra-empresa-terra-service-sondas-33-mineros-san-jose-10-12-2026.html).
+- Tip-Top: [Meganoticias](https://meganoticias.cl/nacional/539061-tradicional-fabrica-de-galletas-tip-top-solicitud-de-quiebra-deuda-19-12-2026.html),
+  [The Clinic](https://theclinic.cl/2026/12/19/las-tradicionales-galletas-tip-top-en-problemas-piden-la-quiebra-de-su-fabrica-por-una-deuda-de-mas-de-81-millones),
+  [El Dínamo](https://www.eldinamo.cl/economia/negocios-economia/2026/12/22/el-mensaje-de-despedida-de-tip-top-tras-solicitud-de-liquidacion-hemos-sido-parte-de-tu-infancia/).
+- Brightspeed: [Light Reading](https://lightreading.com/broadband/brightspeed-files-chapter-11-with-2-5b-lifeline),
+  [DCD](https://www.datacenterdynamics.com/en/news/brightspeed-files-for-chapter-11-bankruptcy-secures-25bn-loan/),
+  [Fierce Network](https://www.fierce-network.com/broadband/brightspeed-declares-bankruptcy-will-continue-operations-during-chapter-11).
+
+Se descartaron por no tener dos fuentes claras o por ser de hace más de 4 semanas: Fabricato,
+Legis Editores, Dish México, Tapebicuá y el fabricante de dirigibles de Air Nostrum.
+
 ## 2026-12-27 — Versión 0.150: el título que más clics trae
 
 - El **plan de la semana** de JARVIS dice ahora qué vídeo tuyo tiene el **mayor % de clics** en su
