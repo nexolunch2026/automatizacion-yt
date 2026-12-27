@@ -89,7 +89,7 @@ añadir ideas cuando quiera (escribiéndoselo a Claude).
   tardar de crear el proyecto a publicarlo, para empezar cada vídeo con ese margen.
 - [x] **Aniversario de un vídeo** (0.149.0): un año después de publicar un vídeo que fue bien, JARVIS
   propone sacarle un Short nuevo o volver a compartirlo.
-- [ ] **El título que más clics trae**: el plan de la semana dice qué vídeo tiene el mayor % de
+- [x] **El título que más clics trae** (0.150.0): el plan de la semana dice qué vídeo tiene el mayor % de
   clics (CTR de YouTube Studio), si destaca, para copiar cómo están hechos su título y miniatura.
 - [x] **Variedad visual** (0.25.0): turnar entre vídeos el estilo de subtítulos, la música y el
   «look» (como ya se turnan las estructuras), y que el control de calidad avise si el vídeo

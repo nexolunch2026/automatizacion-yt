@@ -2,6 +2,19 @@
 
 Lo que se ha hecho en cada sesión, explicado para Simón. Lo más nuevo, arriba.
 
+## 2026-12-27 — Versión 0.150: el título que más clics trae
+
+- El **plan de la semana** de JARVIS dice ahora qué vídeo tuyo tiene el **mayor % de clics** en su
+  miniatura: «🖱️ Tu título y miniatura con más clics: «Kodak» (7,2 % de clics; la media de tus
+  otros vídeos, 4 %)».
+- Te propone hacer el próximo título y su miniatura **de la misma forma**.
+- Usa la casilla «CTR %» que copias de YouTube Studio en **Rendimiento**.
+- Solo sale si de verdad destaca (un 30 % más que la media y 3 % o más). No cuenta los vídeos de
+  menos de una semana (su % aún cambia mucho) ni un número mal copiado como «72».
+- Si es el mismo vídeo del mejor gancho, no repite el título: «Y el del mejor gancho es también
+  el que más clics trae».
+- Dónde verlo: pídele a JARVIS el **plan de la semana**.
+
 ## 2026-12-26 — Versión 0.149: el aniversario de un vídeo
 
 - Cuando se cumple **un año** de uno de tus vídeos largos que mejor fueron, JARVIS te avisa (por

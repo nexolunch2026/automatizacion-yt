@@ -1498,9 +1498,42 @@ def best_watched(db: Session) -> dict | None:
     return _best_by(db, "retention", same_length=True)
 
 
-def _best_by(db: Session, field: str, same_length: bool = False) -> dict | None:
+CTR_LOW = 3.0  # menos del 3 % de clics: la miniatura (o el título) no convence
+CTR_MAX = 30  # más que esto en un vídeo largo es un dato mal copiado (p. ej. el «% visto»)
+CTR_SETTLED = 7  # días: antes, el CTR aún baila mucho (lo ven sobre todo los suscriptores)
+CTR_RATIO = 1.3  # el % de clics es pequeño (2–10 %): destaca si es un 30 % más que la media…
+CTR_MARGIN = 1  # …y al menos 1 punto más (de 2 % a 2,6 % no dice nada)
+
+
+def best_clicked(db: Session) -> dict | None:
+    """Como `best_hook`, con el % de clics en la miniatura (CTR): el vídeo cuyo título y
+    miniatura atraen más. Destaca si saca un 30 % y al menos 1 punto a la media, y si
+    no es bajo (un 2,5 % no es para copiarlo). Solo vídeos con una semana o más."""
+    return _best_by(
+        db,
+        "ctr",
+        min_value=0,
+        max_value=CTR_MAX,
+        min_days=CTR_SETTLED,
+        stands_out=lambda best, average: (
+            best >= CTR_LOW and best >= average * CTR_RATIO and best - average >= CTR_MARGIN
+        ),
+    )
+
+
+def _best_by(
+    db: Session,
+    field: str,
+    same_length: bool = False,
+    min_value: float = 1,
+    stands_out=None,
+    max_value: float | None = None,
+    min_days: float = 0,
+) -> dict | None:
     """El vídeo largo con el mayor `field` (un % de YouTube Studio) si saca al menos
-    BEST_HOOK_MARGIN puntos a la media de los demás de su canal (ver `best_hook`)."""
+    BEST_HOOK_MARGIN puntos a la media de los demás de su canal (ver `best_hook`), o si
+    `stands_out(mejor, media)` lo dice. No cuentan los valores de `min_value` o menos, los
+    de más de `max_value` (datos mal copiados) ni los vídeos de menos de `min_days`."""
     from app.analytics import video_rows
     from app.pipeline.end_screen import _short_titles
 
@@ -1515,13 +1548,18 @@ def _best_by(db: Session, field: str, same_length: bool = False) -> dict | None:
     groups: dict[tuple, list[dict]] = {}
     for r in video_rows(db):
         value = r.get(field)
-        # Un «0,78» es un 78 mal escrito: no se tiene en cuenta (falsearía la media).
-        if value is None or value <= 1 or _is_short_row(r, short_titles):
+        # Un «0,78» de «% visto» es un 78 mal escrito: no se tiene en cuenta (falsearía la
+        # media). Un 0 % de clics es un dato que falta.
+        if value is None or value <= min_value or _is_short_row(r, short_titles):
             continue
         if not r["project_id"]:
             continue  # solo los hechos con el programa (un Short suelto no se reconoce)
         if field == "retention" and value > WATCHED_MAX:
             continue  # tanto % visto en un vídeo largo suele ser un Short mal enlazado
+        if max_value is not None and value > max_value:
+            continue
+        if r["days"] < min_days:
+            continue  # aún demasiado nuevo para compararlo
         key = (r["channel_id"] if several else None, lengths.get(r["project_id"]))
         if not same_length:
             key = (key[0], None)
@@ -1535,7 +1573,8 @@ def _best_by(db: Session, field: str, same_length: bool = False) -> dict | None:
         others = [r[field] for r in rows if r is not best]
         average = sum(others) / len(others)
         lead = best[field] - average
-        if lead < BEST_HOOK_MARGIN or (found and lead <= found["lead"]):
+        good = stands_out(best[field], average) if stands_out else lead >= BEST_HOOK_MARGIN
+        if not good or (found and lead <= found["lead"]):
             continue
         found = {
             "title": best["title"],
@@ -1559,6 +1598,18 @@ def best_hook_text(found: dict) -> str:
         f"🪝 Tu mejor gancho{where}: «{found['title']}» ({pct(found['value'])} % sigue a los "
         f"30 s; la media de tus otros vídeos, {pct(found['average'])} %). Vuelve a verlo y "
         "empieza el próximo guion con un gancho parecido."
+    )
+
+
+def best_clicked_text(found: dict) -> str:
+    def pct(value: float) -> str:
+        return f"{value:.1f}".replace(".", ",").removesuffix(",0")
+
+    where = f" en «{found['channel']}»" if found.get("channel") else ""
+    return (
+        f"🖱️ Tu título y miniatura con más clics{where}: «{found['title']}» "
+        f"({pct(found['value'])} % de clics; la media de tus otros vídeos, "
+        f"{pct(found['average'])} %). Haz el próximo título y su miniatura de la misma forma."
     )
 
 

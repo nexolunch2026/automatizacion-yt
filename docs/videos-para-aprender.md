@@ -4,6 +4,15 @@ Vídeos de YouTube encontrados para mejorar el canal. Claude no puede ver los v�
 elige por el título, el canal y lo que dicen de ellos las búsquedas. Si alguno no te sirve,
 díselo y busca otros. La sesión de cada noche añade 2 o 3 nuevos arriba.
 
+## Nuevos (27 de diciembre de 2026: títulos y miniaturas que traen clics)
+
+- [High CTR Titles & Thumbnails That Actually Work in 2026](https://www.youtube.com/watch?v=E86U4V-fL94)
+  — títulos y miniaturas que hacen que la gente pulse (va con el nuevo «más clics» del plan).
+- [Cómo AUMENTAR el CTR con 50 nuevas MINIATURAS - Experimento](https://www.youtube.com/watch?v=av7g6swDgCc)
+  — en español: cambia 50 miniaturas y mira qué pasa con los clics 15 días después.
+- [De 0 ➜ 10% de CTR en YouTube con esta estrategia simple](https://www.youtube.com/watch?v=i3d-uf5UggM)
+  — en español: una forma sencilla de subir el % de clics.
+
 ## Nuevos (26 de diciembre de 2026: Shorts de vídeos viejos)
 
 - [How to create/remix your old Youtube video into Shorts to generate more revenue](https://www.youtube.com/watch?v=qv2WJfE_fwY)

@@ -606,7 +606,7 @@ def comment_reminders(db: Session, now: datetime | None = None) -> list[Reply]:
     ]
 
 
-CTR_LOW = 3.0  # menos del 3 % de clics: la miniatura (o el título) no convence
+CTR_LOW = coach.CTR_LOW  # menos del 3 % de clics: la miniatura (o el título) no convence
 CTR_AFTER = timedelta(days=7)  # antes, el CTR aún baila mucho
 CTR_MAX_PER_RUN = 2  # la primera vez puede haber varios vídeos: no mandarlos todos de golpe
 
@@ -1859,6 +1859,34 @@ def _making_time_line(db: Session) -> list[str]:
     return [escape(coach.making_time_text(found))] if found else []
 
 
+def _best_clicked_line(db: Session) -> list[str]:
+    """El título y miniatura con más clics (si falla, el plan sale igual, sin él)."""
+    try:
+        found = coach.best_clicked(db)
+        if not found:
+            return []
+        hook, watched = coach.best_hook(db), coach.best_watched(db)
+    except Exception:  # noqa: BLE001 — es un extra del plan de la semana
+        log.exception("No se pudo buscar el vídeo con más clics")
+        db.rollback()
+        return []
+    # Si ya salió arriba, no se repite su título entero.
+    same = (
+        "el del mejor gancho"
+        if hook and hook.get("video_id") == found["video_id"]
+        else "el que más se ve entero"
+        if watched and watched.get("video_id") == found["video_id"]
+        else None
+    )
+    if same:
+        pct = f"{found['value']:.1f}".replace(".", ",").removesuffix(",0")
+        return [
+            f"🖱️ Y {same} es también el que más clics trae ({pct} %): copia cómo están "
+            "hechos su título y su miniatura."
+        ]
+    return [escape(coach.best_clicked_text(found))]
+
+
 def _channel_plan_lines(db: Session) -> list[str]:
     """«Por canal»: con dos canales, qué toca en cada uno (si falla, el plan sale igual)."""
     try:
@@ -1915,6 +1943,7 @@ def week_plan_reply(db: Session) -> Reply:
     lines += _shorts_goal_line(db)
     lines += _best_hook_line(db)
     lines += _best_watched_line(db)
+    lines += _best_clicked_line(db)
     lines += _making_time_line(db)
     shorts_day, shorts_hour = best_day.short_advices(db)
     if shorts_day and shorts_day["status"] == "best":
