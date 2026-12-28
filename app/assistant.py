@@ -1940,6 +1940,9 @@ def week_plan_reply(db: Session) -> Reply:
     length = best_day.length_advice(db)
     if length and length["status"] == "best":
         lines.append(f"📏 {escape(length['text'])}")
+    story = best_day.format_advice(db)
+    if story and story["status"] == "best":
+        lines.append(f"🧩 {escape(story['text'])}")
     lines += _shorts_goal_line(db)
     lines += _best_hook_line(db)
     lines += _best_watched_line(db)

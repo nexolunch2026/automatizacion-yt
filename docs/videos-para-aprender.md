@@ -4,6 +4,15 @@ Vídeos de YouTube encontrados para mejorar el canal. Claude no puede ver los v�
 elige por el título, el canal y lo que dicen de ellos las búsquedas. Si alguno no te sirve,
 díselo y busca otros. La sesión de cada noche añade 2 o 3 nuevos arriba.
 
+## Nuevos (28 de diciembre de 2026: estructuras para contar la historia)
+
+- [Documentary Storytelling: Master 3 Act Structure](https://www.youtube.com/watch?v=7Y3DvzFSc4o)
+  — los tres actos aplicados a un documental (va con el nuevo consejo de estructura del plan).
+- [F for Fake (1973) - How to Structure a Video Essay](https://www.youtube.com/watch?v=1GXv2C7vwX0)
+  — que cada escena cause la siguiente («pero», «por eso») en vez de «y luego».
+- [Qué es una estructura narrativa - Curso de storytelling](https://www.youtube.com/watch?v=hqaoKnabVhg)
+  — en español: la estructura clásica de tres actos, explicada desde cero.
+
 ## Nuevos (27 de diciembre de 2026: títulos y miniaturas que traen clics)
 
 - [High CTR Titles & Thumbnails That Actually Work in 2026](https://www.youtube.com/watch?v=E86U4V-fL94)

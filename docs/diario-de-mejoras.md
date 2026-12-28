@@ -2,6 +2,20 @@
 
 Lo que se ha hecho en cada sesión, explicado para Simón. Lo más nuevo, arriba.
 
+## 2026-12-28 — Versión 0.151: la estructura que mejor te funciona
+
+- El **plan de la semana** de JARVIS dice ahora qué **estructura de guion** (por ejemplo
+  «Cronológica» o «Antes y después») consigue más visitas en sus primeras 48 horas: «🧩 Tus
+  vídeos con la estructura «Cronológica» consiguen unas 1.000 visitas…».
+- Te dice que la uses en el próximo guion (en **Guion**, «Estructura»), pero **nunca dos vídeos
+  seguidos**. Si tu último vídeo ya la usó, te dice que esta vez dejes «Automática».
+- Solo sale si la diferencia es clara y hay al menos 3 vídeos de dos estructuras distintas.
+  Cada canal se compara con sus propios vídeos.
+- No cuenta los Top, las explicaciones ni los relatos (eso se elige al crear el proyecto), ni
+  estructuras que tu canal ya no ofrece.
+- Dónde verlo: pídele a JARVIS el **plan de la semana**.
+- Nuevas ideas en la lista: aviso de gancho repetido e ideas del banco con tu mejor estructura.
+
 ## 2026-12-27 — Versión 0.150.1: Radar de historias
 
 Tres historias nuevas en el banco de ideas (pídeselas a JARVIS con «banco de ideas»):

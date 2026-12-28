@@ -338,6 +338,46 @@ def advice_both(
 MIN_PER_LENGTH = 3  # una duración cuenta si tiene al menos 3 vídeos
 
 
+def _best_group(rows: list[dict], group_of) -> dict:
+    """Qué grupo de vídeos largos (`group_of(fila)`, None = no cuenta) consigue más visitas
+    en sus primeras 48 h. {"status": "few" | "same" | "best", "group", "value", "count",
+    "ratio", "normal"}. Hacen falta 2 grupos de 3 vídeos y una diferencia clara."""
+    by_group: dict[str, list[int]] = {}
+    for r in _usable(rows):
+        group = group_of(r)
+        if group is not None:
+            by_group.setdefault(group, []).append(r["views_48h"])
+    counted = {k: median(v) for k, v in by_group.items() if len(v) >= MIN_PER_LENGTH}
+    if len(counted) < 2:
+        return {"status": "few"}
+    group, value = max(counted.items(), key=lambda item: item[1])
+    # Solo los otros grupos con muestra suficiente (los de 1 o 2 vídeos no deciden).
+    others = [v for k, views in by_group.items() if k != group and k in counted for v in views]
+    normal = median(others)
+    if normal:
+        ratio = value / normal
+    else:  # los demás no tuvieron visitas: si este sí, gana claramente
+        ratio = float("inf") if value > 0 else 0
+    if ratio < RATIO:
+        return {"status": "same"}
+    return {
+        "status": "best",
+        "group": group,
+        "value": value,
+        "count": len(by_group[group]),
+        "ratio": ratio,
+        "normal": normal,
+    }
+
+
+def _more(found: dict, others: str) -> str:
+    return (
+        f"un {round((found['ratio'] - 1) * 100)} % más que los {others}"
+        if found["normal"]
+        else f"y los {others} casi ninguna"
+    )
+
+
 def best_length(rows: list[dict], durations: dict[int, str]) -> dict:
     """Qué duración de vídeo largo consigue más visitas en sus primeras 48 h (por la
     duración elegida en su proyecto). {"status": "few" | "same" | "best", "text", ...}.
@@ -345,36 +385,78 @@ def best_length(rows: list[dict], durations: dict[int, str]) -> dict:
     from app.models import DURATIONS
     from app.skills import number
 
-    by_length: dict[str, list[int]] = {}
-    for r in _usable(rows):
+    def length_of(r: dict) -> str | None:
         length = durations.get(r["project_id"])
-        if length in DURATIONS and length != "Short":  # solo duraciones de la lista actual
-            by_length.setdefault(length, []).append(r["views_48h"])
-    counted = {k: median(v) for k, v in by_length.items() if len(v) >= MIN_PER_LENGTH}
-    if len(counted) < 2:
-        return {"status": "few", "length": None, "text": ""}
-    length, value = max(counted.items(), key=lambda item: item[1])
-    # Solo las otras duraciones con muestra suficiente (las de 1 o 2 vídeos no deciden).
-    others = [v for k, views in by_length.items() if k != length and k in counted for v in views]
-    normal = median(others)
-    if normal:
-        ratio = value / normal
-    else:  # las demás duraciones no tuvieron visitas: si esta sí, gana claramente
-        ratio = float("inf") if value > 0 else 0
-    if ratio < RATIO:
-        return {"status": "same", "length": None, "text": ""}
-    more = (
-        f"un {round((ratio - 1) * 100)} % más que los de otras duraciones"
-        if normal
-        else "y los de otras duraciones casi ninguna"
-    )
+        # Solo duraciones de la lista actual.
+        return length if length in DURATIONS and length != "Short" else None
+
+    found = _best_group(rows, length_of)
+    if found["status"] != "best":
+        return {"status": found["status"], "length": None, "text": ""}
+    length = found["group"]
     return {
         "status": "best",
         "length": length,
-        "ratio": ratio,
-        "text": f"Tus vídeos de {length} consiguen unas {number(round(value))} visitas en 48 h (de "
-        f"{len(by_length[length])} vídeos), {more}. Prueba a hacer más de esa duración "
-        "(se elige al crear el proyecto; el tema y la miniatura también cuentan).",
+        "ratio": found["ratio"],
+        "text": f"Tus vídeos de {length} consiguen unas {number(round(found['value']))} visitas "
+        f"en 48 h (de {found['count']} vídeos), {_more(found, 'de otras duraciones')}. Prueba "
+        "a hacer más de esa duración (se elige al crear el proyecto; el tema y la miniatura "
+        "también cuentan).",
+    }
+
+
+def best_format(
+    rows: list[dict],
+    formats: dict[int, str],
+    channels: dict[int, str] | None = None,
+    allowed: dict[int, set[str]] | None = None,
+    last: dict[int, str] | None = None,
+) -> dict:
+    """Como `best_length`, con el formato de la historia (la estructura del guion: ascenso
+    y caída, rivalidad…): cuál consigue más visitas en sus primeras 48 h. `formats` va de
+    proyecto a nombre de la estructura. Cada canal se compara con lo suyo (sus estructuras
+    son las de su nicho y un canal grande no debe dar la razón a una estructura).
+    `channels` (id → nombre): con más de uno se dice de qué canal es. `allowed` (canal →
+    nombres que ofrece hoy su ficha): las que ya no existen no se aconsejan. `last` (canal →
+    estructura de su último guion): no se pide repetirla dos vídeos seguidos."""
+    from app.skills import number
+
+    several = len(channels or {}) > 1
+    found, where = {"status": "few"}, None
+    for channel_id in {r.get("channel_id") for r in rows}:
+        mine = [r for r in rows if r.get("channel_id") == channel_id]
+        result = _best_group(mine, lambda r: formats.get(r["project_id"]))
+        if result["status"] == "best" and allowed is not None:
+            if result["group"] not in allowed.get(channel_id, set()):
+                result = {"status": "same"}  # ya no está en la lista de su canal
+        if result["status"] == "best":
+            if found["status"] != "best" or result["ratio"] > found["ratio"]:
+                found, where = result, channel_id
+        elif result["status"] == "same" and found["status"] == "few":
+            found = result
+    if found["status"] != "best":
+        return {"status": found["status"], "format": None, "text": ""}
+    name = found["group"]
+    channel = f" en «{channels[where]}»" if several and where in (channels or {}) else ""
+    if (last or {}).get(where) == name:
+        # Repetirla seguida hace que los vídeos parezcan en serie (y el control de calidad
+        # lo avisa): esta vez, otra.
+        advice = (
+            "Tu último guion ya la usó: en el próximo deja «Automática» y vuelve a ella en "
+            "el siguiente."
+        )
+    else:
+        advice = (
+            "Úsala en el próximo guion (en Guion, «Estructura»), pero no en dos vídeos seguidos."
+        )
+    return {
+        "status": "best",
+        "format": name,
+        "ratio": found["ratio"],
+        "text": f"Tus vídeos{channel} con la estructura «{name}» consiguen unas "
+        f"{number(round(found['value']))} visitas en 48 h (de {found['count']} vídeos), "
+        f"{_more(found, 'de otras estructuras')}. {advice} El tema y la miniatura también "
+        "cuentan.",
     }
 
 
@@ -393,5 +475,47 @@ def length_advice(db: Session) -> dict | None:
         return best_length(video_rows(db), durations)
     except Exception:
         log.warning("No se pudo calcular la mejor duración de vídeo", exc_info=True)
+        db.rollback()
+        return None
+
+
+def format_advice(db: Session) -> dict | None:
+    """El consejo de formato para el plan de la semana (como `length_advice`). El formato
+    es la estructura con la que se escribió el guion."""
+    from sqlalchemy import select
+
+    from app import niche
+    from app.analytics import video_rows
+    from app.models import Channel, Project, StageResult
+    from app.pipeline.script import STRUCTURES
+
+    try:
+        formats: dict[int, str] = {}
+        last: dict[int, str] = {}
+        rows = db.execute(
+            select(StageResult.project_id, Project.channel_id, StageResult.data)
+            .join(Project, Project.id == StageResult.project_id)
+            .where(StageResult.stage == "script")
+            .order_by(Project.id)
+        )
+        for pid, channel_id, data in rows:
+            params = (data or {}).get("params") or {}
+            if str(params.get("structure") or "").startswith("formato_"):
+                continue  # top/lista, explicación o relato: se eligen al crear el proyecto
+            # El nombre que se guardó con el guion (las estructuras son de cada nicho).
+            name = (params.get("structure_info") or {}).get("name")
+            if not name and params.get("structure") in STRUCTURES:
+                name = STRUCTURES[params["structure"]][0]
+            if isinstance(name, str) and name.strip():
+                formats[pid] = name.strip()
+                last[channel_id] = name.strip()  # por orden: queda el del último proyecto
+        found = {c.id: c for c in db.scalars(select(Channel))}
+        channels = {cid: c.name for cid, c in found.items()}
+        allowed = {
+            cid: {st.name for st in niche.kit_for(db, c).structures} for cid, c in found.items()
+        }
+        return best_format(video_rows(db), formats, channels, allowed, last)
+    except Exception:
+        log.warning("No se pudo calcular el mejor formato de vídeo", exc_info=True)
         db.rollback()
         return None

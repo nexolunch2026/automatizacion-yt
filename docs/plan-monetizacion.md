@@ -85,6 +85,12 @@ La sesión automática de cada noche coge **la primera sin marcar**, la hace, la
 `[x]` y anota lo hecho en `docs/diario-de-mejoras.md`. Simón puede reordenar la lista o
 añadir ideas cuando quiera (escribiéndoselo a Claude).
 
+- [x] **El formato que mejor te funciona** (0.151.0): el plan de la semana dice qué estructura de
+  guion consigue más visitas en 48 h, si la diferencia es clara (sin repetirla dos seguidas).
+- [ ] **Gancho repetido**: el control de calidad avisa si la primera frase del guion se parece
+  mucho al principio de otro vídeo del canal (el público lo nota y se va).
+- [ ] **Ideas del banco con tu mejor formato**: al pedir ideas del banco, salen primero las que
+  usan la estructura que mejor te funciona.
 - [x] **Cuánto tardas en hacer un vídeo** (0.148.0): el plan de la semana dice cuántos días sueles
   tardar de crear el proyecto a publicarlo, para empezar cada vídeo con ese margen.
 - [x] **Aniversario de un vídeo** (0.149.0): un año después de publicar un vídeo que fue bien, JARVIS
