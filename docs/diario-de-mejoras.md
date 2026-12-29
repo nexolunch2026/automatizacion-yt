@@ -2,6 +2,18 @@
 
 Lo que se ha hecho en cada sesión, explicado para Simón. Lo más nuevo, arriba.
 
+## 2026-12-29 — Versión 0.152: aviso de gancho repetido
+
+- El **control de calidad** avisa ahora si la **primera frase** del guion es casi igual al
+  principio de otro vídeo tuyo: «En 2007, Nokia valía… y cinco años después estaba en la ruina»
+  después de «En 1998, Kodak valía… y diez años después estaba en la ruina».
+- Quien ve tus vídeos nota la plantilla y se va antes. Por eso te propone empezar por otro dato
+  o por otro momento de la historia, con «Reescribir con IA» en el primer párrafo.
+- No mira las cifras ni los nombres, solo la forma de la frase. Si rehaces un vídeo del mismo
+  tema, no cuenta, y solo se compara con tus vídeos anteriores.
+- Si el gancho es distinto, no sale nada y la nota no cambia.
+- Dónde verlo: en el proyecto, botón **Control de calidad**, apartado de originalidad.
+
 ## 2026-12-28 — Versión 0.151: la estructura que mejor te funciona
 
 - El **plan de la semana** de JARVIS dice ahora qué **estructura de guion** (por ejemplo

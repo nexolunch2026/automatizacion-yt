@@ -4,6 +4,15 @@ Vídeos de YouTube encontrados para mejorar el canal. Claude no puede ver los v�
 elige por el título, el canal y lo que dicen de ellos las búsquedas. Si alguno no te sirve,
 díselo y busca otros. La sesión de cada noche añade 2 o 3 nuevos arriba.
 
+## Nuevos (29 de diciembre de 2026: ganchos que no se repiten)
+
+- [The 4-Step Hook Formula That Multiplies Watch Time (Fix Your First 30 Seconds)](https://www.youtube.com/watch?v=uJSoMl_0toM)
+  — una fórmula de 4 pasos para los primeros 30 segundos (va con el nuevo aviso de gancho repetido).
+- [How To Hook Viewers In The First 10 Seconds](https://www.youtube.com/watch?v=xolv539y4Dg)
+  — cómo enganchar en los 10 primeros segundos.
+- [El gancho definitivo para tus vídeos](https://www.youtube.com/watch?v=NVwlGXbryhI)
+  — en español: ideas para empezar distinto cada vídeo.
+
 ## Nuevos (28 de diciembre de 2026: estructuras para contar la historia)
 
 - [Documentary Storytelling: Master 3 Act Structure](https://www.youtube.com/watch?v=7Y3DvzFSc4o)

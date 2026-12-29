@@ -587,6 +587,46 @@ def _look_check(results: dict, recent_styles: list[dict]) -> list[dict]:
     ]
 
 
+HOOK_SIMILAR = 0.6  # tanto parecido entre dos primeras frases: el público nota la plantilla
+HOOK_MIN_WORDS = 6  # con menos palabras («¿Qué pasó?») no se sabe si es una plantilla
+
+
+def _hook_words(sentence: str) -> list[str]:
+    """Las palabras de una frase sin las cifras: lo que se repite es la forma («En X, la
+    empresa Y valía Z millones»), no los datos."""
+    return [w for w in _words(sentence) if not w.isdigit()]
+
+
+def _hook_repeat_check(results: dict, other_hooks: list[tuple[str, str]]) -> list[dict]:
+    """Avisa si la primera frase del guion es casi igual al principio de otro vídeo del
+    canal (`other_hooks`: título y primera frase). Si no se parece, no añade nada."""
+    import difflib
+
+    script = results.get("script")
+    if not script:
+        return []
+    mine = _hook_words(first_sentence(script))
+    if len(mine) < HOOK_MIN_WORDS:
+        return []
+    for title, hook in other_hooks:
+        theirs = _hook_words(hook)
+        if len(theirs) < HOOK_MIN_WORDS:
+            continue
+        if difflib.SequenceMatcher(None, mine, theirs).ratio() >= HOOK_SIMILAR:
+            short = hook if len(hook) <= 120 else hook[:119] + "…"
+            return [
+                _check(
+                    "hook_repeat", "original", WARN, "El gancho empieza casi igual que otro vídeo",
+                    f"La primera frase se parece mucho a la de «{title}»: «{short}». Quien ve "
+                    "tus vídeos nota la plantilla y se va antes.",
+                    "Cambia la primera frase: empieza por otro dato o por otro momento de la "
+                    "historia (botón «Reescribir con IA» del primer párrafo).",
+                    "guion",
+                )
+            ]  # fmt: skip
+    return []
+
+
 def _original_checks(results: dict, others: list[str], structures: list[str]) -> list[dict]:
     script = results.get("script")
     if not script:
@@ -1467,6 +1507,7 @@ def review(
     recent_structures: list[str] | None = None,
     recent_styles: list[dict] | None = None,
     music_licenses: dict | None = None,
+    other_hooks: list[tuple[str, str]] | None = None,
 ) -> dict:
     """Revisa el proyecto. `other_scripts` son los guiones de los demás vídeos del canal y
     `recent_structures` sus estructuras, del vídeo más nuevo al más viejo."""
@@ -1475,6 +1516,7 @@ def review(
         _ads_checks(project, results, title)
         + _length_check(project, results)
         + _original_checks(results, other_scripts, recent_structures or [])
+        + _hook_repeat_check(results, other_hooks or [])
         + _look_check(results, recent_styles or [])
         + _rights_checks(results, music_licenses)
         + _audience_checks(results)
@@ -1560,9 +1602,22 @@ def project_review(db: Session, project: Project) -> dict:
     )
     styles = [style for r in edits if (style := last_render({"edit": r.data}).get("style"))]
     texts = [script_text(r.data) for r in others]
+    named = {pid: (title, topic) for pid, title, topic in db.execute(
+        select(Project.id, Project.title, Project.topic)
+    )}  # fmt: skip
+    mine = _title_key(project.topic or "")
+    hooks = [
+        (named.get(r.project_id, ("", ""))[0] or "otro vídeo", hook)
+        for r in others
+        # Solo los anteriores: un borrador nuevo no debe bajar la nota de uno ya terminado.
+        # Y otro proyecto del mismo tema (rehacer un vídeo) no es «otro vídeo» que copia.
+        if r.project_id < project.id
+        and _title_key(named.get(r.project_id, ("", ""))[1] or "") != mine
+        and (hook := first_sentence(r.data))
+    ]
     from app.music_rights import licenses
 
-    return review(project, results, texts, structures, styles, licenses(db))
+    return review(project, results, texts, structures, styles, licenses(db), hooks)
 
 
 def summary_text(qc: dict) -> str:
