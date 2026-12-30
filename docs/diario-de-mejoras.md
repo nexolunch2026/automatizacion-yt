@@ -2,6 +2,18 @@
 
 Lo que se ha hecho en cada sesión, explicado para Simón. Lo más nuevo, arriba.
 
+## 2026-12-30 — Versión 0.153: el banco de ideas empieza por tu mejor formato
+
+- Al pedirle a JARVIS el **banco de ideas**, la primera historia es ahora del **formato que más
+  visitas te da** (por ejemplo, «Rivalidad») y lleva una ⭐.
+- Abajo te lo explica: «⭐ La 1 es de «Rivalidad», el formato que más visitas te da: al escribir
+  su guion, elige «Rivalidad» en «Estructura»».
+- Si tu último vídeo ya usó ese formato, no sale la ⭐ (mejor no repetir dos seguidos).
+- Si aún no hay un formato que destaque, el banco sale como siempre. Las demás ideas siguen
+  variando de formato y de región.
+- Con dos canales, cada uno usa su propio mejor formato.
+- Dónde verlo: escríbele a JARVIS «banco de ideas».
+
 ## 2026-12-29 — Versión 0.152: aviso de gancho repetido
 
 - El **control de calidad** avisa ahora si la **primera frase** del guion es casi igual al

@@ -4,6 +4,15 @@ Vídeos de YouTube encontrados para mejorar el canal. Claude no puede ver los v�
 elige por el título, el canal y lo que dicen de ellos las búsquedas. Si alguno no te sirve,
 díselo y busca otros. La sesión de cada noche añade 2 o 3 nuevos arriba.
 
+## Nuevos (30 de diciembre de 2026: elegir temas que ya funcionan)
+
+- [How to Find YouTube Video Ideas That Already Work (The Outlier Method)](https://www.youtube.com/watch?v=_gE4uGR6fpU)
+  — buscar vídeos que van mucho mejor que lo normal y repetir lo que tienen (como el ⭐ del banco).
+- [Qué Tema Hace Crecer Tu Canal - Cómo Elegir CORRECTAMENTE el Tema de un Video](https://www.youtube.com/watch?v=_UyOtKIUNTU)
+  — en español: cómo elegir el tema de cada vídeo para que tenga más visitas.
+- [CONTENIDO EVERGREEN: Cómo elegir la Temática IDEAL para tu Canal](https://www.youtube.com/watch?v=JLkCNsZDb2c)
+  — en español: temas que siguen dando visitas con los años (como las historias de marcas).
+
 ## Nuevos (29 de diciembre de 2026: ganchos que no se repiten)
 
 - [The 4-Step Hook Formula That Multiplies Watch Time (Fix Your First 30 Seconds)](https://www.youtube.com/watch?v=uJSoMl_0toM)

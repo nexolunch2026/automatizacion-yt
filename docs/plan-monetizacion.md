@@ -89,7 +89,7 @@ añadir ideas cuando quiera (escribiéndoselo a Claude).
   guion consigue más visitas en 48 h, si la diferencia es clara (sin repetirla dos seguidas).
 - [x] **Gancho repetido** (0.152.0): el control de calidad avisa si la primera frase del guion se parece
   mucho al principio de otro vídeo del canal (el público lo nota y se va).
-- [ ] **Ideas del banco con tu mejor formato**: al pedir ideas del banco, salen primero las que
+- [x] **Ideas del banco con tu mejor formato** (0.153.0): al pedir ideas del banco, salen primero las que
   usan la estructura que mejor te funciona.
 - [x] **Cuánto tardas en hacer un vídeo** (0.148.0): el plan de la semana dice cuántos días sueles
   tardar de crear el proyecto a publicarlo, para empezar cada vídeo con ese margen.

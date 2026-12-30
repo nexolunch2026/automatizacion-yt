@@ -39,7 +39,7 @@ from app.media import project_dir
 from app.models import DURATIONS, JOB_LABELS, Channel, Job, Project, StageResult, User
 from app.pipeline.monetization import project_review, summary_text
 from app.pipeline.render import run_ffmpeg
-from app.pipeline.script import guess_format
+from app.pipeline.script import STRUCTURES, guess_format
 from app.providers.ai import GroundedText, ProviderError
 from app.settings_store import api_key_hint, get_setting, set_setting
 
@@ -2066,6 +2066,24 @@ def _sequel_idea(db: Session, channel, done: list[str]) -> dict | None:
     return None
 
 
+def _favorite_format(db: Session, channel) -> str:
+    """El formato del banco (clave de FORMAT_LABELS) de la estructura que más visitas le da
+    al canal, o «» si no hay una clara (o si falla: las ideas salen igual, sin ⭐)."""
+    from app import best_day
+
+    try:
+        found = best_day.format_advice(db, channel.id if channel is not None else None)
+    except Exception:  # noqa: BLE001 — es un extra de las ideas del banco
+        log.exception("No se pudo ver qué formato funciona mejor")
+        db.rollback()
+        return ""
+    if not found or found.get("status") != "best" or found.get("repeat"):
+        return ""  # sin una clara, o el último guion ya la usó (no dos seguidos)
+    by_name = {name: key for key, (name, _guide) in STRUCTURES.items()}
+    key = by_name.get(found["format"], "")
+    return key if key in ideas_bank.FORMAT_LABELS else ""
+
+
 def bank_replies(db: Session, region: str = "", channel=None) -> list[Reply]:
     """Historias reales del banco de ideas que aún no se han hecho, con formatos variados.
     En canales de marcas, el banco fijo de 80; en otros nichos, uno de 30 que crea Gemini
@@ -2076,7 +2094,8 @@ def bank_replies(db: Session, region: str = "", channel=None) -> list[Reply]:
         return niche_bank_replies(db, channel)
     done = _done_topics(db, channel)
     sequel = None if region else _sequel_idea(db, channel, done)
-    ideas = ideas_bank.fresh_ideas(done, region, limit=6 if sequel else 5)
+    favorite = _favorite_format(db, channel)
+    ideas = ideas_bank.fresh_ideas(done, region, limit=6 if sequel else 5, favorite=favorite)
     if sequel:  # sin repetir la misma marca justo debajo
         others = [
             i
@@ -2087,9 +2106,17 @@ def bank_replies(db: Session, region: str = "", channel=None) -> list[Reply]:
     if not ideas:
         return [Reply("📚 Ya hiciste todas las ideas del banco. Di «ideas» y pienso nuevas.")]
     _save_ideas(db, [i["topic"] for i in ideas], channel)
+    starred = next(
+        (
+            n
+            for n, i in enumerate(ideas, 1)
+            if favorite and i["format"] == favorite and not (sequel and n == 1)
+        ),
+        0,
+    )  # la segunda parte (si la hay) va la 1.ª, pero no es del banco: no lleva ⭐
     lines = [
         f"{n}. <b>{escape(i['topic'])}</b> <i>({ideas_bank.FORMAT_LABELS[i['format']]}, "
-        f"{escape(i['region'])})</i>\n   🪝 {escape(i['hook'])}"
+        f"{escape(i['region'])})</i>{' ⭐' if n == starred else ''}\n   🪝 {escape(i['hook'])}"
         for n, i in enumerate(ideas, 1)
     ]
     buttons = [[(f"🎬 {n}", f"idea:{n - 1}") for n in range(1, len(ideas) + 1)]]
@@ -2099,6 +2126,12 @@ def bank_replies(db: Session, region: str = "", channel=None) -> list[Reply]:
         title += f" · {escape(channel.name)}"
     made, total = ideas_bank.progress(done)
     footer = f"\n\n✅ Llevas {made} de {total} historias del banco." if made else ""
+    if starred:
+        footer += (
+            f"\n⭐ La {starred} es de «{ideas_bank.FORMAT_LABELS[favorite]}», el formato que más "
+            f"visitas te da: al escribir su guion, elige «{STRUCTURES[favorite][0]}» en "
+            "«Estructura»."
+        )
     return [Reply(title + "\n\n" + "\n\n".join(lines) + footer, buttons=buttons)]
 
 

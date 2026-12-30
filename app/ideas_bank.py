@@ -734,8 +734,12 @@ def progress(done_topics: list[str]) -> tuple[int, int]:
     return made, len(IDEAS)
 
 
-def fresh_ideas(done_topics: list[str], region: str = "", limit: int = 5) -> list[dict]:
-    """Ideas que aún no se han hecho, alternando formatos (y regiones si no se pide una)."""
+def fresh_ideas(
+    done_topics: list[str], region: str = "", limit: int = 5, favorite: str = ""
+) -> list[dict]:
+    """Ideas que aún no se han hecho, alternando formatos (y regiones si no se pide una).
+    Con `favorite` (un formato de FORMAT_LABELS, el que mejor le funciona al canal), la
+    primera es de ese formato si queda alguna."""
     done = " ".join(_key(t) for t in done_topics)
     pending = [
         idea
@@ -743,6 +747,10 @@ def fresh_ideas(done_topics: list[str], region: str = "", limit: int = 5) -> lis
         if (not region or idea["region"] == region) and _brand(idea["topic"]) not in done
     ]
     chosen: list[dict] = []
+    first = next((i for i in pending if i["format"] == favorite), None) if favorite else None
+    if first and limit > 0:
+        chosen.append(first)
+        pending.remove(first)
     while pending and len(chosen) < limit:
         formats = {i["format"] for i in chosen}
         last_region = chosen[-1]["region"] if chosen else ""

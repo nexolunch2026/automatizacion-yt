@@ -438,7 +438,8 @@ def best_format(
         return {"status": found["status"], "format": None, "text": ""}
     name = found["group"]
     channel = f" en «{channels[where]}»" if several and where in (channels or {}) else ""
-    if (last or {}).get(where) == name:
+    repeat = (last or {}).get(where) == name
+    if repeat:
         # Repetirla seguida hace que los vídeos parezcan en serie (y el control de calidad
         # lo avisa): esta vez, otra.
         advice = (
@@ -453,6 +454,7 @@ def best_format(
         "status": "best",
         "format": name,
         "ratio": found["ratio"],
+        "repeat": repeat,  # el último guion ya la usó: esta vez, otra
         "text": f"Tus vídeos{channel} con la estructura «{name}» consiguen unas "
         f"{number(round(found['value']))} visitas en 48 h (de {found['count']} vídeos), "
         f"{_more(found, 'de otras estructuras')}. {advice} El tema y la miniatura también "
@@ -479,9 +481,9 @@ def length_advice(db: Session) -> dict | None:
         return None
 
 
-def format_advice(db: Session) -> dict | None:
+def format_advice(db: Session, channel_id: int | None = None) -> dict | None:
     """El consejo de formato para el plan de la semana (como `length_advice`). El formato
-    es la estructura con la que se escribió el guion."""
+    es la estructura con la que se escribió el guion. Con `channel_id`, solo ese canal."""
     from sqlalchemy import select
 
     from app import niche
@@ -498,7 +500,7 @@ def format_advice(db: Session) -> dict | None:
             .where(StageResult.stage == "script")
             .order_by(Project.id)
         )
-        for pid, channel_id, data in rows:
+        for pid, cid, data in rows:
             params = (data or {}).get("params") or {}
             if str(params.get("structure") or "").startswith("formato_"):
                 continue  # top/lista, explicación o relato: se eligen al crear el proyecto
@@ -508,13 +510,16 @@ def format_advice(db: Session) -> dict | None:
                 name = STRUCTURES[params["structure"]][0]
             if isinstance(name, str) and name.strip():
                 formats[pid] = name.strip()
-                last[channel_id] = name.strip()  # por orden: queda el del último proyecto
+                last[cid] = name.strip()  # por orden: queda el del último proyecto
         found = {c.id: c for c in db.scalars(select(Channel))}
         channels = {cid: c.name for cid, c in found.items()}
         allowed = {
             cid: {st.name for st in niche.kit_for(db, c).structures} for cid, c in found.items()
         }
-        return best_format(video_rows(db), formats, channels, allowed, last)
+        stats = video_rows(db)
+        if channel_id is not None:
+            stats = [r for r in stats if r.get("channel_id") == channel_id]
+        return best_format(stats, formats, channels, allowed, last)
     except Exception:
         log.warning("No se pudo calcular el mejor formato de vídeo", exc_info=True)
         db.rollback()
