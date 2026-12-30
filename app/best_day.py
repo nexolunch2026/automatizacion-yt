@@ -503,7 +503,10 @@ def format_advice(db: Session, channel_id: int | None = None) -> dict | None:
         for pid, cid, data in rows:
             params = (data or {}).get("params") or {}
             if str(params.get("structure") or "").startswith("formato_"):
-                continue  # top/lista, explicación o relato: se eligen al crear el proyecto
+                # Top/lista, explicación o relato: se eligen al crear el proyecto. No cuentan,
+                # pero sí son «el último guion» (el de antes ya no va seguido).
+                last.pop(cid, None)
+                continue
             # El nombre que se guardó con el guion (las estructuras son de cada nicho).
             name = (params.get("structure_info") or {}).get("name")
             if not name and params.get("structure") in STRUCTURES:

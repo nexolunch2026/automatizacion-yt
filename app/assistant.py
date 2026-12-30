@@ -2129,7 +2129,8 @@ def bank_replies(db: Session, region: str = "", channel=None) -> list[Reply]:
     if starred:
         footer += (
             f"\n⭐ La {starred} es de «{ideas_bank.FORMAT_LABELS[favorite]}», el formato que más "
-            f"visitas te da: al escribir su guion, elige «{STRUCTURES[favorite][0]}» en "
+            "visitas te da. El programa elige la estructura solo: si su guion sale con otra, "
+            f"pulsa «Volver a escribir» en Guion con «{STRUCTURES[favorite][0]}» en "
             "«Estructura»."
         )
     return [Reply(title + "\n\n" + "\n\n".join(lines) + footer, buttons=buttons)]

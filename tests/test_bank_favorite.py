@@ -25,8 +25,9 @@ def test_the_bank_marks_the_idea_with_the_best_format(logged_in, monkeypatch):
     assert first.startswith("1. ") and "(Rivalidad," in first and "⭐" in first
     assert text.count("⭐") == 2  # la idea y la explicación de abajo
     assert (
-        "⭐ La 1 es de «Rivalidad», el formato que más visitas te da: al escribir su guion, "
-        "elige «Rivalidad» en «Estructura»."
+        "⭐ La 1 es de «Rivalidad», el formato que más visitas te da. El programa elige la "
+        "estructura solo: si su guion sale con otra, pulsa «Volver a escribir» en Guion con "
+        "«Rivalidad» en «Estructura»."
     ) in text
 
 

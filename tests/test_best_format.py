@@ -69,7 +69,7 @@ def test_the_name_is_read_from_the_saved_script(logged_in, monkeypatch):
         monkeypatch.setattr(best_day, "best_format", fake)
         best_day.format_advice(db)
     assert captured[1] == "Del nicho" and captured[2] == "Ascenso y caída" and 3 not in captured
-    assert captured["last"] == {1: "Ascenso y caída"}  # el último proyecto con estructura
+    assert captured["last"] == {}  # el último guion (el 3.º) es un Top: no hay «último»
     assert captured["allowed"][1]  # los nombres que ofrece hoy la ficha del canal
 
 

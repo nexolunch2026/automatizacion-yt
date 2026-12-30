@@ -361,11 +361,12 @@ def _length_check(project: Project, results: dict) -> list[dict]:
     looks = f" (es más bien de «{real}»)" if real else ""
     # Elegir otra duración la próxima vez no lo arregla: la duración elegida decide
     # cuántas palabras pide el guion, así que el siguiente fallaría igual.
+    # En ese orden: si no se rehacen las escenas, los subtítulos llevarían el texto viejo.
+    redo = "y luego pulsa «Rehacer escenas», vuelve a hacer la voz y el montaje."
     fix = (
-        "Alarga el guion (más detalles o una sección más) y vuelve a hacer la voz y el montaje."
+        f"Alarga el guion (botón «Alargar» en los párrafos que se quedan cortos) {redo}"
         if shorter
-        else "Recorta el guion (quita lo que no hace avanzar la historia) y vuelve a hacer la "
-        "voz y el montaje."
+        else f"Recorta el guion (botón «Resumir» en lo que no hace avanzar la historia) {redo}"
     )
     return [
         _check(
@@ -1624,7 +1625,12 @@ def summary_text(qc: dict) -> str:
     """Resumen corto (para JARVIS): la nota y lo que hay que arreglar primero."""
     icons = {FAIL: "⛔", WARN: "⚠️", PENDING: "⏳"}
     order = {FAIL: 0, WARN: 1, PENDING: 2}
-    todo = sorted((c for c in qc["checks"] if c["status"] != OK), key=lambda c: order[c["status"]])
+    # Los avisos solo informativos (no cuentan en la nota) van detrás: no pueden dejar fuera
+    # de los 5 uno que sí baja la nota.
+    todo = sorted(
+        (c for c in qc["checks"] if c["status"] != OK),
+        key=lambda c: (bool(c.get("info")), order[c["status"]]),
+    )
     lines = [f"Nota de monetización: {qc['score']}/100. {qc['verdict']}"]
     lines += [
         f"{icons[c['status']]} {c['title']}" + (f" → {c['fix']}" if c["fix"] else "")

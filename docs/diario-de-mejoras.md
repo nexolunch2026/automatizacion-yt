@@ -2,6 +2,25 @@
 
 Lo que se ha hecho en cada sesión, explicado para Simón. Lo más nuevo, arriba.
 
+## 2026-12-30 — Versión 0.153.1: Revisión de salud
+
+Repasé con los revisores todo lo de la última semana y arreglé estos fallos:
+
+- **«Tip-Top» salía como un vídeo de «Top 10»**: el programa veía la palabra «Top» dentro del
+  nombre de la marca y escribía el guion como una cuenta atrás. Pasaba también con «Wirecard:
+  los 1.900 millones…» y «Papa John's: las 239 pizzerías…». Ahora solo es un Top si de verdad
+  lo es («top 10…», «las 5 marcas…»).
+- **El aviso de duración daba los pasos incompletos**: faltaba «Rehacer escenas». Sin ese paso,
+  el vídeo nuevo salía con los subtítulos del texto viejo. Ahora te dice el orden bueno.
+- **«Tu último guion ya la usó» podía ser falso** si tu último vídeo era un Top, una explicación
+  o un relato. Ahora mira de verdad el último.
+- **La ⭐ del banco de ideas prometía algo que no pasa solo**: la estructura la elige el programa.
+  Ahora te dice qué hacer si el guion sale con otra («Volver a escribir»).
+- **En el resumen de JARVIS**, el aviso de duración (que no baja la nota) podía quitar el sitio a
+  un aviso importante. Ahora va el último.
+
+El aviso de seguridad de GitHub (CodeQL) no se pudo consultar (sin permiso desde aquí).
+
 ## 2026-12-30 — Versión 0.153: el banco de ideas empieza por tu mejor formato
 
 - Al pedirle a JARVIS el **banco de ideas**, la primera historia es ahora del **formato que más

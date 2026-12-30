@@ -112,7 +112,10 @@ def guess_format(topic: str) -> str:
 
     plain = unicodedata.normalize("NFD", topic.lower())
     plain = "".join(ch for ch in plain if unicodedata.category(ch) != "Mn")
-    if re.search(r"\btop\b|\blos \d+\b|\blas \d+\b|\branking\b|\blista de\b", plain):
+    # «Los 5 errores» o «top 10» es una lista; «Tip-Top» (una marca), «los 1.900 millones»
+    # o «las 239 pizzerías» no (solo cuentan de 2 a 20 cosas, sin decimales ni miles).
+    count = r"\b(?:los|las) (?:[2-9]|1\d|20)\b(?![.,]\d)"
+    if re.search(rf"(?<![\w-])top(?![\w-])|{count}|\branking\b|\blista de\b", plain):
         return "lista"
     if re.search(r"^(?:explica|explicame|por que|como funciona)\b|\bexplicado\b", plain):
         return "explicacion"
