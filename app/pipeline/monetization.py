@@ -628,6 +628,63 @@ def _hook_repeat_check(results: dict, other_hooks: list[tuple[str, str]]) -> lis
     return []
 
 
+# Ya pide que comenten aunque no pregunte («cuéntame en los comentarios…»).
+ASKS_COMMENTS = re.compile(
+    r"\bcomenta|\bcomentario|\bcuenta(?:me|nos)\b|\bdej(?:ame|anos)\b|\bdi(?:me|nos)\b"
+)
+
+
+def _comment_ask_check(project: Project, results: dict) -> list[dict]:
+    """Avisa si el final del guion no hace ninguna pregunta al público: una pregunta («¿Y
+    tú qué habrías hecho?») hace que la gente comente, y eso ayuda al vídeo. Es un consejo
+    que no cuenta en la nota; si ya pregunta, no añade nada."""
+    script = results.get("script")
+    if not script or project.duration == "Short":
+        return []  # sin guion aún; los Shorts tienen su propio texto
+    sections = [s for s in script.get("sections") or [] if isinstance(s, dict)]
+    if not sections:
+        return []
+    # La llamada a la acción si la hay; si no, la conclusión; si no, la última sección (una
+    # pregunta retórica de la conclusión, «¿La lección?», no es para el público).
+    ending = next(
+        (
+            [s]
+            for kind in ("cta", "conclusion")
+            for s in reversed(sections)
+            if s.get("kind") == kind
+        ),
+        sections[-1:],
+    )
+    paragraphs = ending[0].get("paragraphs")
+    text = " ".join(
+        str(p.get("text") or "")
+        for p in (paragraphs if isinstance(paragraphs, list) else [])
+        if isinstance(p, dict)
+    )
+    if not text.strip() or "?" in text or ASKS_COMMENTS.search(_plain(text)):
+        return []
+    fix = (
+        "En Guion, escribe a mano una pregunta sobre la historia justo antes de la frase que "
+        "lleva a otro vídeo (y antes de cualquier despedida), y pulsa «Guardar cambios»."
+    )
+    if results.get("voice") or results.get("edit"):
+        # Cambiar el guion no cambia el vídeo ya grabado: hay que rehacerlo (o dejarlo).
+        fix += (
+            " Como ya hay voz, después pulsa «Rehacer escenas», vuelve a hacer la voz y el "
+            "montaje (o déjalo para el próximo vídeo)."
+        )
+    return [
+        _check(
+            "comment_ask", "publish", WARN, "El final no hace ninguna pregunta",
+            "Una pregunta al final («¿Y tú qué habrías hecho en su lugar?») hace que la gente "
+            "comente, y YouTube enseña más los vídeos con comentarios.",
+            fix,
+            "guion",
+        )
+        | {"info": True}  # un consejo: no baja la nota ni impide «listo para subir»
+    ]  # fmt: skip
+
+
 def _original_checks(results: dict, others: list[str], structures: list[str]) -> list[dict]:
     script = results.get("script")
     if not script:
@@ -1521,6 +1578,7 @@ def review(
         + _look_check(results, recent_styles or [])
         + _rights_checks(results, music_licenses)
         + _audience_checks(results)
+        + _comment_ask_check(project, results)
         + _promise_check(results, title)
         + _publish_checks(project, results, title)
         + _facts_check(results)

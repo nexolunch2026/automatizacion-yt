@@ -2,6 +2,20 @@
 
 Lo que se ha hecho en cada sesión, explicado para Simón. Lo más nuevo, arriba.
 
+## 2026-12-31 — Versión 0.154: una pregunta al final para que comenten
+
+- El **control de calidad** te avisa ahora si el final del guion **no hace ninguna pregunta** al
+  público, por ejemplo «¿Y tú qué habrías hecho en su lugar?».
+- ¿Por qué? Una pregunta al final hace que la gente comente, y YouTube enseña más los vídeos con
+  comentarios.
+- Te dice dónde ponerla: escríbela a mano en Guion, **justo antes de la frase que lleva a otro
+  vídeo**, y pulsa «Guardar cambios». Si ya grabaste la voz, te recuerda rehacer escenas, voz y
+  montaje (o dejarlo para el próximo).
+- Es solo un consejo: no baja la nota. Si ya preguntas, o ya pides que comenten, no sale.
+- Dónde verlo: en el proyecto, botón **Control de calidad**, apartado «Listo para subir».
+- Nuevas ideas en la lista: recordar la etiqueta de IA al subir y una idea concreta del banco
+  cuando no tienes nada en marcha.
+
 ## 2026-12-30 — Versión 0.153.1: Revisión de salud
 
 Repasé con los revisores todo lo de la última semana y arreglé estos fallos:

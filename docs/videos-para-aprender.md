@@ -4,6 +4,15 @@ Vídeos de YouTube encontrados para mejorar el canal. Claude no puede ver los v�
 elige por el título, el canal y lo que dicen de ellos las búsquedas. Si alguno no te sirve,
 díselo y busca otros. La sesión de cada noche añade 2 o 3 nuevos arriba.
 
+## Nuevos (31 de diciembre de 2026: que la gente comente)
+
+- [Get Way More Audience Engagement with SPECIFIC Calls to Action](https://www.youtube.com/watch?v=fz0B2JGNmUo)
+  — una pregunta concreta trae muchas más respuestas que «comenta abajo» (va con el nuevo consejo).
+- [6 Trucos Para Aumentar Los Comentarios En Tus Videos](https://www.youtube.com/watch?v=o1-GO1bbIms)
+  — en español: trucos sencillos para que la gente escriba.
+- [Cómo AUMENTAR la INTERACCIÓN en YouTube y conseguir MÁS COMENTARIOS](https://www.youtube.com/watch?v=QXSl-TV0gaM)
+  — en español: preguntas, encuestas y cómo responder para que sigan comentando.
+
 ## Nuevos (30 de diciembre de 2026: elegir temas que ya funcionan)
 
 - [How to Find YouTube Video Ideas That Already Work (The Outlier Method)](https://www.youtube.com/watch?v=_gE4uGR6fpU)
