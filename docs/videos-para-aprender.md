@@ -4,6 +4,15 @@ Vídeos de YouTube encontrados para mejorar el canal. Claude no puede ver los v�
 elige por el título, el canal y lo que dicen de ellos las búsquedas. Si alguno no te sirve,
 díselo y busca otros. La sesión de cada noche añade 2 o 3 nuevos arriba.
 
+## Nuevos (1 de enero de 2027: la etiqueta de IA y la monetización)
+
+- [How we're helping creators disclose altered or synthetic content](https://www.youtube.com/watch?v=rgpGwHifxVc)
+  — el propio YouTube explica cuándo marcar «contenido alterado o sintético» (va con el nuevo recordatorio).
+- [El marcar el contenido IA en Youtube NO AFECTA a la monetizacion ni a las recomendaciones](https://www.youtube.com/watch?v=qMR-p2tsM2A)
+  — en español: por qué marcarlo no te quita visitas ni dinero (es la opinión de un creador).
+- [Cómo Evitar ser Desmonetizado por «Contenido Inauténtico» en 2026](https://www.youtube.com/watch?v=nW0-wURhXbY)
+  — en español: qué mira YouTube en los canales con IA para no quitarles los anuncios.
+
 ## Nuevos (31 de diciembre de 2026: que la gente comente)
 
 - [Get Way More Audience Engagement with SPECIFIC Calls to Action](https://www.youtube.com/watch?v=fz0B2JGNmUo)

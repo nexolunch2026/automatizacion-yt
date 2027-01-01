@@ -1702,7 +1702,22 @@ def next_step_replies(db: Session) -> list[Reply]:
         button = _step_button(project, step, n)
         if button:
             buttons.append([button])
-    return [Reply("\n".join(lines), buttons=buttons or None)]
+    return [Reply("\n".join([*lines, *_ai_label_lines(db)]), buttons=buttons or None)]
+
+
+def _ai_label_lines(db: Session) -> list[str]:
+    """El recordatorio de la etiqueta de IA para el último vídeo montado y sin subir que la
+    necesite (uno basta: varios iguales alargan el mensaje). Se mira lo que está montado,
+    no el paso que toca: también se puede subir con la nota baja o sin los Shorts. Uno ya
+    programado en YouTube Studio ya está subido. Si falla, la lista sale igual."""
+    try:
+        for project in reversed(coach.ready_to_upload(db)):
+            if project.status != "Programado" and coach.has_ai_images(db, project):
+                return ["", escape(coach.ai_label_text(project.title))]
+    except Exception:  # noqa: BLE001 — es un recordatorio extra
+        log.exception("No se pudo ver si los vídeos montados llevan imágenes de IA")
+        db.rollback()
+    return []
 
 
 def shopping_reply(db: Session, intent: Intent) -> Reply:

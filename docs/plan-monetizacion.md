@@ -87,7 +87,7 @@ añadir ideas cuando quiera (escribiéndoselo a Claude).
 
 - [x] **Pregunta final para comentarios** (0.154.0): el control de calidad aconseja (sin bajar la
   nota) añadir una pregunta al público al final del guion si no la tiene.
-- [ ] **Recordar la etiqueta de IA al subir**: cuando un vídeo está listo para subir y tiene
+- [x] **Recordar la etiqueta de IA al subir** (0.155.0): cuando un vídeo está listo para subir y tiene
   imágenes de IA, JARVIS recuerda marcar «contenido alterado o sintético» en YouTube Studio.
 - [ ] **Una idea del banco cuando no hay nada en marcha**: el plan de la semana propone una
   historia concreta del banco (con su gancho) en vez de solo decir «empieza uno».

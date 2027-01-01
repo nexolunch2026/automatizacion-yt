@@ -300,6 +300,23 @@ def ready_to_upload(db: Session) -> list[Project]:
     return ready
 
 
+def has_ai_images(db: Session, project: Project) -> bool:
+    """Si el vídeo lleva imágenes hechas con IA (para recordar la etiqueta de YouTube)."""
+    items = (jobs.get_result(db, project.id, "visuals") or {}).get("items") or {}
+    if not isinstance(items, dict):
+        return False
+    return any(isinstance(item, dict) and item.get("ai") for item in items.values())
+
+
+def ai_label_text(title: str) -> str:
+    short = title if len(title) <= 60 else title[:59] + "…"
+    return (
+        f"🏷️ «{short}» tiene imágenes de IA. Al subirlo, en YouTube Studio → Detalles → "
+        "«Contenido alterado o sintético», marca «Sí» si alguna parece una foto o un hecho "
+        "real (las ilustraciones no hace falta). Así proteges la monetización."
+    )
+
+
 STALE_READY = timedelta(days=14)  # terminado hace más de esto y sin subir: se recuerda
 
 

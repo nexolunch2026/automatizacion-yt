@@ -2,6 +2,18 @@
 
 Lo que se ha hecho en cada sesión, explicado para Simón. Lo más nuevo, arriba.
 
+## 2027-01-01 — Versión 0.155: recordatorio de la etiqueta de IA al subir
+
+- Cuando tienes un vídeo **montado y sin subir** que lleva imágenes de IA (las de Google Flow
+  cuentan), JARVIS te lo recuerda en «👉 ¿Qué hago ahora?».
+- El recordatorio dice: «🏷️ «Kodak» tiene imágenes de IA. Al subirlo, en YouTube Studio →
+  Detalles → «Contenido alterado o sintético», marca «Sí» si alguna parece una foto o un hecho
+  real».
+- Las ilustraciones (como el stickman) no hace falta marcarlas: solo lo que pueda confundirse
+  con algo real. Así proteges la monetización.
+- Sale una sola vez aunque tengas varios vídeos listos, y no sale si ya está programado.
+- Dónde verlo: en Telegram o en la pantalla de JARVIS, botón **👉 ¿Qué hago ahora?**
+
 ## 2026-12-31 — Versión 0.154: una pregunta al final para que comenten
 
 - El **control de calidad** te avisa ahora si el final del guion **no hace ninguna pregunta** al
