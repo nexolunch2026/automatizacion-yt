@@ -4,6 +4,15 @@ Vídeos de YouTube encontrados para mejorar el canal. Claude no puede ver los v�
 elige por el título, el canal y lo que dicen de ellos las búsquedas. Si alguno no te sirve,
 díselo y busca otros. La sesión de cada noche añade 2 o 3 nuevos arriba.
 
+## Nuevos (2 de enero de 2027: empezar el siguiente sin pensarlo mucho)
+
+- [Cómo Llegar a 100,000 Suscriptores Aunque Trabajes de 9 a 6](https://www.youtube.com/watch?v=wJ9S5W1txZo)
+  — en español: elegir temas y un ritmo que puedas mantener aunque trabajes todo el día.
+- [How To write Script For YouTube Documentary (Zero Knowledge) - Step by Step](https://www.youtube.com/watch?v=ujaXrFDznXs)
+  — cómo escribir el guion de un documental paso a paso, desde cero.
+- [Business Documentary Video Editing (Jake Tran Inspired)](https://www.youtube.com/watch?v=yAK8UcNmsgs)
+  — cómo se monta un documental de empresas, el mismo tipo que «Anatomía De Una Marca».
+
 ## Nuevos (1 de enero de 2027: la etiqueta de IA y la monetización)
 
 - [How we're helping creators disclose altered or synthetic content](https://www.youtube.com/watch?v=rgpGwHifxVc)

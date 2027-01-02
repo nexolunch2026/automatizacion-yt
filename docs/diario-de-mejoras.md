@@ -2,6 +2,18 @@
 
 Lo que se ha hecho en cada sesión, explicado para Simón. Lo más nuevo, arriba.
 
+## 2027-01-02 — Versión 0.156: una historia concreta cuando no tienes nada en marcha
+
+- Si no tienes ningún vídeo a medias, el **plan de la semana** ya no dice solo «empieza uno»: te
+  propone una **historia concreta** del banco, por ejemplo «Empieza hoy uno: «Blockbuster: la
+  cadena que pudo comprar Netflix»».
+- Nunca te propone una que ya hiciste, ni una que ya hizo tu amigo en el otro canal. Con dos
+  canales, a cada uno le propone una distinta.
+- Si un vídeo se está haciendo solo, no te dice que empieces otro: «…se está haciendo solo:
+  cuando termine, revísalo».
+- Para ver más historias, dile a JARVIS «banco de ideas».
+- Dónde verlo: pídele a JARVIS el **plan de la semana**.
+
 ## 2027-01-01 — Versión 0.155: recordatorio de la etiqueta de IA al subir
 
 - Cuando tienes un vídeo **montado y sin subir** que lleva imágenes de IA (las de Google Flow

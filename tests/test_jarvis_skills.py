@@ -304,7 +304,7 @@ def test_hud_world(logged_in, internet):
     assert world["references"] == []  # sin canales de referencia, nada en la cinta
     plan = world["plan"]  # panel «Esta semana»
     assert plan["subs"] == 1200 and plan["subs_pct"] == 100
-    assert "empieza uno hoy" in plan["long"] and plan["hours_pct"] == 0
+    assert plan["long"].startswith("No hay ningún vídeo en marcha") and plan["hours_pct"] == 0
     page = logged_in.get("/jarvis/hud").text
     assert "ESTA SEMANA" in page
 

@@ -49,7 +49,9 @@ def _final_video(db, project_id, shorts=()):
 def test_plan_without_videos_suggests_starting_one(logged_in, ai):  # noqa: F811
     with SessionLocal() as db:
         plan = coach.weekly_plan(db, MONDAY)
-    assert "empieza uno hoy" in plan["long"] and plan["shorts"] == []
+    # Sin canal (o sin nada a medias) propone una historia concreta del banco.
+    assert plan["long"].startswith("No hay ningún vídeo en marcha. Empieza hoy uno: «")
+    assert plan["shorts"] == []
     assert plan["learning"].startswith("una lección")
 
 

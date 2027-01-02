@@ -1364,6 +1364,31 @@ def _shorts_queue(db: Session, channel_id: int | None = None) -> list[dict]:
     return queue
 
 
+def bank_suggestion(db: Session, channel=None, avoid: tuple[str, ...] = ()) -> str | None:
+    """Una historia concreta del banco de ideas (ya entre «») que aún no se hizo, para
+    cuando no hay nada en marcha. Se salta las de todos los canales (tema y título: que
+    los dos amigos no hagan la misma) y las de `avoid` (ya propuestas a otro canal).
+    Solo en canales de marcas (los demás nichos tienen su propio banco, que hace Gemini).
+    Si falla, None: el plan sale igual."""
+    from app import ideas_bank, niche
+
+    try:
+        channel = channel if channel is not None else niche.main_channel(db)
+        if not niche.is_brands(niche.kit_for(db, channel).niche):
+            return None
+        done = [t for row in db.execute(select(Project.topic, Project.title)) for t in row if t]
+        ideas = ideas_bank.fresh_ideas([*done, *avoid], limit=1)
+    except Exception:  # noqa: BLE001 — es un extra del plan
+        log.exception("No se pudo buscar una idea del banco para el plan")
+        db.rollback()
+        return None
+    if not ideas:
+        return None
+    topic = ideas[0]["topic"]
+    # Entre comillas, salvo si ya las lleva dentro («Toys «R» Us…» quedaría «…««»»).
+    return topic if "«" in topic else f"«{topic}»"
+
+
 def weekly_plan(db: Session, now: datetime | None = None) -> dict:
     from app.agenda import WEEKDAYS
 
@@ -1379,11 +1404,21 @@ def weekly_plan(db: Session, now: datetime | None = None) -> dict:
         if qc["counts"]["fail"] or qc["score"] < 85:
             long_text += " Antes, mejora lo que marca el Control de calidad."
     else:
-        steps = [(p, s) for p, s in next_steps(db) if s["stage"]]
+        pending = next_steps(db)
+        steps = [(p, s) for p, s in pending if s["stage"]]
         if steps:
             project, step = steps[0]
             named = project.id
             long_text = f"Termina «{project.title}» antes del {WEEKDAYS[day]}: {step['text']}."
+        elif pending:  # uno se está haciendo solo: no es momento de empezar otro
+            project = pending[0][0]
+            named = project.id
+            long_text = f"«{project.title}» se está haciendo solo: cuando termine, revísalo."
+        elif idea := bank_suggestion(db):
+            long_text = (
+                f"No hay ningún vídeo en marcha. Empieza hoy uno: {idea} (o di «banco de "
+                "ideas» para ver más)."
+            )
         else:
             long_text = "No hay ningún vídeo en marcha: empieza uno hoy («banco de ideas»)."
     shorts = _shorts_queue(db)
@@ -1855,12 +1890,13 @@ def channel_plans(db: Session) -> list[dict]:
     ready = ready_to_upload(db)
     published = _published_ids(db)
     plans = []
+    suggested: list[str] = []  # lo propuesto a un canal no se propone también al otro
     for channel in channels:
         mine = [p for p in ready if p.channel_id == channel.id]
         if mine:
             long_text = f"Sube «{mine[0].title}»"
         else:
-            long_text = "No hay ningún vídeo en marcha: empieza uno"
+            long_text = None
             for project in db.scalars(
                 select(Project)
                 .where(Project.channel_id == channel.id)
@@ -1877,6 +1913,15 @@ def channel_plans(db: Session) -> list[dict]:
                 else:  # trabajando solo: no hace falta nada ahora
                     long_text = f"«{project.title}» se está haciendo solo"
                 break
+            if long_text is None:  # nada a medias: una historia concreta del banco
+                idea = bank_suggestion(db, channel, tuple(suggested))
+                if idea:
+                    suggested.append(idea)
+                long_text = (
+                    f"No hay ningún vídeo en marcha: empieza {idea}"
+                    if idea
+                    else "No hay ningún vídeo en marcha: empieza uno"
+                )
         own_shorts = _shorts_queue(db, channel.id)
         plans.append(
             {
